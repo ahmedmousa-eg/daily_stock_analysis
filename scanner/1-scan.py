@@ -1,0 +1,82 @@
+#!/usr/bin/env python3
+"""US small-cap momentum scanner for GitHub Actions.
+Reads scanner/universe_us_smallcap.txt, screens with yfinance daily bars,
+writes the top picks to $GITHUB_ENV as STOCK_LIST and to scanner/picks.json.
+"""
+import json, os, sys, time
+import yfinance as yf
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+UNIVERSE = os.path.join(HERE, "universe_us_smallcap.txt")
+PICKS = os.path.join(HERE, "picks.json")
+
+PRICE_MIN, PRICE_MAX = 0.30, 5.00
+MIN_VOLUME = 400_000          # shares traded on the latest session
+MIN_DOLLAR_VOL = 800_000      # close * volume
+RELVOL_MIN = 1.3              # latest volume vs 5-day average
+TOP_N = 6
+BATCH = 150
+
+def load_universe():
+    with open(UNIVERSE) as f:
+        return [l.strip() for l in f if l.strip()]
+
+def screen(tickers):
+    rows = []
+    for i in range(0, len(tickers), BATCH):
+        chunk = tickers[i:i+BATCH]
+        try:
+            data = yf.download(chunk, period="10d", interval="1d",
+                               group_by="ticker", threads=True, progress=False)
+        except Exception as e:
+            print(f"batch {i//BATCH} download failed: {e}")
+            continue
+        for t in chunk:
+            try:
+                df = data[t].dropna() if len(chunk) > 1 else data.dropna()
+                if len(df) < 4:
+                    continue
+                closes = df["Close"].astype(float)
+                vols = df["Volume"].astype(float)
+                c, c_prev = closes.iloc[-1], closes.iloc[-2]
+                v, v_avg = vols.iloc[-1], vols.iloc[-5:].mean()
+                if not (PRICE_MIN <= c <= PRICE_MAX):
+                    continue
+                if v < MIN_VOLUME or c * v < MIN_DOLLAR_VOL or v_avg <= 0:
+                    continue
+                relvol = v / v_avg
+                chg1 = (c / c_prev - 1) * 100
+                c5 = closes.iloc[0]
+                chg5 = (c / c5 - 1) * 100
+                score = chg1 * max(relvol, 0.1) + 0.3 * chg5
+                rows.append({"ticker": t, "close": round(c, 3),
+                             "chg1_pct": round(chg1, 2), "chg5_pct": round(chg5, 2),
+                             "relvol": round(relvol, 2), "volume": int(v),
+                             "score": round(score, 2)})
+            except Exception:
+                continue
+        time.sleep(1)
+    return rows
+
+def main():
+    tickers = load_universe()
+    print(f"universe: {len(tickers)} tickers")
+    rows = screen(tickers)
+    print(f"passed price/volume filters: {len(rows)}")
+    picks = sorted(rows, key=lambda r: r["score"], reverse=True)
+    strict = [r for r in picks if r["relvol"] >= RELVOL_MIN][:TOP_N]
+    if len(strict) < 3:
+        strict = picks[:TOP_N]  # relax relvol on quiet days
+    if not strict:
+        strict = [{"ticker": t} for t in ["PLUG", "SOFI", "F", "RIG", "AAL"]]  # never empty
+    symbols = [r["ticker"] for r in strict]
+    print("PICKS:", ",".join(symbols))
+    with open(PICKS, "w") as f:
+        json.dump({"picks": strict}, f, indent=1)
+    env = os.environ.get("GITHUB_ENV")
+    if env:
+        with open(env, "a") as f:
+            f.write("STOCK_LIST=" + ",".join(symbols) + "\n")
+
+if __name__ == "__main__":
+    main()
