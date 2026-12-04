@@ -68,7 +68,7 @@ def main():
     if len(strict) < 3:
         strict = picks[:TOP_N]  # relax relvol on quiet days
     if not strict:
-        strict = [{"ticker": t} for t in ["PLUG", "SOFI", "F", "RIG", "AAL"]]  # never empty
+        strict = [{"ticker": t} for t in ["PLUG", "SOFI", "F"]]  # never empty
     symbols = [r["ticker"] for r in strict]
     print("PICKS:", ",".join(symbols))
     with open(PICKS, "w") as f:
