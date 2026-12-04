@@ -14,7 +14,7 @@ PRICE_MIN, PRICE_MAX = 0.30, 5.00
 MIN_VOLUME = 400_000          # shares traded on the latest session
 MIN_DOLLAR_VOL = 800_000      # close * volume
 RELVOL_MIN = 1.3              # latest volume vs 5-day average
-TOP_N = 6
+TOP_N = 3  # Groq free tier: 3 models x 1 stock each per run (8K TPM per model)
 BATCH = 150
 
 def load_universe():
