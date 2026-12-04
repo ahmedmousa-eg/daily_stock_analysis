@@ -26,33 +26,6 @@
    "relvol": 4.06,
    "volume": 3256400,
    "score": 152.62
-  },
-  {
-   "ticker": "ASPI",
-   "close": 2.43,
-   "chg1_pct": 51.88,
-   "chg5_pct": 114.1,
-   "relvol": 1.9,
-   "volume": 16938100,
-   "score": 132.94
-  },
-  {
-   "ticker": "LAES",
-   "close": 3.01,
-   "chg1_pct": 35.59,
-   "chg5_pct": 168.75,
-   "relvol": 1.59,
-   "volume": 92812600,
-   "score": 107.18
-  },
-  {
-   "ticker": "BSIN",
-   "close": 1.26,
-   "chg1_pct": 20.0,
-   "chg5_pct": 28.57,
-   "relvol": 4.73,
-   "volume": 33787500,
-   "score": 103.19
   }
  ]
 }
