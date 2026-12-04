@@ -1,65 +1,43 @@
-[dsa-market-region]: # (cn)
+# 🎯 Market Review
 
-# 🎯 大盘复盘
+## 2026-12-04 US Market Recap
 
-## 2026-12-04 大盘复盘
+### 1. Market Summary 📊  
+U.S. equities showed a mixed tone on Tuesday. The S&P 500 nudged higher (+0.06%) and the Nasdaq rallied (+0.34%), while the Dow slipped (-0.20%). With the VIX edging up to 18.46, volatility remains modest but slightly elevated, underscoring the lack of a clear directional consensus.
 
-> 今日A股市场整体呈现**小幅下跌**态势，优先观察指数承接、成交额变化和板块持续性。
+- **Market Signal**: 50/100 (mixed, balanced)
+- **Drivers**: average major-index change +0.07%
+- **Guidance**: Signals are mixed; keep position sizing moderate and wait for confirmation.
 
-### 一、盘面总览
+### 2. Index Commentary  
+- **S&P 500 (SPX)**: The index held near 7,406, posting a marginal gain that suggests limited buying pressure. The move was insufficient to break any key resistance, indicating a tentative stance.  
+- **Nasdaq Composite (IXIC)**: At 24,773, the Nasdaq posted the strongest relative advance, reflecting continued appetite for growth‑oriented stocks despite the broader market’s ambivalence.  
+- **Dow Jones Industrial (DJI)**: The Dow fell to 51,157, pulling the industrial sector down and creating a divergence with the tech‑heavy Nasdaq.  
+- **VIX**: The fear gauge rose to 18.46, hinting at a modest rise in risk perception even as equity prices stayed near‑flat.
 
-- **盘面信号**：48/100（震荡，需观察）
-- **信号依据**：主要指数平均涨跌幅 -0.47%
-- **操作建议**：信号分化，控制仓位并等待量价确认。
+Overall, the three major indices are not uniformly aligned, pointing to a **choppy divergence** regime rather than a decisive momentum trend.
 
-### 二、指数结构
+| Index | Last | Change % | Open | High | Low | Amplitude | Turnover (USD bn) |
+|-------|------|----------|------|------|-----|-----------|-----------------|
+| 标普500指数 | 7405.98 | 🟢 +0.06% | 7356.76 | 7421.78 | 7345.47 | 1.03% | N/A |
+| 纳斯达克综合指数 | 24773.02 | 🟢 +0.34% | 24566.87 | 24865.43 | 24506.62 | 1.45% | N/A |
+| 道琼斯工业指数 | 51156.87 | 🔴 -0.20% | 50853.10 | 51245.97 | 50736.04 | 0.99% | N/A |
+| VIX恐慌指数 | 18.46 | 🟢 +0.44% | 18.61 | 21.87 | 18.06 | 20.73% | N/A |
 
-| 指数 | 最新 | 涨跌幅 | 开盘 | 最高 | 最低 | 振幅 | 成交额(亿) |
-|------|------|--------|------|------|------|------|-----------|
-| 上证指数 | 3664.02 | 🔴 -0.10% | 3657.99 | 3673.76 | 3649.47 | 0.66% | 7287 |
-| 深证成指 | 11035.20 | 🔴 -0.25% | 11010.16 | 11145.64 | 10996.98 | 1.34% | 8996 |
-| 创业板指 | 2464.51 | 🔴 -0.80% | 2464.46 | 2503.83 | 2455.05 | 1.96% | 4217 |
-| 科创50 | 1383.20 | 🔴 -1.04% | 1382.10 | 1399.98 | 1373.10 | 1.92% | 872 |
-| 上证50 | 2832.44 | 🔴 -0.23% | 2828.91 | 2836.15 | 2817.26 | 0.67% | 992 |
-| 沪深300 | 4059.93 | 🔴 -0.40% | 4058.42 | 4075.64 | 4045.48 | 0.74% | 3751 |
+### 3. News Catalysts  
+No specific corporate earnings, macro‑policy releases, or geopolitical events were reported for the session. The modest VIX uptick appears to be a market‑internal response to the mixed index performance rather than an external news driver.
 
-### 三、板块主线
+### 4. Outlook  
+Given the current split between the tech‑biased Nasdaq and the weaker Dow, the near‑term outlook leans toward a **range‑bound market** with potential for short‑term directional spikes if either the tech sector sustains its rally or industrials regain footing. Traders should watch for any surprise macro data (e.g., Treasury yields) that could tip the balance.
 
-#### 行业板块领涨 Top 5
-| 排名 | 行业板块 | 涨跌幅 |
-|------|------|--------|
-| 1 | 机动车、电子产品和日用产品修理业 | +10.40% |
-| 2 | 非金属矿采选业 | +2.73% |
-| 3 | 金属制品、机械和设备修理业 | +2.73% |
-| 4 | 皮革、毛皮、羽毛及其制品和制鞋业 | +2.39% |
-| 5 | 其他制造业 | +2.36% |
+### 5. Risk Alerts  
+- **Divergence risk**: Continued misalignment between growth (Nasdaq) and industrials (Dow) could trigger sharper intra‑day swings.  
+- **Volatility creep**: A VIX above 18 may signal growing nervousness; a breakout above 19 could prompt broader risk‑off.  
+- **Policy surprise**: Unexpected Federal Reserve commentary on rates could quickly reshape risk appetite.
 
-#### 行业板块领跌 Top 5
-| 排名 | 行业板块 | 涨跌幅 |
-|------|------|--------|
-| 1 | 房屋建筑业 | -8.80% |
-| 2 | 新闻和出版业 | -2.51% |
-| 3 | 科技推广和应用服务业 | -2.14% |
-| 4 | 广播、电视、电影和影视录音制作业 | -2.08% |
-| 5 | 研究和试验发展 | -1.53% |
+### 6. Strategy Plan  
+- **Stance**: Balanced – maintain modest exposure, favoring growth‑oriented equities while keeping a defensive buffer.  
+- **Position sizing**: Allocate roughly **20‑30% of capital to risk‑on positions** (e.g., large‑cap tech), with the remainder in cash or low‑beta defensive assets.  
+- **Invalidation trigger**: If the S&P 500 breaks below **7,390** (≈0.2% lower than today’s close) or the VIX spikes above **19.0**, shift to a defensive posture.  
 
-### 四、资金与情绪
-
-- 结合成交额和涨跌家数看，当前更适合等待确认，避免仅凭单一热点追高。
-
-### 五、消息催化
-
-- 暂无可用新闻时，应降低对题材持续性的确定性判断。
-
-### 六、策略框架
-
-- **趋势结构**: 判断市场处于上升、震荡还是防守阶段。
-- **资金情绪**: 识别短线风险偏好与情绪温度。
-- **主线板块**: 提炼可交易主线与规避方向。
-
-### 七、风险提示
-
-- 市场有风险，投资需谨慎。以上数据仅供参考，不构成投资建议。
-
----
-*复盘时间: 00:30*
+*For reference only, not investment advice.*
