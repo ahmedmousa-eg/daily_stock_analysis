@@ -1,0 +1,58 @@
+{
+ "picks": [
+  {
+   "ticker": "QXL",
+   "close": 4.17,
+   "chg1_pct": 108.5,
+   "chg5_pct": 45.3,
+   "relvol": 4.99,
+   "volume": 123674802,
+   "score": 555.32
+  },
+  {
+   "ticker": "LINK",
+   "close": 4.165,
+   "chg1_pct": 44.62,
+   "chg5_pct": 71.4,
+   "relvol": 4.29,
+   "volume": 600321,
+   "score": 212.87
+  },
+  {
+   "ticker": "QNC",
+   "close": 1.89,
+   "chg1_pct": 31.25,
+   "chg5_pct": 110.0,
+   "relvol": 2.82,
+   "volume": 10518176,
+   "score": 121.05
+  },
+  {
+   "ticker": "MVST",
+   "close": 0.437,
+   "chg1_pct": 34.11,
+   "chg5_pct": 72.81,
+   "relvol": 2.38,
+   "volume": 17000281,
+   "score": 103.14
+  },
+  {
+   "ticker": "LAES",
+   "close": 3.53,
+   "chg1_pct": 17.28,
+   "chg5_pct": 215.18,
+   "relvol": 1.96,
+   "volume": 183715616,
+   "score": 98.34
+  },
+  {
+   "ticker": "SAIQ",
+   "close": 3.6,
+   "chg1_pct": 27.21,
+   "chg5_pct": 20.0,
+   "relvol": 2.46,
+   "volume": 831139,
+   "score": 72.96
+  }
+ ]
+}
