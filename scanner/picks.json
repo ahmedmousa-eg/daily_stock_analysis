@@ -1,58 +1,58 @@
 {
  "picks": [
   {
-   "ticker": "QXL",
-   "close": 4.17,
-   "chg1_pct": 108.5,
-   "chg5_pct": 45.3,
-   "relvol": 4.99,
-   "volume": 123674802,
-   "score": 555.32
+   "ticker": "VGAS",
+   "close": 3.09,
+   "chg1_pct": 209.31,
+   "chg5_pct": 225.26,
+   "relvol": 4.05,
+   "volume": 110682900,
+   "score": 915.17
   },
   {
-   "ticker": "LINK",
-   "close": 4.165,
-   "chg1_pct": 44.62,
-   "chg5_pct": 71.4,
-   "relvol": 4.29,
-   "volume": 600321,
-   "score": 212.87
+   "ticker": "ANPA",
+   "close": 1.47,
+   "chg1_pct": 36.11,
+   "chg5_pct": 16.67,
+   "relvol": 4.92,
+   "volume": 4357200,
+   "score": 182.6
   },
   {
-   "ticker": "QNC",
-   "close": 1.89,
-   "chg1_pct": 31.25,
-   "chg5_pct": 110.0,
-   "relvol": 2.82,
-   "volume": 10518176,
-   "score": 121.05
+   "ticker": "TGEN",
+   "close": 2.67,
+   "chg1_pct": 33.5,
+   "chg5_pct": 55.23,
+   "relvol": 4.06,
+   "volume": 3256400,
+   "score": 152.62
   },
   {
-   "ticker": "MVST",
-   "close": 0.437,
-   "chg1_pct": 34.11,
-   "chg5_pct": 72.81,
-   "relvol": 2.38,
-   "volume": 17000281,
-   "score": 103.14
+   "ticker": "ASPI",
+   "close": 2.43,
+   "chg1_pct": 51.88,
+   "chg5_pct": 114.1,
+   "relvol": 1.9,
+   "volume": 16938100,
+   "score": 132.94
   },
   {
    "ticker": "LAES",
-   "close": 3.53,
-   "chg1_pct": 17.28,
-   "chg5_pct": 215.18,
-   "relvol": 1.96,
-   "volume": 183715616,
-   "score": 98.34
+   "close": 3.01,
+   "chg1_pct": 35.59,
+   "chg5_pct": 168.75,
+   "relvol": 1.59,
+   "volume": 92812600,
+   "score": 107.18
   },
   {
-   "ticker": "SAIQ",
-   "close": 3.6,
-   "chg1_pct": 27.21,
-   "chg5_pct": 20.0,
-   "relvol": 2.46,
-   "volume": 831139,
-   "score": 72.96
+   "ticker": "BSIN",
+   "close": 1.26,
+   "chg1_pct": 20.0,
+   "chg5_pct": 28.57,
+   "relvol": 4.73,
+   "volume": 33787500,
+   "score": 103.19
   }
  ]
 }
