@@ -1,31 +1,31 @@
 {
  "picks": [
   {
-   "ticker": "VGAS",
-   "close": 3.09,
-   "chg1_pct": 209.31,
-   "chg5_pct": 225.26,
-   "relvol": 4.05,
-   "volume": 110682900,
-   "score": 915.17
+   "ticker": "LANV",
+   "close": 0.799,
+   "chg1_pct": 31.93,
+   "chg5_pct": 35.28,
+   "relvol": 4.99,
+   "volume": 4905205,
+   "score": 169.93
   },
   {
-   "ticker": "ANPA",
-   "close": 1.47,
-   "chg1_pct": 36.11,
-   "chg5_pct": 16.67,
-   "relvol": 4.92,
-   "volume": 4357200,
-   "score": 182.6
+   "ticker": "AIAI",
+   "close": 0.463,
+   "chg1_pct": 44.56,
+   "chg5_pct": 15.65,
+   "relvol": 3.68,
+   "volume": 9246589,
+   "score": 168.9
   },
   {
-   "ticker": "TGEN",
-   "close": 2.67,
-   "chg1_pct": 33.5,
-   "chg5_pct": 55.23,
-   "relvol": 4.06,
-   "volume": 3256400,
-   "score": 152.62
+   "ticker": "MI",
+   "close": 0.375,
+   "chg1_pct": 15.38,
+   "chg5_pct": 26.26,
+   "relvol": 4.01,
+   "volume": 4244574,
+   "score": 69.52
   }
  ]
 }
