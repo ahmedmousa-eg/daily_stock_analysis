@@ -89,12 +89,23 @@ def main():
                 info = yf.Ticker(t).get_info() or {}
             except Exception as e:
                 print(f"sidecar info failed for {t}: {e}")
+            shares = info.get("sharesOutstanding")
+            px = r.get("close")
+            cap = None
+            source = None
+            if isinstance(shares, (int, float)) and shares > 0 and isinstance(px, (int, float)):
+                cap = float(px) * float(shares)
+                source = (f"price {px} x shares outstanding {int(shares):,} "
+                          f"(yfinance, session close {day})")
             stocks.append({
                 "ticker": t,
                 "name": info.get("shortName") or info.get("longName") or "",
                 "sector": info.get("sector") or "",
                 "industry": info.get("industry") or "",
-                "market_cap": info.get("marketCap"),
+                "price_used": px,
+                "shares_outstanding": shares,
+                "market_cap": cap,
+                "market_cap_source": source,
                 "float_shares": info.get("floatShares"),
             })
         path = os.path.join(reports_dir, f"fundamentals_{day}.json")
