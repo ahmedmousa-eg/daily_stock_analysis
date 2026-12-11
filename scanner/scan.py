@@ -114,6 +114,16 @@ def main():
         print(f"sidecar: reports/fundamentals_{day}.json")
     except Exception as e:
         print(f"sidecar skipped ({e}); report unaffected")
+    # Validation: second-vendor close, divergence flag and SEC dilution flag
+    # per name, written to reports/validation_YYYYMMDD.json. Additive only;
+    # it never changes a pick, a score or STOCK_LIST.
+    try:
+        import validate as _validate
+        _prices = {r["ticker"]: r.get("close") for r in strict}
+        _vpath, _vout = _validate.run(symbols, prices=_prices)
+        print(f"validation: {_vpath}")
+    except Exception as e:
+        print(f"validation skipped ({e}); report unaffected")
     env = os.environ.get("GITHUB_ENV")
     if env:
         with open(env, "a") as f:
