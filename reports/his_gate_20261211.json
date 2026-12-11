@@ -1,0 +1,218 @@
+{
+ "date": "20261211",
+ "staged": true,
+ "band": [
+  1.0,
+  5.0
+ ],
+ "gate": {
+  "rvol": [
+   3.0,
+   20.0
+  ],
+  "min_dollar_vol": 2000000,
+  "float": [
+   1000000,
+   20000000
+  ],
+  "up_today": true
+ },
+ "screened": 12,
+ "matches": [],
+ "unverified": [],
+ "legacy": [
+  {
+   "ticker": "MATH",
+   "close": 1.03,
+   "chg1_pct": 15.73,
+   "chg5_pct": 10.52,
+   "volume": 2441241,
+   "avg5_volume": 4100,
+   "relvol": 595.42,
+   "dollar_vol": 2514478,
+   "name": "Metalpha Technology Holding Lim",
+   "sector": "Financial Services",
+   "industry": "Capital Markets",
+   "market_cap": 48964124,
+   "float_shares": 26750689,
+   "avg_volume_10d": 10590,
+   "exchange": "NCM",
+   "quote_type": "EQUITY",
+   "score": 9365.96
+  },
+  {
+   "ticker": "SFIX",
+   "close": 3.375,
+   "chg1_pct": 52.03,
+   "chg5_pct": 48.68,
+   "volume": 23440249,
+   "avg5_volume": 2851580,
+   "relvol": 8.22,
+   "dollar_vol": 79110840,
+   "name": "Stitch Fix, Inc.",
+   "sector": "Consumer Cyclical",
+   "industry": "Apparel Retail",
+   "market_cap": 427283264,
+   "float_shares": 110555431,
+   "avg_volume_10d": 2596050,
+   "exchange": "NMS",
+   "quote_type": "EQUITY",
+   "score": 427.69,
+   "moved_too_much": true
+  },
+  {
+   "ticker": "ARTV",
+   "close": 4.601,
+   "chg1_pct": 17.07,
+   "chg5_pct": 11.95,
+   "volume": 9559771,
+   "avg5_volume": 540540,
+   "relvol": 17.69,
+   "dollar_vol": 43984504,
+   "name": "Artiva Biotherapeutics, Inc.",
+   "sector": "Healthcare",
+   "industry": "Biotechnology",
+   "market_cap": 227388816,
+   "float_shares": 20154558,
+   "avg_volume_10d": 611720,
+   "exchange": "NGM",
+   "quote_type": "EQUITY",
+   "score": 301.97
+  }
+ ],
+ "study_only": [
+  {
+   "ticker": "SFIX",
+   "close": 3.375,
+   "chg1_pct": 52.03,
+   "chg5_pct": 48.68,
+   "volume": 23440249,
+   "avg5_volume": 2851580,
+   "relvol": 8.22,
+   "dollar_vol": 79110840,
+   "name": "Stitch Fix, Inc.",
+   "sector": "Consumer Cyclical",
+   "industry": "Apparel Retail",
+   "market_cap": 427283264,
+   "float_shares": 110555431,
+   "avg_volume_10d": 2596050,
+   "exchange": "NMS",
+   "quote_type": "EQUITY",
+   "score": 427.69,
+   "moved_too_much": true
+  }
+ ],
+ "rejected": [
+  {
+   "ticker": "MATH",
+   "close": 1.03,
+   "chg1_pct": 15.73,
+   "relvol": 595.42,
+   "reason": "RVOL 595.42x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "ARTV",
+   "close": 4.601,
+   "chg1_pct": 17.07,
+   "relvol": 17.69,
+   "reason": "float 20.2M outside 1M-20M",
+   "reason_code": "float"
+  },
+  {
+   "ticker": "SFIX",
+   "close": 3.375,
+   "chg1_pct": 52.03,
+   "relvol": 8.22,
+   "reason": "moved 52.03% in one session (>50%); study only",
+   "reason_code": "move"
+  },
+  {
+   "ticker": "WNW",
+   "close": 1.17,
+   "chg1_pct": -19.03,
+   "relvol": 7.14,
+   "reason": "down -19.03% on the day",
+   "reason_code": "not_up"
+  },
+  {
+   "ticker": "CREX",
+   "close": 1.76,
+   "chg1_pct": -4.35,
+   "relvol": 6.93,
+   "reason": "only $0.70M traded",
+   "reason_code": "liquidity"
+  },
+  {
+   "ticker": "YSXT",
+   "close": 3.08,
+   "chg1_pct": -7.78,
+   "relvol": 6.64,
+   "reason": "down -7.78% on the day",
+   "reason_code": "not_up"
+  },
+  {
+   "ticker": "YAAS",
+   "close": 1.57,
+   "chg1_pct": 9.79,
+   "relvol": 6.2,
+   "reason": "only $1.07M traded",
+   "reason_code": "liquidity"
+  },
+  {
+   "ticker": "DWSN",
+   "close": 1.5375,
+   "chg1_pct": -24.63,
+   "relvol": 5.39,
+   "reason": "only $0.67M traded",
+   "reason_code": "liquidity"
+  },
+  {
+   "ticker": "IDN",
+   "close": 1.41,
+   "chg1_pct": -14.55,
+   "relvol": 3.57,
+   "reason": "only $1.16M traded",
+   "reason_code": "liquidity"
+  },
+  {
+   "ticker": "IMA",
+   "close": 3.2379,
+   "chg1_pct": 5.47,
+   "relvol": 3.51,
+   "reason": "only $0.74M traded",
+   "reason_code": "liquidity"
+  },
+  {
+   "ticker": "IMRX",
+   "close": 3.45,
+   "chg1_pct": -10.39,
+   "relvol": 3.13,
+   "reason": "down -10.39% on the day",
+   "reason_code": "not_up"
+  },
+  {
+   "ticker": "NXDR",
+   "close": 2.305,
+   "chg1_pct": 1.1,
+   "relvol": 3.06,
+   "reason": "float 238.2M outside 1M-20M",
+   "reason_code": "float"
+  }
+ ],
+ "failed_counts": {
+  "price": 0,
+  "rvol": 1,
+  "liquidity": 5,
+  "not_up": 3,
+  "float": 2,
+  "move": 1
+ },
+ "cannot_evaluate": [
+  "a real catalyst (needs news or event classification, not price data)",
+  "dilution or secondary offering risk (needs filings and share-count growth)",
+  "repeated scanner alerts (needs several intraday runs, not one daily snapshot)",
+  "short interest / zero-to-borrow (borrow availability is broker-side)",
+  "entry confirmations: VWAP, 9 EMA, Level 2, Time & Sales, spread, 5s pullback"
+ ]
+}
