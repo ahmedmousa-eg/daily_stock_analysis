@@ -114,6 +114,19 @@ def main():
         print(f"sidecar: reports/fundamentals_{day}.json")
     except Exception as e:
         print(f"sidecar skipped ({e}); report unaffected")
+    # Candidates for the gate screen: every name that cleared the price and
+    # volume filters, so scanner/his_gate.py does not have to re-download the
+    # whole universe. Additive; a failure here changes nothing.
+    try:
+        import datetime as _dt
+        _day = _dt.datetime.now().strftime("%Y%m%d")
+        _rp = os.path.join(HERE, "..", "reports")
+        os.makedirs(_rp, exist_ok=True)
+        with open(os.path.join(_rp, f"candidates_{_day}.json"), "w") as f:
+            json.dump({"date": _day, "rows": rows}, f, indent=1, ensure_ascii=False)
+        print(f"candidates: reports/candidates_{_day}.json ({len(rows)} rows)")
+    except Exception as e:
+        print(f"candidates skipped ({e}); report unaffected")
     # Validation: second-vendor close, divergence flag and SEC dilution flag
     # per name, written to reports/validation_YYYYMMDD.json. Additive only;
     # it never changes a pick, a score or STOCK_LIST.
