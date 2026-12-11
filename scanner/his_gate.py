@@ -101,7 +101,7 @@ def gate(rows, enrich=None):
             failed["move"] += 1
             r["moved_too_much"] = True
             study_only.append(r)
-            drop(r, f"moved {r['chg1_pct']}% in one session (>{MOVE_MAX_PCT:.0f}%); study only", "move")
+            # listed once, in the study-only section; not repeated in the rejected table
             continue
         if not (RELVOL_MIN <= r["relvol"] <= RELVOL_CAP):
             failed["rvol"] += 1
