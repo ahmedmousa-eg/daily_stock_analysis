@@ -70,6 +70,14 @@ jobs:
           pip install --quiet yfinance
           python scanner/scan.py
 
+      - name: His gate screen (new format)
+        # The daily output from Monday: his rules, the $1-5 band, the volatility
+        # guard and the rejected list. Never fails the run; the legacy report
+        # below is produced either way.
+        continue-on-error: true
+        run: |
+          python scanner/his_gate.py || echo "gate screen failed; legacy report unaffected"
+
       - name: 执行股票分析
         env:
           # ==========================================
