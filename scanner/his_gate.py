@@ -87,33 +87,33 @@ def gate(rows, enrich=None):
     failed = {"price": 0, "rvol": 0, "liquidity": 0, "not_up": 0, "float": 0,
               "move": 0, "rejected": rejected, "study_only": study_only}
 
-    def drop(r, reason):
+    def drop(r, reason, code):
         rejected.append({"ticker": r.get("ticker"), "close": r.get("close"),
                          "chg1_pct": r.get("chg1_pct"), "relvol": r.get("relvol"),
-                         "reason": reason})
+                         "reason": reason, "reason_code": code})
 
     for r in rows:
         if not (PRICE_MIN <= r["close"] <= PRICE_MAX):
             failed["price"] += 1
-            drop(r, f"price ${r['close']} outside ${PRICE_MIN:.2f}-${PRICE_MAX:.2f}")
+            drop(r, f"price ${r['close']} outside ${PRICE_MIN:.2f}-${PRICE_MAX:.2f}", "price")
             continue
         if isinstance(r.get("chg1_pct"), (int, float)) and r["chg1_pct"] > MOVE_MAX_PCT:
             failed["move"] += 1
             r["moved_too_much"] = True
             study_only.append(r)
-            drop(r, f"moved {r['chg1_pct']}% in one session (>{MOVE_MAX_PCT:.0f}%); study only")
+            drop(r, f"moved {r['chg1_pct']}% in one session (>{MOVE_MAX_PCT:.0f}%); study only", "move")
             continue
         if not (RELVOL_MIN <= r["relvol"] <= RELVOL_CAP):
             failed["rvol"] += 1
-            drop(r, f"RVOL {r['relvol']}x outside {RELVOL_MIN}-{RELVOL_CAP}x")
+            drop(r, f"RVOL {r['relvol']}x outside {RELVOL_MIN}-{RELVOL_CAP}x", "rvol")
             continue
         if r["dollar_vol"] < MIN_DOLLAR_VOL:
             failed["liquidity"] += 1
-            drop(r, f"only ${r['dollar_vol']/1e6:.2f}M traded")
+            drop(r, f"only ${r['dollar_vol']/1e6:.2f}M traded", "liquidity")
             continue
         if r["chg1_pct"] <= 0:
             failed["not_up"] += 1
-            drop(r, f"down {r['chg1_pct']}% on the day")
+            drop(r, f"down {r['chg1_pct']}% on the day", "not_up")
             continue
         if enrich:
             enrich(r)
@@ -129,7 +129,7 @@ def gate(rows, enrich=None):
             matches.append(r)
         else:
             failed["float"] += 1
-            drop(r, f"float {fl/1e6:.1f}M outside 1M-20M")
+            drop(r, f"float {fl/1e6:.1f}M outside 1M-20M", "float")
     matches.sort(key=lambda r: r["relvol"], reverse=True)
     unverified.sort(key=lambda r: r["relvol"], reverse=True)
     return matches, unverified, failed
@@ -259,8 +259,21 @@ def run(rows, day=None, enrich=None, write=True):
     return text, data
 
 
+def load_candidates(day=None):
+    """Rows from scan.py when it already ran today; otherwise screen afresh."""
+    day = day or datetime.datetime.now().strftime("%Y%m%d")
+    path = os.path.join(REPORTS, f"candidates_{day}.json")
+    if os.path.exists(path):
+        try:
+            with open(path) as f:
+                return json.load(f).get("rows", [])
+        except Exception as e:
+            print(f"candidates unreadable ({e}); screening instead")
+    return legacy_scan.screen(legacy_scan.load_universe())
+
+
 def main():
-    rows = legacy_scan.screen(legacy_scan.load_universe())
+    rows = load_candidates()
 
     def enrich(r):
         try:
