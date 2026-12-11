@@ -73,6 +73,36 @@ def main():
     print("PICKS:", ",".join(symbols))
     with open(PICKS, "w") as f:
         json.dump({"picks": strict}, f, indent=1)
+
+    # Sidecar for the phone page: market cap, float and sector per pick.
+    # Additive only; a failure here never touches the report or STOCK_LIST.
+    try:
+        import datetime
+        reports_dir = os.path.join(HERE, "..", "reports")
+        os.makedirs(reports_dir, exist_ok=True)
+        day = datetime.datetime.now().strftime("%Y%m%d")
+        stocks = []
+        for r in strict:
+            t = r["ticker"]
+            info = {}
+            try:
+                info = yf.Ticker(t).get_info() or {}
+            except Exception as e:
+                print(f"sidecar info failed for {t}: {e}")
+            stocks.append({
+                "ticker": t,
+                "name": info.get("shortName") or info.get("longName") or "",
+                "sector": info.get("sector") or "",
+                "industry": info.get("industry") or "",
+                "market_cap": info.get("marketCap"),
+                "float_shares": info.get("floatShares"),
+            })
+        path = os.path.join(reports_dir, f"fundamentals_{day}.json")
+        with open(path, "w") as f:
+            json.dump({"date": day, "stocks": stocks}, f, indent=1, ensure_ascii=False)
+        print(f"sidecar: reports/fundamentals_{day}.json")
+    except Exception as e:
+        print(f"sidecar skipped ({e}); report unaffected")
     env = os.environ.get("GITHUB_ENV")
     if env:
         with open(env, "a") as f:
