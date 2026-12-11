@@ -237,8 +237,11 @@ def run(rows, day=None, enrich=None, write=True):
     matches, unverified, failed = gate(rows, enrich=enrich)
     legacy = legacy_ranked(rows)
     text = render(day, matches, unverified, failed, legacy, len(rows), (PRICE_MIN, PRICE_MAX))
+    _now = datetime.datetime.utcnow()
     data = {
         "date": day, "staged": True, "band": [PRICE_MIN, PRICE_MAX],
+        "generated_at_utc": _now.strftime("%Y-%m-%d %H:%M:%S"),
+        "generated_at_cairo": (_now + datetime.timedelta(hours=2)).strftime("%Y-%m-%d %H:%M"),
         "gate": {"rvol": [RELVOL_MIN, RELVOL_CAP], "min_dollar_vol": MIN_DOLLAR_VOL,
                  "float": [FLOAT_MIN, FLOAT_MAX], "up_today": True},
         "screened": len(rows),
