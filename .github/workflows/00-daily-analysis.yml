@@ -623,6 +623,14 @@ jobs:
             logs/
           retention-days: 30
       
+      - name: Filter-performance journal (previous trading day)
+        # Measurement only. Runs for the last weekday, after the report step,
+        # and can never fail the daily run.
+        if: always()
+        continue-on-error: true
+        run: |
+          python scanner/journal.py record-previous || echo "journal skipped; daily run unaffected"
+
       - name: Commit reports to repo
         if: always()
         run: |
