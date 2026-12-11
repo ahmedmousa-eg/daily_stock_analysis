@@ -122,14 +122,6 @@
    "reason_code": "float"
   },
   {
-   "ticker": "SFIX",
-   "close": 3.375,
-   "chg1_pct": 52.03,
-   "relvol": 8.22,
-   "reason": "moved 52.03% in one session (>50%); study only",
-   "reason_code": "move"
-  },
-  {
    "ticker": "WNW",
    "close": 1.17,
    "chg1_pct": -19.03,
