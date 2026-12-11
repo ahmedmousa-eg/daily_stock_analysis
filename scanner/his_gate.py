@@ -34,6 +34,7 @@ PRICE_MIN, PRICE_MAX = 1.00, 5.00
 RELVOL_MIN, RELVOL_CAP = 3.0, 20.0
 MIN_DOLLAR_VOL = 2_000_000
 FLOAT_MIN, FLOAT_MAX = 1_000_000, 20_000_000
+MOVE_MAX_PCT = 50.0        # a name that moved more than this is study-only
 REPORTS = os.path.join(HERE, "..", "reports")
 
 CANNOT_EVALUATE = [
@@ -45,39 +46,90 @@ CANNOT_EVALUATE = [
 ]
 
 
-def gate(rows, enrich=None):
-    """Split rows into (matches, unverified, failed_counts).
+def suitability(r, status):
+    """A badge from the conditions the data can actually verify.
 
-    enrich(row) must fill float_shares / sector / market_cap. Without it, float is
-    treated as unknown and every candidate lands in unverified.
+    Returns (label, reasons). It never claims to judge the trade; it judges
+    whether the printed numbers support acting on the name at the open.
+    """
+    reasons = []
+    ok = True
+    if not (PRICE_MIN <= r.get("close", 0) <= PRICE_MAX):
+        ok = False
+        reasons.append("outside the $1-5 band")
+    if r.get("moved_too_much"):
+        ok = False
+        reasons.append(f"moved {r.get('chg1_pct')}% in the session; study only")
+    if r.get("float_status") == "unverified":
+        ok = False
+        reasons.append("float unverified")
+    elif r.get("float_status") == "verified":
+        reasons.append("float verified inside 1M-20M")
+    if isinstance(r.get("relvol"), (int, float)):
+        reasons.append(f"RVOL {r['relvol']}x")
+    if isinstance(r.get("dollar_vol"), (int, float)):
+        reasons.append(f"${r['dollar_vol']/1e6:.1f}M traded")
+    if isinstance(r.get("chg1_pct"), (int, float)) and r["chg1_pct"] > 0:
+        reasons.append(f"up {r['chg1_pct']}% on the day")
+    reasons.append("catalyst, dilution and live entry checks are not in this data")
+    return ("suitable" if ok else "not suitable"), reasons
+
+
+def gate(rows, enrich=None):
+    """Split rows into (matches, unverified, failed).
+
+    failed carries the counts, plus a rejected list (every dropped name with the
+    reason it was dropped) and a study_only list (moved more than MOVE_MAX_PCT).
+    enrich(row) must fill float_shares / sector / market_cap.
     """
     matches, unverified = [], []
-    failed = {"price": 0, "rvol": 0, "liquidity": 0, "not_up": 0, "float": 0}
+    rejected, study_only = [], []
+    failed = {"price": 0, "rvol": 0, "liquidity": 0, "not_up": 0, "float": 0,
+              "move": 0, "rejected": rejected, "study_only": study_only}
+
+    def drop(r, reason):
+        rejected.append({"ticker": r.get("ticker"), "close": r.get("close"),
+                         "chg1_pct": r.get("chg1_pct"), "relvol": r.get("relvol"),
+                         "reason": reason})
+
     for r in rows:
         if not (PRICE_MIN <= r["close"] <= PRICE_MAX):
             failed["price"] += 1
+            drop(r, f"price ${r['close']} outside ${PRICE_MIN:.2f}-${PRICE_MAX:.2f}")
+            continue
+        if isinstance(r.get("chg1_pct"), (int, float)) and r["chg1_pct"] > MOVE_MAX_PCT:
+            failed["move"] += 1
+            r["moved_too_much"] = True
+            study_only.append(r)
+            drop(r, f"moved {r['chg1_pct']}% in one session (>{MOVE_MAX_PCT:.0f}%); study only")
             continue
         if not (RELVOL_MIN <= r["relvol"] <= RELVOL_CAP):
             failed["rvol"] += 1
+            drop(r, f"RVOL {r['relvol']}x outside {RELVOL_MIN}-{RELVOL_CAP}x")
             continue
         if r["dollar_vol"] < MIN_DOLLAR_VOL:
             failed["liquidity"] += 1
+            drop(r, f"only ${r['dollar_vol']/1e6:.2f}M traded")
             continue
         if r["chg1_pct"] <= 0:
             failed["not_up"] += 1
+            drop(r, f"down {r['chg1_pct']}% on the day")
             continue
         if enrich:
             enrich(r)
         fl = r.get("float_shares")
         if not isinstance(fl, (int, float)):
             r["float_status"] = "unverified"
+            r["suitability"], r["suitability_reasons"] = suitability(r, "unverified")
             unverified.append(r)
             continue
         if FLOAT_MIN <= fl < FLOAT_MAX:
             r["float_status"] = "verified"
+            r["suitability"], r["suitability_reasons"] = suitability(r, "verified")
             matches.append(r)
         else:
             failed["float"] += 1
+            drop(r, f"float {fl/1e6:.1f}M outside 1M-20M")
     matches.sort(key=lambda r: r["relvol"], reverse=True)
     unverified.sort(key=lambda r: r["relvol"], reverse=True)
     return matches, unverified, failed
@@ -88,7 +140,7 @@ def legacy_ranked(rows, top_n=3):
     pool = [r for r in rows if r["relvol"] >= legacy_scan.RELVOL_MIN]
     if len(pool) < top_n:
         pool = list(rows)
-    return sorted(pool, key=lambda r: r["score"], reverse=True)[:top_n]
+    return sorted(pool, key=lambda r: r.get("score", 0), reverse=True)[:top_n]
 
 
 def fmt_money(v):
@@ -118,11 +170,12 @@ def render(day, matches, unverified, failed, legacy, screened, band):
     L.append("## المطابقات الكاملة")
     L.append("")
     if matches:
-        L.append("| # | Ticker | Price | Chg% | RVOL | Dollar vol | Float | Sector |")
-        L.append("|---|--------|-------|------|------|-----------|-------|--------|")
+        L.append("| # | Ticker | Price | Chg% | RVOL | Dollar vol | Float | Sector | الحالة |")
+        L.append("|---|--------|-------|------|------|-----------|-------|--------|--------|")
         for i, r in enumerate(matches, 1):
             L.append(f"| {i} | {r['ticker']} | {r['close']} | {r['chg1_pct']} | {r['relvol']} | "
-                     f"{fmt_money(r['dollar_vol'])} | {fmt_float(r.get('float_shares'))} | {r.get('sector') or '—'} |")
+                     f"{fmt_money(r['dollar_vol'])} | {fmt_float(r.get('float_shares'))} | {r.get('sector') or '—'} | "
+                     f"{r.get('suitability','')} |")
     else:
         L.append("**لا يوجد أي سهم يطابق الشروط اليوم.** لا يُعرض أي بديل مكانها.")
     L.append("")
@@ -133,6 +186,29 @@ def render(day, matches, unverified, failed, legacy, screened, band):
         L.append("")
         for r in unverified[:10]:
             L.append(f"- {r['ticker']} — {r['close']} · RVOL {r['relvol']} · {fmt_money(r['dollar_vol'])}")
+    else:
+        L.append("لا يوجد.")
+    L.append("")
+    L.append("## دراسة فقط: تحرك أكثر من 50% في الجلسة")
+    L.append("")
+    if failed.get("study_only"):
+        L.append("هذه الأسماء تحركت أكثر من 50% في جلسة واحدة. لا تُعدّ مرشحة أبداً، تُعرض للدراسة فقط.")
+        L.append("")
+        for r in failed["study_only"][:10]:
+            L.append(f"- {r['ticker']} — {r['close']} · {r['chg1_pct']}% · RVOL {r['relvol']}")
+    else:
+        L.append("لا يوجد.")
+    L.append("")
+    L.append("## المستبعدون، ولماذا")
+    L.append("")
+    if failed.get("rejected"):
+        L.append("| Ticker | Price | Chg% | RVOL | سبب الاستبعاد |")
+        L.append("|--------|-------|------|------|----------------|")
+        for r in failed["rejected"][:25]:
+            L.append(f"| {r['ticker']} | {r['close']} | {r['chg1_pct']} | {r['relvol']} | {r['reason']} |")
+        if len(failed["rejected"]) > 25:
+            L.append("")
+            L.append(f"*(عُرض 25 من {len(failed['rejected'])}؛ القائمة الكاملة في ملف JSON)*")
     else:
         L.append("لا يوجد.")
     L.append("")
@@ -149,7 +225,8 @@ def render(day, matches, unverified, failed, legacy, screened, band):
     for c in CANNOT_EVALUATE:
         L.append(f"- {c}")
     L.append("")
-    L.append(f"المرشحون المستبعدون: سعر {failed['price']} · RVOL {failed['rvol']} · سيولة {failed['liquidity']} · "
+    L.append(f"المرشحون المستبعدون: سعر {failed['price']} · تحرك أكثر من 50% {failed.get('move', 0)} · "
+             f"RVOL {failed['rvol']} · سيولة {failed['liquidity']} · "
              f"ليس صاعداً {failed['not_up']} · فلوت خارج النطاق {failed['float']}")
     L.append("")
     return "\n".join(L)
@@ -166,7 +243,11 @@ def run(rows, day=None, enrich=None, write=True):
                  "float": [FLOAT_MIN, FLOAT_MAX], "up_today": True},
         "screened": len(rows),
         "matches": matches, "unverified": unverified, "legacy": legacy,
-        "failed_counts": failed, "cannot_evaluate": CANNOT_EVALUATE,
+        "study_only": failed.get("study_only", []),
+        "rejected": failed.get("rejected", []),
+        "failed_counts": {k: v for k, v in failed.items()
+                          if isinstance(v, int)},
+        "cannot_evaluate": CANNOT_EVALUATE,
     }
     if write:
         os.makedirs(REPORTS, exist_ok=True)
