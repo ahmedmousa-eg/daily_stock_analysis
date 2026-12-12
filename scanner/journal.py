@@ -17,11 +17,12 @@ Writes reports/journal_<day>.json and prints a rolling summary.
 """
 import datetime
 import glob
+import sys
 import json
 import os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-REPORTS = os.path.join(HERE, "..", "reports")
+REPORTS = os.environ.get("JOURNAL_REPORTS") or os.path.join(HERE, "..", "reports")
 UA = ("Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) "
       "Chrome/122.0 Safari/537.36")
 
@@ -33,7 +34,15 @@ BIASES = [
 
 def _bars(ticker, days=30):
     """Daily bars through yfinance, the same engine the scanner uses, so the
-    journal and the picks cannot disagree about what a session was."""
+    journal and the picks cannot disagree about what a session was.
+
+    JOURNAL_BARS points at a JSON fixture in tests: {"TICKER": [bars...]}.
+    """
+    fixture = os.environ.get("JOURNAL_BARS")
+    if fixture:
+        with open(fixture) as f:
+            data = json.load(f)
+        return data.get(ticker.upper(), [])
     import yfinance as yf
     h = yf.Ticker(ticker).history(period="1mo", interval="1d", auto_adjust=False)
     out = []
@@ -54,10 +63,71 @@ def _next_session(bars, day):
     return later[0] if later else None
 
 
-def build(day, write=True):
+def previous_trading_day(today=None):
+    """The last weekday before today. Holidays are not handled: a holiday finds
+    no gate report and the resolver simply walks further back."""
+    d = (today or datetime.date.today()) - datetime.timedelta(days=1)
+    while d.weekday() >= 5:
+        d -= datetime.timedelta(days=1)
+    return d.strftime("%Y%m%d")
+
+
+def next_trading_day(day):
+    d = datetime.datetime.strptime(str(day), "%Y%m%d").date() + datetime.timedelta(days=1)
+    while d.weekday() >= 5:
+        d += datetime.timedelta(days=1)
+    return d.strftime("%Y%m%d")
+
+
+def session_closed(day, now=None):
+    """True once the US session on `day` has finished. The close is 16:00 ET,
+    which is 21:00 UTC in winter and 20:00 UTC in summer, so 21:00 UTC is the
+    conservative line in both."""
+    now = now or datetime.datetime.utcnow()
+    today = now.strftime("%Y%m%d")
+    if str(day) < today:
+        return True
+    if str(day) > today:
+        return False
+    return now.hour >= 21
+
+
+def find_scoreable_day(today=None, now=None, lookback=10):
+    """The most recent day that has a gate report AND whose next session has
+    closed. Older unrecorded days are still picked up when the newest one is
+    waiting on a session. Returns (day, reason); day is None when nothing can
+    be scored yet, with the reason on stdout."""
+    today = today or datetime.date.today()
+    d = previous_trading_day(today)
+    seen, recorded, pending = [], [], None
+    for _ in range(lookback):
+        gate = os.path.join(REPORTS, "his_gate_%s.json" % d)
+        if os.path.exists(gate):
+            if os.path.exists(os.path.join(REPORTS, "journal_%s.json" % d)):
+                recorded.append(d)
+            else:
+                nxt = next_trading_day(d)
+                if session_closed(nxt, now=now):
+                    return d, "gate report %s, scored against the %s session" % (d, nxt)
+                pending = ("gate report %s exists, but it is scored against the %s "
+                           "session and that session has not closed yet" % (d, nxt))
+        seen.append(d)
+        d = previous_trading_day(datetime.datetime.strptime(d, "%Y%m%d").date())
+    if pending:
+        return None, pending
+    if recorded:
+        return None, ("%s already recorded; nothing new to score"
+                      % ", ".join(recorded[:3]))
+    return None, ("no gate report in the last %d trading days (%s)"
+                  % (lookback, ", ".join(seen[:4])))
+
+
+def build(day, write=True, strict=True):
     src = os.path.join(REPORTS, "his_gate_%s.json" % day)
     if not os.path.exists(src):
-        raise SystemExit("no gate report for %s" % day)
+        if strict:
+            raise SystemExit("no gate report for %s" % day)
+        return None
     with open(src) as f:
         gate = json.load(f)
     names = gate.get("matches", []) + gate.get("unverified", [])
@@ -149,13 +219,37 @@ def rolling():
     }
 
 
+def main(argv=None):
+    argv = list(sys.argv[1:] if argv is None else argv)
+    cmd = argv[0] if argv else "summary"
+
+    if cmd == "record-previous":
+        day, reason = find_scoreable_day()
+        if day is None:
+            print("journal: nothing recorded - " + reason)
+            return 0
+        out = build(day, strict=False)
+        if out is None:
+            print("journal: nothing recorded - gate report for %s vanished" % day)
+            return 0
+        s = out["summary"]
+        print("journal: recorded %s - %d names, %d scored, %d down at the next close "
+              "(reports/journal_%s.json) [%s]"
+              % (day, s["names"], s["scored"], s["down_at_next_close"], day, reason))
+        return 0
+
+    if cmd == "record":
+        day = argv[1] if len(argv) > 1 else datetime.datetime.now().strftime("%Y%m%d")
+        out = build(day)
+        s = out["summary"]
+        print("journal: recorded %s - %d names, %d scored, %d down at the next close"
+              % (day, s["names"], s["scored"], s["down_at_next_close"]))
+        return 0
+
+    print(json.dumps(rolling(), indent=1))
+    return 0
+
+
 if __name__ == "__main__":
     import sys
-    cmd = sys.argv[1] if len(sys.argv) > 1 else "summary"
-    if cmd == "record":
-        day = sys.argv[2] if len(sys.argv) > 2 else \
-            datetime.datetime.now().strftime("%Y%m%d")
-        out = build(day)
-        print(json.dumps(out["summary"], indent=1))
-    else:
-        print(json.dumps(rolling(), indent=1))
+    sys.exit(main())
