@@ -46,6 +46,11 @@ CANNOT_EVALUATE = [
 ]
 
 
+SCREEN_LABEL = {"suitable": "مطابق للفلتر اليومي",
+                "not suitable": "غير مطابق للفلتر اليومي"}
+SCREEN_NOTE = "للمتابعة فقط - المحفز والتخفيف والتأكيدات مش مفحوصة"
+
+
 def _num(v):
     """True for a real number. bools, None and strings are not numbers here."""
     return isinstance(v, (int, float)) and not isinstance(v, bool)
@@ -91,7 +96,11 @@ def suitability(r, status):
     if isinstance(r.get("chg1_pct"), (int, float)) and r["chg1_pct"] > 0:
         reasons.append(f"up {r['chg1_pct']}% on the day")
     reasons.append("catalyst, dilution and live entry checks are not in this data")
-    return ("suitable" if ok else "not suitable"), reasons
+    label = "suitable" if ok else "not suitable"
+    # the badge is a screen result, not a verdict: say so next to it
+    r["screen_label"] = SCREEN_LABEL[label]
+    r["screen_note"] = SCREEN_NOTE
+    return label, reasons
 
 
 def gate(rows, enrich=None):
@@ -211,7 +220,9 @@ def render(day, matches, unverified, failed, legacy, screened, band):
     L.append("")
     L.append(f"النطاق السعري: ${band[0]:.2f} – ${band[1]:.2f} | الأسهم التي دخلت الفحص: {screened}")
     L.append("")
-    L.append("## المطابقات الكاملة")
+    L.append("## مطابقات الفلتر")
+    L.append("")
+    L.append(f"> {SCREEN_NOTE}.")
     L.append("")
     if matches:
         L.append("| # | Ticker | Price | Chg% | RVOL | Dollar vol | Float | Sector | الحالة |")
@@ -219,7 +230,7 @@ def render(day, matches, unverified, failed, legacy, screened, band):
         for i, r in enumerate(matches, 1):
             L.append(f"| {i} | {r['ticker']} | {r['close']} | {r['chg1_pct']} | {r['relvol']} | "
                      f"{fmt_money(r['dollar_vol'])} | {fmt_float(r.get('float_shares'))} | {r.get('sector') or '—'} | "
-                     f"{r.get('suitability','')} |")
+                     f"{r.get('screen_label','')} |")
     else:
         L.append("**لا يوجد أي سهم يطابق الشروط اليوم.** لا يُعرض أي بديل مكانها.")
     L.append("")
