@@ -46,6 +46,25 @@ CANNOT_EVALUATE = [
 ]
 
 
+def _num(v):
+    """True for a real number. bools, None and strings are not numbers here."""
+    return isinstance(v, (int, float)) and not isinstance(v, bool)
+
+
+def dollar_volume(r):
+    """Dollar volume traded: an explicit field when a row carries one, else close * volume.
+
+    scan.py's candidate rows carry only ticker/close/chg1_pct/chg5_pct/relvol/volume/score,
+    so the product is the normal path; the explicit field is for future rows.
+    """
+    for key in ("dollar_vol", "dollar_volume", "dollarVol"):
+        if _num(r.get(key)):
+            return float(r[key])
+    if _num(r.get("close")) and _num(r.get("volume")):
+        return float(r["close"]) * float(r["volume"])
+    return None
+
+
 def suitability(r, status):
     """A badge from the conditions the data can actually verify.
 
@@ -85,7 +104,7 @@ def gate(rows, enrich=None):
     matches, unverified = [], []
     rejected, study_only = [], []
     failed = {"price": 0, "rvol": 0, "liquidity": 0, "not_up": 0, "float": 0,
-              "move": 0, "rejected": rejected, "study_only": study_only}
+              "move": 0, "error": 0, "rejected": rejected, "study_only": study_only}
 
     def drop(r, reason, code):
         rejected.append({"ticker": r.get("ticker"), "close": r.get("close"),
@@ -93,46 +112,71 @@ def gate(rows, enrich=None):
                          "reason": reason, "reason_code": code})
 
     for r in rows:
-        if not (PRICE_MIN <= r["close"] <= PRICE_MAX):
-            failed["price"] += 1
-            drop(r, f"price ${r['close']} outside ${PRICE_MIN:.2f}-${PRICE_MAX:.2f}", "price")
-            continue
-        if isinstance(r.get("chg1_pct"), (int, float)) and r["chg1_pct"] > MOVE_MAX_PCT:
-            failed["move"] += 1
-            r["moved_too_much"] = True
-            study_only.append(r)
-            # listed once, in the study-only section; not repeated in the rejected table
-            continue
-        if not (RELVOL_MIN <= r["relvol"] <= RELVOL_CAP):
-            failed["rvol"] += 1
-            drop(r, f"RVOL {r['relvol']}x outside {RELVOL_MIN}-{RELVOL_CAP}x", "rvol")
-            continue
-        if r["dollar_vol"] < MIN_DOLLAR_VOL:
-            failed["liquidity"] += 1
-            drop(r, f"only ${r['dollar_vol']/1e6:.2f}M traded", "liquidity")
-            continue
-        if r["chg1_pct"] <= 0:
-            failed["not_up"] += 1
-            drop(r, f"down {r['chg1_pct']}% on the day", "not_up")
-            continue
-        if enrich:
-            enrich(r)
-        fl = r.get("float_shares")
-        if not isinstance(fl, (int, float)):
-            r["float_status"] = "unverified"
-            r["suitability"], r["suitability_reasons"] = suitability(r, "unverified")
-            unverified.append(r)
-            continue
-        if FLOAT_MIN <= fl < FLOAT_MAX:
-            r["float_status"] = "verified"
-            r["suitability"], r["suitability_reasons"] = suitability(r, "verified")
-            matches.append(r)
-        else:
-            failed["float"] += 1
-            drop(r, f"float {fl/1e6:.1f}M outside 1M-20M", "float")
+        try:
+            _gate_row(r, matches, unverified, failed, drop, enrich)
+        except Exception as e:
+            # one unusable row must never kill the whole screen
+            failed["error"] += 1
+            drop(r, f"could not be evaluated ({type(e).__name__}: {e})", "error")
     matches.sort(key=lambda r: r["relvol"], reverse=True)
     unverified.sort(key=lambda r: r["relvol"], reverse=True)
     return matches, unverified, failed
+
+
+def _gate_row(r, matches, unverified, failed, drop, enrich):
+    """Evaluate one candidate row and file it. Assumes nothing about the row's keys."""
+    r["dollar_vol"] = dollar_volume(r)
+    for field in ("close", "chg1_pct", "relvol"):
+        if not _num(r.get(field)):
+            failed["error"] += 1
+            drop(r, f"row carries no usable {field}", "bad_row")
+            return
+    if r["dollar_vol"] is None:
+        failed["error"] += 1
+        drop(r, "dollar volume unknown (row has no dollar_vol and no close/volume)", "bad_row")
+        return
+
+    if not (PRICE_MIN <= r["close"] <= PRICE_MAX):
+        failed["price"] += 1
+        drop(r, f"price ${r['close']} outside ${PRICE_MIN:.2f}-${PRICE_MAX:.2f}", "price")
+        return
+    if r["chg1_pct"] > MOVE_MAX_PCT:
+        failed["move"] += 1
+        r["moved_too_much"] = True
+        failed["study_only"].append(r)
+        # listed once, in the study-only section; not repeated in the rejected table
+        return
+    if not (RELVOL_MIN <= r["relvol"] <= RELVOL_CAP):
+        failed["rvol"] += 1
+        drop(r, f"RVOL {r['relvol']}x outside {RELVOL_MIN}-{RELVOL_CAP}x", "rvol")
+        return
+    if r["dollar_vol"] < MIN_DOLLAR_VOL:
+        failed["liquidity"] += 1
+        drop(r, f"only ${r['dollar_vol']/1e6:.2f}M traded", "liquidity")
+        return
+    if r["chg1_pct"] <= 0:
+        failed["not_up"] += 1
+        drop(r, f"down {r['chg1_pct']}% on the day", "not_up")
+        return
+    if enrich:
+        try:
+            enrich(r)
+        except Exception as e:
+            # a data-source hiccup makes the float unverified, it does not drop the name
+            print(f"enrich failed {r.get('ticker')}: {e}")
+    fl = r.get("float_shares")
+    if not _num(fl):
+        r["float_status"] = "unverified"
+        r["suitability"], r["suitability_reasons"] = suitability(r, "unverified")
+        unverified.append(r)
+        return
+    if FLOAT_MIN <= fl < FLOAT_MAX:
+        r["float_status"] = "verified"
+        r["suitability"], r["suitability_reasons"] = suitability(r, "verified")
+        matches.append(r)
+    else:
+        failed["float"] += 1
+        drop(r, f"float {fl/1e6:.1f}M outside 1M-20M", "float")
 
 
 def legacy_ranked(rows, top_n=3):
@@ -227,7 +271,8 @@ def render(day, matches, unverified, failed, legacy, screened, band):
     L.append("")
     L.append(f"المرشحون المستبعدون: سعر {failed['price']} · تحرك أكثر من 50% {failed.get('move', 0)} · "
              f"RVOL {failed['rvol']} · سيولة {failed['liquidity']} · "
-             f"ليس صاعداً {failed['not_up']} · فلوت خارج النطاق {failed['float']}")
+             f"ليس صاعداً {failed['not_up']} · فلوت خارج النطاق {failed['float']} · "
+             f"صفوف غير قابلة للتقييم {failed.get('error', 0)}")
     L.append("")
     return "\n".join(L)
 
