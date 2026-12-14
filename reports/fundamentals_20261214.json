@@ -1,0 +1,38 @@
+{
+ "date": "20261214",
+ "stocks": [
+  {
+   "ticker": "ZSQR",
+   "name": "Z Squared Inc.",
+   "sector": "Technology",
+   "industry": "Software - Infrastructure",
+   "price_used": 3.0,
+   "shares_outstanding": 53231351,
+   "market_cap": 159694053.0,
+   "market_cap_source": "price 3.0 x shares outstanding 53,231,351 (yfinance, session close 20261214)",
+   "float_shares": 51695094
+  },
+  {
+   "ticker": "SFIX",
+   "name": "Stitch Fix, Inc.",
+   "sector": "Consumer Cyclical",
+   "industry": "Apparel Retail",
+   "price_used": 3.45,
+   "shares_outstanding": 111379916,
+   "market_cap": 384260710.20000005,
+   "market_cap_source": "price 3.45 x shares outstanding 111,379,916 (yfinance, session close 20261214)",
+   "float_shares": 105808286
+  },
+  {
+   "ticker": "MATH",
+   "name": "Metalpha Technology Holding Lim",
+   "sector": "Financial Services",
+   "industry": "Capital Markets",
+   "price_used": 1.06,
+   "shares_outstanding": 47682152,
+   "market_cap": 50543081.120000005,
+   "market_cap_source": "price 1.06 x shares outstanding 47,682,152 (yfinance, session close 20261214)",
+   "float_shares": 27127428
+  }
+ ]
+}

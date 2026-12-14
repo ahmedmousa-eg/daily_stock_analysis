@@ -1,31 +1,31 @@
 {
  "picks": [
   {
-   "ticker": "YSXT",
-   "close": 3.34,
-   "chg1_pct": 530.19,
-   "chg5_pct": 154.96,
+   "ticker": "ZSQR",
+   "close": 3.0,
+   "chg1_pct": 79.64,
+   "chg5_pct": 87.5,
+   "relvol": 3.31,
+   "volume": 1525900,
+   "score": 289.66
+  },
+  {
+   "ticker": "SFIX",
+   "close": 3.45,
+   "chg1_pct": 55.41,
+   "chg5_pct": 33.2,
+   "relvol": 3.7,
+   "volume": 26897900,
+   "score": 214.71
+  },
+  {
+   "ticker": "MATH",
+   "close": 1.06,
+   "chg1_pct": 19.1,
+   "chg5_pct": 32.5,
    "relvol": 4.96,
-   "volume": 44891800,
-   "score": 2678.33
-  },
-  {
-   "ticker": "HDRN",
-   "close": 0.34,
-   "chg1_pct": 56.68,
-   "chg5_pct": 79.89,
-   "relvol": 3.32,
-   "volume": 4715300,
-   "score": 212.16
-  },
-  {
-   "ticker": "AURE",
-   "close": 0.764,
-   "chg1_pct": 67.54,
-   "chg5_pct": -7.39,
-   "relvol": 1.82,
-   "volume": 7316900,
-   "score": 120.77
+   "volume": 2515000,
+   "score": 104.56
   }
  ]
 }

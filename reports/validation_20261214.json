@@ -1,0 +1,29 @@
+{
+ "date": "20261214",
+ "generated_at_utc": "2026-12-14 10:27:15",
+ "generated_at_cairo": "2026-12-14 12:27",
+ "price_basis": "previous session close",
+ "second_vendor": "cnbc.com public quote service (CTA feed)",
+ "divergence_rule": "flagged when |yahoo - nasdaq| > max(1% of price, $0.02)",
+ "names": [
+  {
+   "ticker": "ZSQR",
+   "primary_close": 3.0,
+   "primary_source": "yahoo daily close (scanner)",
+   "second_close": 3.0,
+   "second_previous_close": 3.0,
+   "second_source": "cnbc.com public quote service (CTA feed)",
+   "venue_market_status": "PRE_MKT",
+   "venue_close_stamp": "12/11/26 EST",
+   "venue_exchange": "NASDAQ",
+   "extended_market": {
+    "session": "PRE_MKT",
+    "price": 2.66,
+    "stamp": "5:19 AM EST"
+   },
+   "second_day_high": 0.0,
+   "second_day_low": 0.0,
+   "second_volume": "1,124,509",
+   "divergence_abs": 0.0,
+   "divergence_pct": 0.0,
+   "divergent": 
