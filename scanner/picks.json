@@ -1,31 +1,31 @@
 {
  "picks": [
   {
-   "ticker": "ZSQR",
-   "close": 3.0,
-   "chg1_pct": 79.64,
-   "chg5_pct": 87.5,
-   "relvol": 3.31,
-   "volume": 1525900,
-   "score": 289.66
+   "ticker": "ESYN",
+   "close": 2.92,
+   "chg1_pct": 217.39,
+   "chg5_pct": 192.0,
+   "relvol": 5.0,
+   "volume": 78415700,
+   "score": 1144.26
   },
   {
-   "ticker": "SFIX",
-   "close": 3.45,
-   "chg1_pct": 55.41,
-   "chg5_pct": 33.2,
-   "relvol": 3.7,
-   "volume": 26897900,
-   "score": 214.71
+   "ticker": "BYSI",
+   "close": 0.529,
+   "chg1_pct": 55.59,
+   "chg5_pct": -8.0,
+   "relvol": 4.99,
+   "volume": 137524200,
+   "score": 275.04
   },
   {
-   "ticker": "MATH",
-   "close": 1.06,
-   "chg1_pct": 19.1,
-   "chg5_pct": 32.5,
-   "relvol": 4.96,
-   "volume": 2515000,
-   "score": 104.56
+   "ticker": "YAAS",
+   "close": 2.37,
+   "chg1_pct": 43.64,
+   "chg5_pct": -53.35,
+   "relvol": 4.86,
+   "volume": 44625300,
+   "score": 196.27
   }
  ]
 }
