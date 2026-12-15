@@ -1,7 +1,7 @@
 {
  "date": "20261215",
- "generated_at_utc": "2026-12-15 10:02:52",
- "generated_at_cairo": "2026-12-15 12:02",
+ "generated_at_utc": "2026-12-15 10:56:26",
+ "generated_at_cairo": "2026-12-15 12:56",
  "price_basis": "previous session close",
  "second_vendor": "cnbc.com public quote service (CTA feed)",
  "divergence_rule": "flagged when |yahoo - nasdaq| > max(1% of price, $0.02)",
@@ -18,8 +18,8 @@
    "venue_exchange": "NASDAQ",
    "extended_market": {
     "session": "PRE_MKT",
-    "price": 2.69,
-    "stamp": "5:01 AM EST"
+    "price": 2.56,
+    "stamp": "5:56 AM EST"
    },
    "second_day_high": 0.0,
    "second_day_low": 0.0,
