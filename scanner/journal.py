@@ -69,6 +69,18 @@ def _bars(ticker, days=30):
     return out
 
 
+def _bar_on(bars, day):
+    """The bar for exactly this session, or None.
+
+    A measurement is only valid against the session it set out to measure, so
+    the journal never substitutes a neighbouring session.
+    """
+    for b in bars:
+        if str(b.get("day")) == str(day):
+            return b
+    return None
+
+
 def _next_session(bars, day):
     later = [b for b in bars if b["day"] > str(day)]
     return later[0] if later else None
@@ -104,36 +116,90 @@ def session_closed(day, now=None):
 
 
 def find_scoreable_day(today=None, now=None, lookback=10):
-    """The most recent day that has a gate report AND whose next session has
-    closed. Older unrecorded days are still picked up when the newest one is
-    waiting on a session. Returns (day, reason); day is None when nothing can
-    be scored yet, with the reason on stdout."""
+    """(day, reason, rescore) for the most recent record that still needs work.
+
+    Three states, and only one of them is retried:
+      names 0                     a genuine zero-pick day; final, never rewritten
+      names > 0, scored > 0       already measured; final
+      names > 0, scored 0         pending: the session closed without a usable
+                                  close, so it is re-attempted on later runs,
+                                  against that same session only
+    """
     today = today or datetime.date.today()
     d = previous_trading_day(today)
-    seen, recorded, pending = [], [], None
+    seen, settled, pending = [], [], None
     for _ in range(lookback):
         gate = os.path.join(REPORTS, "his_gate_%s.json" % d)
         if os.path.exists(gate):
-            if os.path.exists(os.path.join(REPORTS, "journal_%s.json" % d)):
-                recorded.append(d)
+            gate_doc = {}
+            try:
+                with open(gate) as f:
+                    gate_doc = json.load(f)
+            except Exception:
+                gate_doc = {}
+            jp = os.path.join(REPORTS, "journal_%s.json" % d)
+            if os.path.exists(jp):
+                rec = {}
+                try:
+                    with open(jp) as f:
+                        rec = json.load(f)
+                except Exception:
+                    rec = {}
+                summ = rec.get("summary") or {}
+                names = summ.get("names") or 0
+                scored = summ.get("scored") or 0
+                if names == 0:
+                    settled.append(d)          # zero-pick day: final
+                elif scored > 0:
+                    settled.append(d)          # measured: final
+                else:
+                    target = _recorded_target(rec, gate_doc, d)
+                    if target is None:
+                        pending = ("record %s is unscored and its gate report names no "
+                                   "session, so the session it measures cannot be fixed" % d)
+                    elif session_closed(target, now=now):
+                        return d, ("pending record %s: 0 of %d scored; retrying the "
+                                   "%s session" % (d, names, target)), True
+                    elif target is not None:
+                        pending = ("record %s is waiting on the %s session, which has "
+                                   "not closed yet" % (d, target))
             else:
                 nxt = next_trading_day(d)
                 if session_closed(nxt, now=now):
-                    return d, "gate report %s, scored against the %s session" % (d, nxt)
+                    return d, "gate report %s, scored against the %s session" % (d, nxt), False
                 pending = ("gate report %s exists, but it is scored against the %s "
                            "session and that session has not closed yet" % (d, nxt))
         seen.append(d)
         d = previous_trading_day(datetime.datetime.strptime(d, "%Y%m%d").date())
     if pending:
-        return None, pending
-    if recorded:
+        return None, pending, False
+    if settled:
         return None, ("%s already recorded; nothing new to score"
-                      % ", ".join(recorded[:3]))
+                      % ", ".join(settled[:3])), False
     return None, ("no gate report in the last %d trading days (%s)"
-                  % (lookback, ", ".join(seen[:4])))
+                  % (lookback, ", ".join(seen[:4]))), False
 
 
-def build(day, write=True, strict=True):
+def _recorded_target(rec, gate, day):
+    """The session a record set out to measure.
+
+    The gate report's own session wins: it says which session its closes came
+    from, and a retry must measure the session after that one. A record's stored
+    target is only a fallback, and when nothing fixes the session the answer is
+    None: the record stays pending rather than being scored against a guess.
+    """
+    if gate.get("session"):
+        return next_trading_day(str(gate["session"]))
+    t = rec.get("target_session")
+    if t:
+        return str(t)
+    for r in rec.get("names") or []:
+        if r.get("next_day"):
+            return str(r["next_day"])
+    return None
+
+
+def build(day, write=True, strict=True, rescore=False, target=None):
     src = os.path.join(REPORTS, "his_gate_%s.json" % day)
     if not os.path.exists(src):
         if strict:
@@ -142,6 +208,7 @@ def build(day, write=True, strict=True):
     with open(src) as f:
         gate = json.load(f)
     base = str(gate.get("session") or day)   # the session the numbers came from
+    target = str(target or next_trading_day(base))   # the session to measure
     names = gate.get("matches", []) + gate.get("unverified", [])
     rows = []
     for n in names:
@@ -156,7 +223,7 @@ def build(day, write=True, strict=True):
             "suitability": n.get("suitability"),
         }
         try:
-            nx = _next_session(_bars(t), base)
+            nx = _bar_on(_bars(t), target)
         except Exception as e:
             nx = None
             row["score_error"] = str(e)[:120]
@@ -167,7 +234,7 @@ def build(day, write=True, strict=True):
             # and do not let a missing close read as "did not go down"
             row["next_day"] = nx["day"]
             row["unscored_reason"] = (
-                "next session %s has no %s in the data feed; not scored"
+                "session %s has no %s in the data feed; not scored"
                 % (nx["day"], "close" if close is None else "open"))
             print("journal: %s not scored - %s" % (t, row["unscored_reason"]))
         elif nx:
@@ -186,7 +253,8 @@ def build(day, write=True, strict=True):
             row["down_at_next_close"] = close < open_
         else:
             row["next_day"] = None
-            row["unscored_reason"] = "no session after %s in the data feed" % base
+            row["unscored_reason"] = ("session %s has no bar in the data feed yet"
+                                      % target)
         rows.append(row)
     scored = [r for r in rows if _finite(r.get("open_to_close_pct")) is not None]
     summary = {
@@ -208,12 +276,37 @@ def build(day, write=True, strict=True):
                            "5-second pullbacks. No tick data in this pipeline."),
         "summary": summary,
         "names": rows,
+        "target_session": target,
         "generated_at_utc": datetime.datetime.utcnow().strftime("%Y-%m-%d %H:%M:%S"),
     }
+    if rescore:
+        prev = {}
+        try:
+            with open(os.path.join(REPORTS, "journal_%s.json" % day)) as f:
+                prev = json.load(f)
+        except Exception:
+            prev = {}
+        if not scored:
+            # still no usable price: leave the record exactly as it is
+            out["wrote"] = False
+            out["pending_reason"] = ("session %s still has no usable price for any name; "
+                                     "the record stays pending and unchanged" % target)
+            return out
+        run_day = datetime.datetime.now().strftime("%Y%m%d")
+        out["rescored"] = True
+        out["rescored_at_utc"] = datetime.datetime.utcnow().strftime("%Y-%m-%d %H:%M:%S")
+        out["rescored_on_run"] = run_day
+        out["first_recorded_at_utc"] = prev.get("generated_at_utc")
+        out["previous_summary"] = prev.get("summary")
+        out["rescore_note"] = ("first written %s with no usable close for %s; scored on "
+                               "the %s run against that same session"
+                               % (prev.get("generated_at_utc"), target, run_day))
     if write:
         os.makedirs(REPORTS, exist_ok=True)
+        payload = {k: v for k, v in out.items() if k not in ("wrote", "pending_reason")}
         with open(os.path.join(REPORTS, "journal_%s.json" % day), "w") as f:
-            json.dump(out, f, indent=1, ensure_ascii=False)
+            json.dump(payload, f, indent=1, ensure_ascii=False)
+    out.setdefault("wrote", True)
     return out
 
 
@@ -251,18 +344,22 @@ def main(argv=None):
     cmd = argv[0] if argv else "summary"
 
     if cmd == "record-previous":
-        day, reason = find_scoreable_day()
+        day, reason, rescore = find_scoreable_day()
         if day is None:
             print("journal: nothing recorded - " + reason)
             return 0
-        out = build(day, strict=False)
+        out = build(day, strict=False, rescore=rescore)
         if out is None:
             print("journal: nothing recorded - gate report for %s vanished" % day)
             return 0
+        if out.get("wrote") is False:
+            print("journal: %s stays pending - %s" % (day, out.get("pending_reason")))
+            return 0
         s = out["summary"]
-        print("journal: recorded %s - %d names, %d scored, %d down at the next close "
+        print("journal: %s %s - %d names, %d scored, %d down at the next close "
               "(reports/journal_%s.json) [%s]"
-              % (day, s["names"], s["scored"], s["down_at_next_close"], day, reason))
+              % ("rescored" if out.get("rescored") else "recorded",
+                 day, s["names"], s["scored"], s["down_at_next_close"], day, reason))
         return 0
 
     if cmd == "record":
