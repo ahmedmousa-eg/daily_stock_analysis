@@ -212,7 +212,7 @@ def fmt_float(v):
     return f"{v/1e6:.1f}M" if v >= 1e6 else f"{v:,.0f}"
 
 
-def render(day, matches, unverified, failed, legacy, screened, band):
+def render(day, matches, unverified, failed, legacy, screened, band, meta=None):
     L = []
     L.append(f"# فلتر قواعد أحمد خالد — {day}")
     L.append("")
@@ -220,6 +220,16 @@ def render(day, matches, unverified, failed, legacy, screened, band):
     L.append("")
     L.append(f"النطاق السعري: ${band[0]:.2f} – ${band[1]:.2f} | الأسهم التي دخلت الفحص: {screened}")
     L.append("")
+    meta = meta or {}
+    if meta.get("session"):
+        src = {"yahoo": "ياهو", "cnbc": "CNBC (احتياطي)"}.get(
+            meta.get("session_source"), meta.get("session_source"))
+        L.append(f"جلسة الأرقام: {meta['session']} (المصدر: {src})")
+        L.append("")
+        if meta.get("session_stale"):
+            L.append(f"> تحذير: أحدث جلسة في المصدر ({meta.get('feed_newest')}) بلا إغلاق، "
+                     f"والأرقام أدناه من جلسة {meta['session']} وليست جلسة اليوم.")
+            L.append("")
     L.append("## مطابقات الفلتر")
     L.append("")
     L.append(f"> {SCREEN_NOTE}.")
@@ -288,11 +298,12 @@ def render(day, matches, unverified, failed, legacy, screened, band):
     return "\n".join(L)
 
 
-def run(rows, day=None, enrich=None, write=True):
+def run(rows, day=None, enrich=None, write=True, meta=None):
     day = day or datetime.datetime.now().strftime("%Y%m%d")
     matches, unverified, failed = gate(rows, enrich=enrich)
     legacy = legacy_ranked(rows)
-    text = render(day, matches, unverified, failed, legacy, len(rows), (PRICE_MIN, PRICE_MAX))
+    text = render(day, matches, unverified, failed, legacy, len(rows),
+                  (PRICE_MIN, PRICE_MAX), meta=meta)
     _now = datetime.datetime.utcnow()
     data = {
         "date": day, "staged": True, "band": [PRICE_MIN, PRICE_MAX],
@@ -301,6 +312,10 @@ def run(rows, day=None, enrich=None, write=True):
         "gate": {"rvol": [RELVOL_MIN, RELVOL_CAP], "min_dollar_vol": MIN_DOLLAR_VOL,
                  "float": [FLOAT_MIN, FLOAT_MAX], "up_today": True},
         "screened": len(rows),
+        "session": (meta or {}).get("session"),
+        "session_source": (meta or {}).get("session_source"),
+        "session_stale": bool((meta or {}).get("session_stale")),
+        "feed_newest": (meta or {}).get("feed_newest"),
         "matches": matches, "unverified": unverified, "legacy": legacy,
         "study_only": failed.get("study_only", []),
         "rejected": failed.get("rejected", []),
@@ -319,20 +334,31 @@ def run(rows, day=None, enrich=None, write=True):
 
 
 def load_candidates(day=None):
-    """Rows from scan.py when it already ran today; otherwise screen afresh."""
+    """(rows, meta) from scan.py when it already ran today; otherwise screen afresh.
+
+    meta carries the session the numbers came from, so a session that is older
+    than the run date cannot pass for today's.
+    """
     day = day or datetime.datetime.now().strftime("%Y%m%d")
     path = os.path.join(REPORTS, f"candidates_{day}.json")
     if os.path.exists(path):
         try:
             with open(path) as f:
-                return json.load(f).get("rows", [])
+                payload = json.load(f)
+            meta = {k: payload.get(k) for k in
+                    ("session", "session_source", "session_stale",
+                     "feed_newest", "tickers_read", "session_coverage")}
+            return payload.get("rows", []), meta
         except Exception as e:
             print(f"candidates unreadable ({e}); screening instead")
-    return legacy_scan.screen(legacy_scan.load_universe())
+    screened = legacy_scan.screen(legacy_scan.load_universe())
+    if isinstance(screened, tuple):
+        return screened
+    return screened, {}
 
 
 def main():
-    rows = load_candidates()
+    rows, meta = load_candidates()
 
     def enrich(r):
         try:
@@ -344,7 +370,7 @@ def main():
         r["sector"] = info.get("sector") or ""
         r["market_cap"] = info.get("marketCap")
 
-    text, data = run(rows, enrich=enrich)
+    text, data = run(rows, enrich=enrich, meta=meta)
     print(text)
 
 
