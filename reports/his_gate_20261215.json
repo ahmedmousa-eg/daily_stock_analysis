@@ -3749,5 +3749,10 @@
   "repeated scanner alerts (needs several intraday runs, not one daily snapshot)",
   "short interest / zero-to-borrow (borrow availability is broker-side)",
   "entry confirmations: VWAP, 9 EMA, Level 2, Time & Sales, spread, 5s pullback"
- ]
+ ],
+ "session": "20261214",
+ "session_source": "yahoo",
+ "session_stale": false,
+ "feed_newest": "20261214",
+ "session_note": "added 2026-12-16: every close in this report matches the 2026-12-14 session in the feed; the file name is the run date, not the session"
 }
