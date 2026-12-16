@@ -9,10 +9,11 @@
  "cannot_measure": "his entry rules: Level 2, time & sales, spread, 5-second pullbacks. No tick data in this pipeline.",
  "summary": {
   "names": 1,
-  "scored": 1,
+  "scored": 0,
   "down_at_next_close": 0,
-  "mean_open_to_close_pct": NaN,
-  "median_open_to_close_pct": NaN
+  "mean_open_to_close_pct": null,
+  "median_open_to_close_pct": null,
+  "unscored": 1
  },
  "names": [
   {
@@ -24,15 +25,8 @@
    "report_float": 10568384,
    "suitability": "suitable",
    "next_day": "20261215",
-   "next_open": 2.5367,
-   "next_close": NaN,
-   "next_high": 2.58,
-   "next_low": 2.388,
-   "open_to_close_pct": NaN,
-   "max_up_from_open_pct": 1.71,
-   "max_down_from_open_pct": -5.86,
-   "down_at_next_close": false
+   "unscored_reason": "next session 20261215 has no close in the data feed; not scored"
   }
  ],
- "generated_at_utc": "2026-12-16 09:01:11"
+ "generated_at_utc": "2026-12-16 11:30:18"
 }
