@@ -1,0 +1,38 @@
+{
+ "date": "20261216",
+ "stocks": [
+  {
+   "ticker": "ESYN",
+   "name": "",
+   "sector": "",
+   "industry": "",
+   "price_used": 2.92,
+   "shares_outstanding": null,
+   "market_cap": null,
+   "market_cap_source": null,
+   "float_shares": null
+  },
+  {
+   "ticker": "BYSI",
+   "name": "",
+   "sector": "",
+   "industry": "",
+   "price_used": 0.529,
+   "shares_outstanding": null,
+   "market_cap": null,
+   "market_cap_source": null,
+   "float_shares": null
+  },
+  {
+   "ticker": "YAAS",
+   "name": "",
+   "sector": "",
+   "industry": "",
+   "price_used": 2.37,
+   "shares_outstanding": null,
+   "market_cap": null,
+   "market_cap_source": null,
+   "float_shares": null
+  }
+ ]
+}

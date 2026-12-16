@@ -4,28 +4,28 @@
    "ticker": "ESYN",
    "close": 2.92,
    "chg1_pct": 217.39,
-   "chg5_pct": 192.0,
+   "chg5_pct": 178.1,
    "relvol": 5.0,
-   "volume": 78415700,
-   "score": 1144.26
+   "volume": 78963600,
+   "score": 1140.09
   },
   {
    "ticker": "BYSI",
    "close": 0.529,
    "chg1_pct": 55.59,
-   "chg5_pct": -8.0,
+   "chg5_pct": -4.86,
    "relvol": 4.99,
-   "volume": 137524200,
-   "score": 275.04
+   "volume": 138015100,
+   "score": 275.99
   },
   {
    "ticker": "YAAS",
    "close": 2.37,
    "chg1_pct": 43.64,
-   "chg5_pct": -53.35,
-   "relvol": 4.86,
-   "volume": 44625300,
-   "score": 196.27
+   "chg5_pct": -50.63,
+   "relvol": 4.87,
+   "volume": 44751600,
+   "score": 197.1
   }
  ]
 }

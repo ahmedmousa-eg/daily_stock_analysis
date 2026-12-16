@@ -1,0 +1,38 @@
+{
+ "date": "20261214",
+ "label": "filter performance, not his performance",
+ "measured_from": "next session open to next session close",
+ "biases": [
+  "paper fill at the next open is optimistic on names this thin; his size moves the price",
+  "the universe changes between runs; names that dropped out stop being counted"
+ ],
+ "cannot_measure": "his entry rules: Level 2, time & sales, spread, 5-second pullbacks. No tick data in this pipeline.",
+ "summary": {
+  "names": 1,
+  "scored": 1,
+  "down_at_next_close": 0,
+  "mean_open_to_close_pct": NaN,
+  "median_open_to_close_pct": NaN
+ },
+ "names": [
+  {
+   "ticker": "ANNA",
+   "label": "match",
+   "report_close": 2.41,
+   "report_chg_pct": 17.85,
+   "report_relvol": 4.49,
+   "report_float": 10568384,
+   "suitability": "suitable",
+   "next_day": "20261215",
+   "next_open": 2.5367,
+   "next_close": NaN,
+   "next_high": 2.58,
+   "next_low": 2.388,
+   "open_to_close_pct": NaN,
+   "max_up_from_open_pct": 1.71,
+   "max_down_from_open_pct": -5.86,
+   "down_at_next_close": false
+  }
+ ],
+ "generated_at_utc": "2026-12-16 09:01:11"
+}
