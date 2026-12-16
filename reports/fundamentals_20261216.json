@@ -3,36 +3,36 @@
  "stocks": [
   {
    "ticker": "ESYN",
-   "name": "",
-   "sector": "",
-   "industry": "",
+   "name": "EnerSyn Global Inc.",
+   "sector": "Consumer Cyclical",
+   "industry": "Restaurants",
    "price_used": 2.92,
-   "shares_outstanding": null,
-   "market_cap": null,
-   "market_cap_source": null,
-   "float_shares": null
+   "shares_outstanding": 33726400,
+   "market_cap": 98481088.0,
+   "market_cap_source": "price 2.92 x shares outstanding 33,726,400 (yfinance, session close 20261216)",
+   "float_shares": 1444502
   },
   {
    "ticker": "BYSI",
-   "name": "",
-   "sector": "",
-   "industry": "",
+   "name": "BeyondSpring, Inc.",
+   "sector": "Healthcare",
+   "industry": "Biotechnology",
    "price_used": 0.529,
-   "shares_outstanding": null,
-   "market_cap": null,
-   "market_cap_source": null,
-   "float_shares": null
+   "shares_outstanding": 41409059,
+   "market_cap": 21905392.211000003,
+   "market_cap_source": "price 0.529 x shares outstanding 41,409,059 (yfinance, session close 20261216)",
+   "float_shares": 32974448
   },
   {
    "ticker": "YAAS",
-   "name": "",
-   "sector": "",
-   "industry": "",
+   "name": "Youxin Technology Ltd",
+   "sector": "Technology",
+   "industry": "Software - Application",
    "price_used": 2.37,
-   "shares_outstanding": null,
-   "market_cap": null,
-   "market_cap_source": null,
-   "float_shares": null
+   "shares_outstanding": 3628226,
+   "market_cap": 8598895.620000001,
+   "market_cap_source": "price 2.37 x shares outstanding 3,628,226 (yfinance, session close 20261216)",
+   "float_shares": 1004919
   }
  ]
 }

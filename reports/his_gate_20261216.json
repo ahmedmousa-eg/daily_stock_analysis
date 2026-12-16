@@ -5,8 +5,8 @@
   1.0,
   5.0
  ],
- "generated_at_utc": "2026-12-16 08:58:16",
- "generated_at_cairo": "2026-12-16 10:58",
+ "generated_at_utc": "2026-12-16 10:00:49",
+ "generated_at_cairo": "2026-12-16 12:00",
  "gate": {
   "rvol": [
    3.0,
@@ -20,8 +20,7 @@
   "up_today": true
  },
  "screened": 449,
- "matches": [],
- "unverified": [
+ "matches": [
   {
    "ticker": "YAAS",
    "close": 2.37,
@@ -31,42 +30,18 @@
    "volume": 44751600,
    "score": 197.1,
    "dollar_vol": 106061292.0,
-   "float_shares": null,
-   "sector": "",
-   "market_cap": null,
-   "float_status": "unverified",
-   "screen_label": "غير مطابق للفلتر اليومي",
+   "float_shares": 1004919,
+   "sector": "Technology",
+   "market_cap": 19964530,
+   "float_status": "verified",
+   "screen_label": "مطابق للفلتر اليومي",
    "screen_note": "للمتابعة فقط - المحفز والتخفيف والتأكيدات مش مفحوصة",
-   "suitability": "not suitable",
+   "suitability": "suitable",
    "suitability_reasons": [
-    "float unverified",
+    "float verified inside 1M-20M",
     "RVOL 4.87x",
     "$106.1M traded",
     "up 43.64% on the day",
-    "catalyst, dilution and live entry checks are not in this data"
-   ]
-  },
-  {
-   "ticker": "SANG",
-   "close": 4.94,
-   "chg1_pct": 5.56,
-   "chg5_pct": 6.7,
-   "relvol": 4.63,
-   "volume": 882200,
-   "score": 27.72,
-   "dollar_vol": 4358068.0,
-   "float_shares": null,
-   "sector": "",
-   "market_cap": null,
-   "float_status": "unverified",
-   "screen_label": "غير مطابق للفلتر اليومي",
-   "screen_note": "للمتابعة فقط - المحفز والتخفيف والتأكيدات مش مفحوصة",
-   "suitability": "not suitable",
-   "suitability_reasons": [
-    "float unverified",
-    "RVOL 4.63x",
-    "$4.4M traded",
-    "up 5.56% on the day",
     "catalyst, dilution and live entry checks are not in this data"
    ]
   },
@@ -79,15 +54,15 @@
    "volume": 1405400,
    "score": 24.43,
    "dollar_vol": 2234586.0,
-   "float_shares": null,
-   "sector": "",
-   "market_cap": null,
-   "float_status": "unverified",
-   "screen_label": "غير مطابق للفلتر اليومي",
+   "float_shares": 12936589,
+   "sector": "Consumer Cyclical",
+   "market_cap": 33630776,
+   "float_status": "verified",
+   "screen_label": "مطابق للفلتر اليومي",
    "screen_note": "للمتابعة فقط - المحفز والتخفيف والتأكيدات مش مفحوصة",
-   "suitability": "not suitable",
+   "suitability": "suitable",
    "suitability_reasons": [
-    "float unverified",
+    "float verified inside 1M-20M",
     "RVOL 4.39x",
     "$2.2M traded",
     "up 5.3% on the day",
@@ -103,21 +78,23 @@
    "volume": 3553800,
    "score": 28.41,
    "dollar_vol": 10448172.0,
-   "float_shares": null,
-   "sector": "",
-   "market_cap": null,
-   "float_status": "unverified",
-   "screen_label": "غير مطابق للفلتر اليومي",
+   "float_shares": 4475449,
+   "sector": "Industrials",
+   "market_cap": 25317992,
+   "float_status": "verified",
+   "screen_label": "مطابق للفلتر اليومي",
    "screen_note": "للمتابعة فقط - المحفز والتخفيف والتأكيدات مش مفحوصة",
-   "suitability": "not suitable",
+   "suitability": "suitable",
    "suitability_reasons": [
-    "float unverified",
+    "float verified inside 1M-20M",
     "RVOL 4.33x",
     "$10.4M traded",
     "up 7.3% on the day",
     "catalyst, dilution and live entry checks are not in this data"
    ]
-  },
+  }
+ ],
+ "unverified": [
   {
    "ticker": "XLAB",
    "close": 2.42,
@@ -128,8 +105,8 @@
    "score": 78.24,
    "dollar_vol": 27967698.0,
    "float_shares": null,
-   "sector": "",
-   "market_cap": null,
+   "sector": "Technology",
+   "market_cap": 140893184,
    "float_status": "unverified",
    "screen_label": "غير مطابق للفلتر اليومي",
    "screen_note": "للمتابعة فقط - المحفز والتخفيف والتأكيدات مش مفحوصة",
@@ -174,15 +151,15 @@
    "volume": 44751600,
    "score": 197.1,
    "dollar_vol": 106061292.0,
-   "float_shares": null,
-   "sector": "",
-   "market_cap": null,
-   "float_status": "unverified",
-   "screen_label": "غير مطابق للفلتر اليومي",
+   "float_shares": 1004919,
+   "sector": "Technology",
+   "market_cap": 19964530,
+   "float_status": "verified",
+   "screen_label": "مطابق للفلتر اليومي",
    "screen_note": "للمتابعة فقط - المحفز والتخفيف والتأكيدات مش مفحوصة",
-   "suitability": "not suitable",
+   "suitability": "suitable",
    "suitability_reasons": [
-    "float unverified",
+    "float verified inside 1M-20M",
     "RVOL 4.87x",
     "$106.1M traded",
     "up 43.64% on the day",
@@ -2957,6 +2934,14 @@
    "reason_code": "rvol"
   },
   {
+   "ticker": "SANG",
+   "close": 4.94,
+   "chg1_pct": 5.56,
+   "relvol": 4.63,
+   "reason": "float 22.3M outside 1M-20M",
+   "reason_code": "float"
+  },
+  {
    "ticker": "SATL",
    "close": 2.245,
    "chg1_pct": -9.48,
@@ -3754,7 +3739,7 @@
   "rvol": 377,
   "liquidity": 2,
   "not_up": 1,
-  "float": 0,
+  "float": 1,
   "move": 1,
   "error": 0
  },
