@@ -32,6 +32,17 @@ BIASES = [
 ]
 
 
+def _finite(v):
+    """A real number, or None. NaN and inf are not results."""
+    try:
+        f = float(v)
+    except (TypeError, ValueError):
+        return None
+    if f != f or f in (float("inf"), float("-inf")):
+        return None
+    return f
+
+
 def _bars(ticker, days=30):
     """Daily bars through yfinance, the same engine the scanner uses, so the
     journal and the picks cannot disagree about what a session was.
@@ -130,6 +141,7 @@ def build(day, write=True, strict=True):
         return None
     with open(src) as f:
         gate = json.load(f)
+    base = str(gate.get("session") or day)   # the session the numbers came from
     names = gate.get("matches", []) + gate.get("unverified", [])
     rows = []
     for n in names:
@@ -144,33 +156,48 @@ def build(day, write=True, strict=True):
             "suitability": n.get("suitability"),
         }
         try:
-            nx = _next_session(_bars(t), day)
+            nx = _next_session(_bars(t), base)
         except Exception as e:
             nx = None
             row["score_error"] = str(e)[:120]
-        if nx:
+        close = _finite(nx["close"]) if nx else None
+        open_ = _finite(nx["open"]) if nx else None
+        if nx and (close is None or open_ is None):
+            # the session exists but never produced a usable price: score nothing,
+            # and do not let a missing close read as "did not go down"
             row["next_day"] = nx["day"]
-            row["next_open"] = round(nx["open"], 4)
-            row["next_close"] = round(nx["close"], 4)
-            row["next_high"] = round(nx["high"], 4)
-            row["next_low"] = round(nx["low"], 4)
-            row["open_to_close_pct"] = round((nx["close"] / nx["open"] - 1) * 100, 2)
-            row["max_up_from_open_pct"] = round((nx["high"] / nx["open"] - 1) * 100, 2)
-            row["max_down_from_open_pct"] = round((nx["low"] / nx["open"] - 1) * 100, 2)
-            row["down_at_next_close"] = nx["close"] < nx["open"]
+            row["unscored_reason"] = (
+                "next session %s has no %s in the data feed; not scored"
+                % (nx["day"], "close" if close is None else "open"))
+            print("journal: %s not scored - %s" % (t, row["unscored_reason"]))
+        elif nx:
+            row["next_day"] = nx["day"]
+            row["next_open"] = round(open_, 4)
+            row["next_close"] = round(close, 4)
+            if _finite(nx["high"]) is not None:
+                row["next_high"] = round(_finite(nx["high"]), 4)
+            if _finite(nx["low"]) is not None:
+                row["next_low"] = round(_finite(nx["low"]), 4)
+            row["open_to_close_pct"] = round((close / open_ - 1) * 100, 2)
+            if _finite(nx["high"]) is not None:
+                row["max_up_from_open_pct"] = round((_finite(nx["high"]) / open_ - 1) * 100, 2)
+            if _finite(nx["low"]) is not None:
+                row["max_down_from_open_pct"] = round((_finite(nx["low"]) / open_ - 1) * 100, 2)
+            row["down_at_next_close"] = close < open_
         else:
             row["next_day"] = None
-            row["down_at_next_close"] = None
+            row["unscored_reason"] = "no session after %s in the data feed" % base
         rows.append(row)
-    scored = [r for r in rows if r.get("open_to_close_pct") is not None]
+    scored = [r for r in rows if _finite(r.get("open_to_close_pct")) is not None]
     summary = {
         "names": len(rows),
         "scored": len(scored),
-        "down_at_next_close": sum(1 for r in scored if r["down_at_next_close"]),
-        "mean_open_to_close_pct": (round(sum(r["open_to_close_pct"] for r in scored)
+        "down_at_next_close": sum(1 for r in scored if r.get("down_at_next_close")),
+        "mean_open_to_close_pct": (round(sum(_finite(r["open_to_close_pct"]) for r in scored)
                                          / len(scored), 2) if scored else None),
-        "median_open_to_close_pct": (sorted(r["open_to_close_pct"] for r in scored)
+        "median_open_to_close_pct": (sorted(_finite(r["open_to_close_pct"]) for r in scored)
                                      [len(scored) // 2] if scored else None),
+        "unscored": len(rows) - len(scored),
     }
     out = {
         "date": day,
@@ -202,8 +229,8 @@ def rolling():
         tot["scored"] += s.get("scored", 0)
         tot["down"] += s.get("down_at_next_close", 0)
         for r in d.get("names", []):
-            if r.get("open_to_close_pct") is not None:
-                tot["ret"].append(r["open_to_close_pct"])
+            if _finite(r.get("open_to_close_pct")) is not None:
+                tot["ret"].append(_finite(r["open_to_close_pct"]))
     rets = sorted(tot["ret"])
     return {
         "label": "filter performance, not his performance",
