@@ -1,7 +1,7 @@
 {
  "date": "20261217",
- "generated_at_utc": "2026-12-17 08:54:18",
- "generated_at_cairo": "2026-12-17 10:54",
+ "generated_at_utc": "2026-12-17 09:57:50",
+ "generated_at_cairo": "2026-12-17 11:57",
  "price_basis": "previous session close",
  "second_vendor": "cnbc.com public quote service (CTA feed)",
  "divergence_rule": "flagged when |yahoo - nasdaq| > max(1% of price, $0.02)",
@@ -18,8 +18,8 @@
    "venue_exchange": "NASDAQ",
    "extended_market": {
     "session": "PRE_MKT",
-    "price": 1.09,
-    "stamp": "3:53 AM EST"
+    "price": 1.08,
+    "stamp": "4:57 AM EST"
    },
    "second_day_high": 0.0,
    "second_day_low": 0.0,
@@ -69,8 +69,8 @@
    "venue_exchange": "NYSE",
    "extended_market": {
     "session": "PRE_MKT",
-    "price": 1.38,
-    "stamp": "1:42 AM EST"
+    "price": 1.44,
+    "stamp": "4:26 AM EST"
    },
    "second_day_high": 0.0,
    "second_day_low": 0.0,
@@ -104,8 +104,8 @@
    "venue_exchange": "NASDAQ",
    "extended_market": {
     "session": "PRE_MKT",
-    "price": 2.09,
-    "stamp": "3:49 AM EST"
+    "price": 2.17,
+    "stamp": "4:53 AM EST"
    },
    "second_day_high": 0.0,
    "second_day_low": 0.0,
