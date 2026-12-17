@@ -199,6 +199,62 @@ def _recorded_target(rec, gate, day):
     return None
 
 
+def _round2(x):
+    """Two decimals, halves away from zero. Python's round() is half-to-even, so
+    round(-4.625, 2) gives -4.62 where the conventional figure is -4.63, and a
+    binary float turns 1.345 into 1.34. Decimal on repr keeps both exact."""
+    if x is None:
+        return None
+    from decimal import Decimal, ROUND_HALF_UP
+    return float(Decimal(repr(float(x))).quantize(Decimal("0.01"),
+                                                  rounding=ROUND_HALF_UP))
+
+
+def _median(values):
+    """The median: the middle value, or the mean of the two middle values.
+
+    Taking element len // 2 is the upper-middle value when the count is even,
+    which is not the median and overstates a small sample with one big mover.
+    """
+    v = sorted(x for x in values if x is not None)
+    if not v:
+        return None
+    mid = len(v) // 2
+    if len(v) % 2:
+        return _round2(v[mid])
+    # decimal arithmetic for the midpoint: -3.24 + 5.93 is 2.6899999999999995 in
+    # binary floats, which would round the median to 1.34 instead of 1.35
+    from decimal import Decimal
+    mid_sum = Decimal(repr(float(v[mid - 1]))) + Decimal(repr(float(v[mid])))
+    return _round2(float(mid_sum / 2))
+
+
+def _reading(values):
+    """Median first, mean second, and a plain sentence when one name drives it."""
+    vals = [x for x in values if x is not None]
+    if not vals:
+        return {"median_open_to_close_pct": None, "mean_open_to_close_pct": None}
+    med = _median(vals)
+    mean = _round2(sum(vals) / len(vals))
+    biggest = max(vals, key=abs)
+    out = {"median_open_to_close_pct": med, "mean_open_to_close_pct": mean,
+           "largest_open_to_close_pct": biggest}
+    if abs(mean - med) > 5 and abs(biggest) > 2 * max(abs(med), 1.0):
+        out["mean_note"] = ("the mean is dominated by one name at %+.2f%%; read the "
+                            "median" % biggest)
+    return out
+
+
+def _stats(rows, label):
+    """One sample. Verified screen matches and unverified names are never pooled."""
+    group = [r for r in rows if r.get("label") == label]
+    scored = [r for r in group if _finite(r.get("open_to_close_pct")) is not None]
+    out = {"names": len(group), "scored": len(scored),
+           "down_at_next_close": sum(1 for r in scored if r.get("down_at_next_close"))}
+    out.update(_reading([_finite(r["open_to_close_pct"]) for r in scored]))
+    return out
+
+
 def build(day, write=True, strict=True, rescore=False, target=None):
     src = os.path.join(REPORTS, "his_gate_%s.json" % day)
     if not os.path.exists(src):
@@ -261,11 +317,11 @@ def build(day, write=True, strict=True, rescore=False, target=None):
         "names": len(rows),
         "scored": len(scored),
         "down_at_next_close": sum(1 for r in scored if r.get("down_at_next_close")),
-        "mean_open_to_close_pct": (round(sum(_finite(r["open_to_close_pct"]) for r in scored)
-                                         / len(scored), 2) if scored else None),
-        "median_open_to_close_pct": (sorted(_finite(r["open_to_close_pct"]) for r in scored)
-                                     [len(scored) // 2] if scored else None),
         "unscored": len(rows) - len(scored),
+        # the sample he acts on is the verified screen matches; unverified names
+        # are an appendix and are never pooled with them
+        "matches": _stats(rows, "match"),
+        "unverified": _stats(rows, "unverified"),
     }
     out = {
         "date": day,
@@ -312,31 +368,48 @@ def build(day, write=True, strict=True, rescore=False, target=None):
 
 def rolling():
     days = sorted(glob.glob(os.path.join(REPORTS, "journal_*.json")))
-    tot = {"days": 0, "names": 0, "scored": 0, "down": 0, "ret": []}
+    acc = {"match": {"names": 0, "scored": 0, "down": 0, "ret": []},
+           "unverified": {"names": 0, "scored": 0, "down": 0, "ret": []}}
+    n_days = 0
     for p in days:
         with open(p) as f:
             d = json.load(f)
-        s = d.get("summary", {})
-        tot["days"] += 1
-        tot["names"] += s.get("names", 0)
-        tot["scored"] += s.get("scored", 0)
-        tot["down"] += s.get("down_at_next_close", 0)
+        n_days += 1
         for r in d.get("names", []):
+            label = r.get("label") if r.get("label") in acc else "unverified"
+            a = acc[label]
+            a["names"] += 1
             if _finite(r.get("open_to_close_pct")) is not None:
-                tot["ret"].append(_finite(r["open_to_close_pct"]))
-    rets = sorted(tot["ret"])
-    return {
-        "label": "filter performance, not his performance",
-        "days_recorded": tot["days"],
-        "names": tot["names"],
-        "scored": tot["scored"],
-        "down_at_next_close": tot["down"],
-        "down_rate_pct": (round(tot["down"] / tot["scored"] * 100, 1)
-                          if tot["scored"] else None),
-        "mean_pct": round(sum(rets) / len(rets), 2) if rets else None,
-        "median_pct": rets[len(rets) // 2] if rets else None,
-        "biases": BIASES,
-    }
+                a["scored"] += 1
+                a["ret"].append(_finite(r["open_to_close_pct"]))
+                if r.get("down_at_next_close"):
+                    a["down"] += 1
+    out = {"label": "filter performance, not his performance", "days_recorded": n_days}
+    for label, a in acc.items():
+        block = {"names": a["names"], "scored": a["scored"],
+                 "down_at_next_close": a["down"],
+                 "down_rate_pct": (round(a["down"] / a["scored"] * 100, 1)
+                                   if a["scored"] else None)}
+        block.update(_reading(a["ret"]))
+        out[label] = block
+    out["biases"] = BIASES
+    return out
+
+
+def _report(out, verb, day, reason):
+    """Print the verified sample first, then the unverified appendix."""
+    s = out["summary"]
+    m = s.get("matches") or {}
+    u = s.get("unverified") or {}
+    print("journal: %s %s - matches: %d names, %d scored, %d down at the next close; "
+          "median %s%%, mean %s%%; unverified appendix: %d names, %d scored "
+          "(reports/journal_%s.json)%s"
+          % (verb, day, m.get("names", 0), m.get("scored", 0),
+             m.get("down_at_next_close", 0), m.get("median_open_to_close_pct"),
+             m.get("mean_open_to_close_pct"), u.get("names", 0), u.get("scored", 0),
+             day, (" [%s]" % reason) if reason else ""))
+    if m.get("mean_note"):
+        print("journal: " + m["mean_note"])
 
 
 def main(argv=None):
@@ -355,19 +428,13 @@ def main(argv=None):
         if out.get("wrote") is False:
             print("journal: %s stays pending - %s" % (day, out.get("pending_reason")))
             return 0
-        s = out["summary"]
-        print("journal: %s %s - %d names, %d scored, %d down at the next close "
-              "(reports/journal_%s.json) [%s]"
-              % ("rescored" if out.get("rescored") else "recorded",
-                 day, s["names"], s["scored"], s["down_at_next_close"], day, reason))
+        _report(out, "rescored" if out.get("rescored") else "recorded", day, reason)
         return 0
 
     if cmd == "record":
         day = argv[1] if len(argv) > 1 else datetime.datetime.now().strftime("%Y%m%d")
         out = build(day)
-        s = out["summary"]
-        print("journal: recorded %s - %d names, %d scored, %d down at the next close"
-              % (day, s["names"], s["scored"], s["down_at_next_close"]))
+        _report(out, "recorded", day, "")
         return 0
 
     print(json.dumps(rolling(), indent=1))
