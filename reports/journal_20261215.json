@@ -11,9 +11,25 @@
   "names": 4,
   "scored": 4,
   "down_at_next_close": 3,
-  "mean_open_to_close_pct": 27.06,
-  "median_open_to_close_pct": -3.24,
-  "unscored": 0
+  "unscored": 0,
+  "matches": {
+   "names": 3,
+   "scored": 3,
+   "down_at_next_close": 2,
+   "median_open_to_close_pct": -3.24,
+   "mean_open_to_close_pct": 38.08,
+   "largest_open_to_close_pct": 125.43,
+   "mean_note": "the mean is dominated by one name at +125.43%; read the median"
+  },
+  "unverified": {
+   "names": 1,
+   "scored": 1,
+   "down_at_next_close": 1,
+   "median_open_to_close_pct": -6.01,
+   "mean_open_to_close_pct": -6.01,
+   "largest_open_to_close_pct": -6.01
+  },
+  "samples_note": "top-level counts are totals across both samples; act on the matches block"
  },
  "names": [
   {
@@ -90,5 +106,6 @@
   }
  ],
  "target_session": "20261215",
- "generated_at_utc": "2026-12-17 08:57:20"
+ "generated_at_utc": "2026-12-17 15:23:06",
+ "summary_correction": "2026-12-17: the median was the upper-middle value for an even count, and the unverified name was pooled with the verified matches. Both fixed; the per-name results are unchanged."
 }
