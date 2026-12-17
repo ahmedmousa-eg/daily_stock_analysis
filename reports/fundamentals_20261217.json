@@ -1,0 +1,38 @@
+{
+ "date": "20261217",
+ "stocks": [
+  {
+   "ticker": "LIDR",
+   "name": "AEye, Inc.",
+   "sector": "Technology",
+   "industry": "Software - Infrastructure",
+   "price_used": 1.07,
+   "shares_outstanding": 46808204,
+   "market_cap": 50084778.28,
+   "market_cap_source": "price 1.07 x shares outstanding 46,808,204 (yfinance, session close 20261217)",
+   "float_shares": 41583472
+  },
+  {
+   "ticker": "CANG",
+   "name": "Cango Inc.",
+   "sector": "Financial Services",
+   "industry": "Capital Markets",
+   "price_used": 1.43,
+   "shares_outstanding": 39321967,
+   "market_cap": 56230412.809999995,
+   "market_cap_source": "price 1.43 x shares outstanding 39,321,967 (yfinance, session close 20261217)",
+   "float_shares": 16564188
+  },
+  {
+   "ticker": "TMCR",
+   "name": "The Metals Royalty Company Inc.",
+   "sector": "Basic Materials",
+   "industry": "Other Industrial Metals & Mining",
+   "price_used": 1.97,
+   "shares_outstanding": 67450877,
+   "market_cap": 132878227.69,
+   "market_cap_source": "price 1.97 x shares outstanding 67,450,877 (yfinance, session close 20261217)",
+   "float_shares": 21583606
+  }
+ ]
+}

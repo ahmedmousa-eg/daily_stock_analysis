@@ -1,0 +1,192 @@
+{
+ "date": "20261217",
+ "generated_at_utc": "2026-12-17 08:54:18",
+ "generated_at_cairo": "2026-12-17 10:54",
+ "price_basis": "previous session close",
+ "second_vendor": "cnbc.com public quote service (CTA feed)",
+ "divergence_rule": "flagged when |yahoo - nasdaq| > max(1% of price, $0.02)",
+ "names": [
+  {
+   "ticker": "LIDR",
+   "primary_close": 1.07,
+   "primary_source": "yahoo daily close (scanner)",
+   "second_close": 1.07,
+   "second_previous_close": 1.07,
+   "second_source": "cnbc.com public quote service (CTA feed)",
+   "venue_market_status": "PRE_MKT",
+   "venue_close_stamp": "12/16/26 EST",
+   "venue_exchange": "NASDAQ",
+   "extended_market": {
+    "session": "PRE_MKT",
+    "price": 1.09,
+    "stamp": "3:53 AM EST"
+   },
+   "second_day_high": 0.0,
+   "second_day_low": 0.0,
+   "second_volume": "80,842,497",
+   "divergence_abs": 0.0,
+   "divergence_pct": 0.0,
+   "divergent": false,
+   "price_basis": "previous session close (not a live price)",
+   "halt_check": {
+    "status": "not_implemented",
+    "reason": "halt state needs an intraday feed; not inferred from daily bars"
+   },
+   "dilution": {
+    "status": "ok",
+    "cik": 1818644,
+    "window_days": 240,
+    "filings": [
+     {
+      "form": "424B5",
+      "date": "2026-09-15",
+      "url": "https://www.sec.gov/Archives/edgar/data/1818644/000094787126000869/ss6825293_424b5.htm"
+     },
+     {
+      "form": "S-3/A",
+      "date": "2026-09-11",
+      "url": "https://www.sec.gov/Archives/edgar/data/1818644/000094787126000864/ss6813569_s3a.htm"
+     },
+     {
+      "form": "S-3",
+      "date": "2026-05-19",
+      "url": "https://www.sec.gov/Archives/edgar/data/1818644/000094787126000565/ss6342442_s3.htm"
+     }
+    ],
+    "dilution_flag": true,
+    "note": "registration forms in the window; a flag is a reason to look, not a verdict"
+   }
+  },
+  {
+   "ticker": "CANG",
+   "primary_close": 1.43,
+   "primary_source": "yahoo daily close (scanner)",
+   "second_close": 1.43,
+   "second_previous_close": 1.43,
+   "second_source": "cnbc.com public quote service (CTA feed)",
+   "venue_market_status": "PRE_MKT",
+   "venue_close_stamp": "12/16/26 EST",
+   "venue_exchange": "NYSE",
+   "extended_market": {
+    "session": "PRE_MKT",
+    "price": 1.38,
+    "stamp": "1:42 AM EST"
+   },
+   "second_day_high": 0.0,
+   "second_day_low": 0.0,
+   "second_volume": "7,612,063",
+   "divergence_abs": 0.0,
+   "divergence_pct": 0.0,
+   "divergent": false,
+   "price_basis": "previous session close (not a live price)",
+   "halt_check": {
+    "status": "not_implemented",
+    "reason": "halt state needs an intraday feed; not inferred from daily bars"
+   },
+   "dilution": {
+    "status": "ok",
+    "cik": 1725123,
+    "window_days": 240,
+    "filings": [],
+    "dilution_flag": false,
+    "note": "registration forms in the window; a flag is a reason to look, not a verdict"
+   }
+  },
+  {
+   "ticker": "TMCR",
+   "primary_close": 1.97,
+   "primary_source": "yahoo daily close (scanner)",
+   "second_close": 1.97,
+   "second_previous_close": 1.97,
+   "second_source": "cnbc.com public quote service (CTA feed)",
+   "venue_market_status": "PRE_MKT",
+   "venue_close_stamp": "12/16/26 EST",
+   "venue_exchange": "NASDAQ",
+   "extended_market": {
+    "session": "PRE_MKT",
+    "price": 2.09,
+    "stamp": "3:49 AM EST"
+   },
+   "second_day_high": 0.0,
+   "second_day_low": 0.0,
+   "second_volume": "1,007,554",
+   "divergence_abs": 0.0,
+   "divergence_pct": 0.0,
+   "divergent": false,
+   "price_basis": "previous session close (not a live price)",
+   "halt_check": {
+    "status": "not_implemented",
+    "reason": "halt state needs an intraday feed; not inferred from daily bars"
+   },
+   "dilution": {
+    "status": "ok",
+    "cik": 2087398,
+    "window_days": 240,
+    "filings": [
+     {
+      "form": "424B3",
+      "date": "2026-10-23",
+      "url": "https://www.sec.gov/Archives/edgar/data/2087398/000110465926118475/tm2611613-10_424b3.htm"
+     },
+     {
+      "form": "424B3",
+      "date": "2026-10-23",
+      "url": "https://www.sec.gov/Archives/edgar/data/2087398/000110465926118470/tm2625277-7_424b3.htm"
+     },
+     {
+      "form": "F-1/A",
+      "date": "2026-09-29",
+      "url": "https://www.sec.gov/Archives/edgar/data/2087398/000110465926111975/tm2625277-6_f1a.htm"
+     },
+     {
+      "form": "F-1",
+      "date": "2026-09-24",
+      "url": "https://www.sec.gov/Archives/edgar/data/2087398/000110465926110437/tm2611613-8_f1.htm"
+     },
+     {
+      "form": "F-1",
+      "date": "2026-09-24",
+      "url": "https://www.sec.gov/Archives/edgar/data/2087398/000110465926110429/tm2625277-4_f1.htm"
+     },
+     {
+      "form": "424B3",
+      "date": "2026-08-27",
+      "url": "https://www.sec.gov/Archives/edgar/data/2087398/000110465926102414/tm2624208d2_424b3.htm"
+     },
+     {
+      "form": "424B3",
+      "date": "2026-08-27",
+      "url": "https://www.sec.gov/Archives/edgar/data/2087398/000110465926102412/tm2624208d1_424b3.htm"
+     },
+     {
+      "form": "424B3",
+      "date": "2026-07-08",
+      "url": "https://www.sec.gov/Archives/edgar/data/2087398/000110465926081802/tm2618667-3_424b3.htm"
+     },
+     {
+      "form": "424B3",
+      "date": "2026-06-25",
+      "url": "https://www.sec.gov/Archives/edgar/data/2087398/000110465926077525/tm2616840-7_424b3.htm"
+     },
+     {
+      "form": "F-1",
+      "date": "2026-06-22",
+      "url": "https://www.sec.gov/Archives/edgar/data/2087398/000110465926076367/tm2616840-4_f1.htm"
+     },
+     {
+      "form": "424B3",
+      "date": "2026-05-12",
+      "url": "https://www.sec.gov/Archives/edgar/data/2087398/000110465926059008/tm2614192d2_424b3.htm"
+     },
+     {
+      "form": "424B3",
+      "date": "2026-05-07",
+      "url": "https://www.sec.gov/Archives/edgar/data/2087398/000110465926057169/tm26138512_424b3.htm"
+     }
+    ],
+    "dilution_flag": true,
+    "note": "registration forms in the window; a flag is a reason to look, not a verdict"
+   }
+  }
+ ]
+}
