@@ -1,0 +1,38 @@
+{
+ "date": "20261218",
+ "stocks": [
+  {
+   "ticker": "SMJF",
+   "name": "SMJ International Holdings Inc.",
+   "sector": "Consumer Cyclical",
+   "industry": "Textile Manufacturing",
+   "price_used": 0.638,
+   "shares_outstanding": 14937500,
+   "market_cap": 9530125.0,
+   "market_cap_source": "price 0.638 x shares outstanding 14,937,500 (yfinance, session close 20261218)",
+   "float_shares": 2705116
+  },
+  {
+   "ticker": "MLGO",
+   "name": "MicroAlgo, Inc.",
+   "sector": "Technology",
+   "industry": "Software - Infrastructure",
+   "price_used": 2.43,
+   "shares_outstanding": 10941519,
+   "market_cap": 26587891.17,
+   "market_cap_source": "price 2.43 x shares outstanding 10,941,519 (yfinance, session close 20261218)",
+   "float_shares": 5807321
+  },
+  {
+   "ticker": "XTIA",
+   "name": "XTI Aerospace, Inc.",
+   "sector": "Industrials",
+   "industry": "Aerospace & Defense",
+   "price_used": 0.956,
+   "shares_outstanding": 57640847,
+   "market_cap": 55104649.732,
+   "market_cap_source": "price 0.956 x shares outstanding 57,640,847 (yfinance, session close 20261218)",
+   "float_shares": 26319577
+  }
+ ]
+}

@@ -1,0 +1,3733 @@
+{
+ "date": "20261218",
+ "staged": true,
+ "band": [
+  1.0,
+  5.0
+ ],
+ "generated_at_utc": "2026-12-18 08:52:55",
+ "generated_at_cairo": "2026-12-18 10:52",
+ "gate": {
+  "rvol": [
+   3.0,
+   20.0
+  ],
+  "min_dollar_vol": 2000000,
+  "float": [
+   1000000,
+   20000000
+  ],
+  "up_today": true
+ },
+ "screened": 456,
+ "session": "20261217",
+ "session_source": "yahoo",
+ "session_stale": false,
+ "feed_newest": "20261217",
+ "matches": [],
+ "unverified": [],
+ "legacy": [
+  {
+   "ticker": "SMJF",
+   "close": 0.638,
+   "chg1_pct": 127.05,
+   "chg5_pct": -29.11,
+   "relvol": 4.37,
+   "volume": 10517400,
+   "score": 546.3,
+   "dollar_vol": 6710101.2
+  },
+  {
+   "ticker": "MLGO",
+   "close": 2.43,
+   "chg1_pct": 63.86,
+   "chg5_pct": 3.85,
+   "relvol": 4.88,
+   "volume": 7578300,
+   "score": 312.48,
+   "dollar_vol": 18415269.0,
+   "moved_too_much": true
+  },
+  {
+   "ticker": "XTIA",
+   "close": 0.956,
+   "chg1_pct": 56.98,
+   "chg5_pct": 33.52,
+   "relvol": 3.7,
+   "volume": 6484400,
+   "score": 220.67,
+   "dollar_vol": 6199086.399999999
+  }
+ ],
+ "study_only": [
+  {
+   "ticker": "MLGO",
+   "close": 2.43,
+   "chg1_pct": 63.86,
+   "chg5_pct": 3.85,
+   "relvol": 4.88,
+   "volume": 7578300,
+   "score": 312.48,
+   "dollar_vol": 18415269.0,
+   "moved_too_much": true
+  }
+ ],
+ "rejected": [
+  {
+   "ticker": "ABAT",
+   "close": 0.756,
+   "chg1_pct": 12.33,
+   "relvol": 1.03,
+   "reason": "price $0.756 outside $1.00-$5.00",
+   "reason_code": "price"
+  },
+  {
+   "ticker": "ABEO",
+   "close": 2.75,
+   "chg1_pct": 6.59,
+   "relvol": 0.68,
+   "reason": "RVOL 0.68x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "ABEV",
+   "close": 2.66,
+   "chg1_pct": 0.76,
+   "relvol": 0.65,
+   "reason": "RVOL 0.65x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "ABR",
+   "close": 0.79,
+   "chg1_pct": 27.42,
+   "relvol": 1.76,
+   "reason": "price $0.79 outside $1.00-$5.00",
+   "reason_code": "price"
+  },
+  {
+   "ticker": "ABUS",
+   "close": 4.07,
+   "chg1_pct": -1.45,
+   "relvol": 0.93,
+   "reason": "RVOL 0.93x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "ACB",
+   "close": 4.13,
+   "chg1_pct": 7.27,
+   "relvol": 2.43,
+   "reason": "RVOL 2.43x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "ACDC",
+   "close": 3.265,
+   "chg1_pct": 9.93,
+   "relvol": 0.88,
+   "reason": "RVOL 0.88x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "ACET",
+   "close": 1.51,
+   "chg1_pct": 2.37,
+   "relvol": 1.62,
+   "reason": "RVOL 1.62x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "ACHR",
+   "close": 2.72,
+   "chg1_pct": 3.82,
+   "relvol": 0.97,
+   "reason": "RVOL 0.97x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "ACRE",
+   "close": 3.61,
+   "chg1_pct": 4.34,
+   "relvol": 0.85,
+   "reason": "RVOL 0.85x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "ACRS",
+   "close": 4.21,
+   "chg1_pct": 5.78,
+   "relvol": 1.47,
+   "reason": "RVOL 1.47x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "ADAM",
+   "close": 4.91,
+   "chg1_pct": 5.14,
+   "relvol": 1.24,
+   "reason": "RVOL 1.24x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "ADCT",
+   "close": 1.39,
+   "chg1_pct": -2.11,
+   "relvol": 0.99,
+   "reason": "RVOL 0.99x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "AGNT",
+   "close": 2.345,
+   "chg1_pct": 10.35,
+   "relvol": 1.35,
+   "reason": "RVOL 1.35x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "AIBZ",
+   "close": 2.07,
+   "chg1_pct": 18.97,
+   "relvol": 0.96,
+   "reason": "RVOL 0.96x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "AIOT",
+   "close": 2.04,
+   "chg1_pct": 5.15,
+   "relvol": 0.78,
+   "reason": "RVOL 0.78x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "AIRJ",
+   "close": 1.35,
+   "chg1_pct": 5.47,
+   "relvol": 1.23,
+   "reason": "RVOL 1.23x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "AKBA",
+   "close": 0.331,
+   "chg1_pct": 8.17,
+   "relvol": 0.32,
+   "reason": "price $0.331 outside $1.00-$5.00",
+   "reason_code": "price"
+  },
+  {
+   "ticker": "ALEC",
+   "close": 3.54,
+   "chg1_pct": 16.07,
+   "relvol": 1.0,
+   "reason": "RVOL 1.0x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "ALLO",
+   "close": 0.81,
+   "chg1_pct": 0.0,
+   "relvol": 1.44,
+   "reason": "price $0.81 outside $1.00-$5.00",
+   "reason_code": "price"
+  },
+  {
+   "ticker": "ALMS",
+   "close": 3.89,
+   "chg1_pct": 4.29,
+   "relvol": 0.5,
+   "reason": "RVOL 0.5x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "ALOY",
+   "close": 3.28,
+   "chg1_pct": 2.02,
+   "relvol": 0.89,
+   "reason": "RVOL 0.89x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "ALT",
+   "close": 1.36,
+   "chg1_pct": 10.57,
+   "relvol": 1.09,
+   "reason": "RVOL 1.09x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "ALTO",
+   "close": 2.93,
+   "chg1_pct": 1.74,
+   "relvol": 1.3,
+   "reason": "RVOL 1.3x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "ALVO",
+   "close": 3.09,
+   "chg1_pct": 9.57,
+   "relvol": 0.97,
+   "reason": "RVOL 0.97x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "ALXO",
+   "close": 1.34,
+   "chg1_pct": 1.52,
+   "relvol": 2.02,
+   "reason": "RVOL 2.02x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "AMBP",
+   "close": 4.38,
+   "chg1_pct": 0.0,
+   "relvol": 0.75,
+   "reason": "RVOL 0.75x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "AMC",
+   "close": 3.65,
+   "chg1_pct": 4.58,
+   "relvol": 0.83,
+   "reason": "RVOL 0.83x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "AMPG",
+   "close": 1.83,
+   "chg1_pct": 7.65,
+   "relvol": 1.18,
+   "reason": "RVOL 1.18x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "AMPY",
+   "close": 3.29,
+   "chg1_pct": 1.54,
+   "relvol": 0.64,
+   "reason": "RVOL 0.64x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "ANGX",
+   "close": 4.51,
+   "chg1_pct": 7.89,
+   "relvol": 0.54,
+   "reason": "RVOL 0.54x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "ANNX",
+   "close": 1.75,
+   "chg1_pct": 13.64,
+   "relvol": 0.79,
+   "reason": "RVOL 0.79x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "ANVS",
+   "close": 1.48,
+   "chg1_pct": 12.12,
+   "relvol": 0.88,
+   "reason": "RVOL 0.88x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "AQST",
+   "close": 4.06,
+   "chg1_pct": -0.25,
+   "relvol": 0.98,
+   "reason": "RVOL 0.98x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "ARDX",
+   "close": 3.2,
+   "chg1_pct": 2.89,
+   "relvol": 1.02,
+   "reason": "RVOL 1.02x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "AREC",
+   "close": 1.32,
+   "chg1_pct": 7.32,
+   "relvol": 0.51,
+   "reason": "RVOL 0.51x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "ARKO",
+   "close": 3.2,
+   "chg1_pct": -1.23,
+   "relvol": 1.21,
+   "reason": "RVOL 1.21x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "ARRY",
+   "close": 4.08,
+   "chg1_pct": 7.37,
+   "relvol": 1.71,
+   "reason": "RVOL 1.71x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "ARTV",
+   "close": 4.51,
+   "chg1_pct": -0.88,
+   "relvol": 0.33,
+   "reason": "RVOL 0.33x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "ASM",
+   "close": 3.96,
+   "chg1_pct": 7.61,
+   "relvol": 1.19,
+   "reason": "RVOL 1.19x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "ASPI",
+   "close": 2.66,
+   "chg1_pct": -0.37,
+   "relvol": 0.8,
+   "reason": "RVOL 0.8x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "ATER",
+   "close": 2.76,
+   "chg1_pct": 26.9,
+   "relvol": 1.35,
+   "reason": "RVOL 1.35x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "ATOM",
+   "close": 2.15,
+   "chg1_pct": 6.44,
+   "relvol": 0.48,
+   "reason": "RVOL 0.48x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "AUR",
+   "close": 3.37,
+   "chg1_pct": 6.98,
+   "relvol": 0.93,
+   "reason": "RVOL 0.93x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "AUTL",
+   "close": 0.9,
+   "chg1_pct": 5.88,
+   "relvol": 1.01,
+   "reason": "price $0.9 outside $1.00-$5.00",
+   "reason_code": "price"
+  },
+  {
+   "ticker": "AVAL",
+   "close": 3.35,
+   "chg1_pct": 3.08,
+   "relvol": 1.12,
+   "reason": "RVOL 1.12x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "AVAT",
+   "close": 0.909,
+   "chg1_pct": 49.51,
+   "relvol": 2.8,
+   "reason": "price $0.909 outside $1.00-$5.00",
+   "reason_code": "price"
+  },
+  {
+   "ticker": "AVXL",
+   "close": 0.579,
+   "chg1_pct": 9.04,
+   "relvol": 0.84,
+   "reason": "price $0.579 outside $1.00-$5.00",
+   "reason_code": "price"
+  },
+  {
+   "ticker": "BBAI",
+   "close": 1.6,
+   "chg1_pct": 5.96,
+   "relvol": 0.93,
+   "reason": "RVOL 0.93x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "BBD",
+   "close": 2.47,
+   "chg1_pct": 3.35,
+   "relvol": 0.94,
+   "reason": "RVOL 0.94x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "BBOT",
+   "close": 1.63,
+   "chg1_pct": 2.52,
+   "relvol": 0.56,
+   "reason": "RVOL 0.56x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "BDN",
+   "close": 2.95,
+   "chg1_pct": 1.72,
+   "relvol": 0.77,
+   "reason": "RVOL 0.77x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "BDTX",
+   "close": 1.15,
+   "chg1_pct": 2.68,
+   "relvol": 0.41,
+   "reason": "RVOL 0.41x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "BGS",
+   "close": 4.24,
+   "chg1_pct": 2.17,
+   "relvol": 0.69,
+   "reason": "RVOL 0.69x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "BHR",
+   "close": 1.69,
+   "chg1_pct": 1.81,
+   "relvol": 0.36,
+   "reason": "RVOL 0.36x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "BKKT",
+   "close": 1.97,
+   "chg1_pct": 25.48,
+   "relvol": 1.33,
+   "reason": "RVOL 1.33x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "BLDP",
+   "close": 1.09,
+   "chg1_pct": 0.93,
+   "relvol": 0.86,
+   "reason": "RVOL 0.86x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "BLND",
+   "close": 0.647,
+   "chg1_pct": -1.67,
+   "relvol": 1.06,
+   "reason": "price $0.647 outside $1.00-$5.00",
+   "reason_code": "price"
+  },
+  {
+   "ticker": "BMM",
+   "close": 2.34,
+   "chg1_pct": 3.54,
+   "relvol": 1.46,
+   "reason": "RVOL 1.46x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "BNC",
+   "close": 2.59,
+   "chg1_pct": 5.28,
+   "relvol": 0.65,
+   "reason": "RVOL 0.65x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "BORR",
+   "close": 4.65,
+   "chg1_pct": 1.75,
+   "relvol": 0.8,
+   "reason": "RVOL 0.8x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "BRSP",
+   "close": 3.09,
+   "chg1_pct": 5.82,
+   "relvol": 0.85,
+   "reason": "RVOL 0.85x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "BRUN",
+   "close": 3.85,
+   "chg1_pct": 30.07,
+   "relvol": 1.85,
+   "reason": "RVOL 1.85x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "BSBR",
+   "close": 4.59,
+   "chg1_pct": 2.0,
+   "relvol": 0.97,
+   "reason": "RVOL 0.97x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "BTBT",
+   "close": 0.551,
+   "chg1_pct": 17.23,
+   "relvol": 0.94,
+   "reason": "price $0.551 outside $1.00-$5.00",
+   "reason_code": "price"
+  },
+  {
+   "ticker": "BTDR",
+   "close": 3.06,
+   "chg1_pct": 3.03,
+   "relvol": 0.87,
+   "reason": "RVOL 0.87x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "BTE",
+   "close": 3.72,
+   "chg1_pct": 1.64,
+   "relvol": 0.77,
+   "reason": "RVOL 0.77x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "BTG",
+   "close": 4.89,
+   "chg1_pct": 1.87,
+   "relvol": 0.88,
+   "reason": "RVOL 0.88x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "BTGO",
+   "close": 3.45,
+   "chg1_pct": 9.87,
+   "relvol": 1.29,
+   "reason": "RVOL 1.29x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "BTQ",
+   "close": 1.38,
+   "chg1_pct": 6.15,
+   "relvol": 0.56,
+   "reason": "RVOL 0.56x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "BULL",
+   "close": 4.06,
+   "chg1_pct": 9.29,
+   "relvol": 1.21,
+   "reason": "RVOL 1.21x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "BUR",
+   "close": 3.12,
+   "chg1_pct": 4.0,
+   "relvol": 0.69,
+   "reason": "RVOL 0.69x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "CABA",
+   "close": 0.363,
+   "chg1_pct": 3.71,
+   "relvol": 0.3,
+   "reason": "price $0.363 outside $1.00-$5.00",
+   "reason_code": "price"
+  },
+  {
+   "ticker": "CADL",
+   "close": 2.65,
+   "chg1_pct": 13.25,
+   "relvol": 1.33,
+   "reason": "RVOL 1.33x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "CAMP",
+   "close": 4.92,
+   "chg1_pct": 5.92,
+   "relvol": 1.13,
+   "reason": "RVOL 1.13x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "CANG",
+   "close": 1.4,
+   "chg1_pct": -2.1,
+   "relvol": 0.66,
+   "reason": "RVOL 0.66x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "CAPR",
+   "close": 1.67,
+   "chg1_pct": 16.78,
+   "relvol": 0.8,
+   "reason": "RVOL 0.8x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "CATX",
+   "close": 0.75,
+   "chg1_pct": 1.35,
+   "relvol": 0.58,
+   "reason": "price $0.75 outside $1.00-$5.00",
+   "reason_code": "price"
+  },
+  {
+   "ticker": "CCCC",
+   "close": 3.13,
+   "chg1_pct": 8.68,
+   "relvol": 0.74,
+   "reason": "RVOL 0.74x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "CCLD",
+   "close": 2.23,
+   "chg1_pct": 2.29,
+   "relvol": 1.8,
+   "reason": "RVOL 1.8x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "CCOI",
+   "close": 3.76,
+   "chg1_pct": 11.9,
+   "relvol": 0.98,
+   "reason": "RVOL 0.98x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "CDXS",
+   "close": 1.09,
+   "chg1_pct": 0.0,
+   "relvol": 0.51,
+   "reason": "RVOL 0.51x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "CDZI",
+   "close": 2.97,
+   "chg1_pct": 6.07,
+   "relvol": 1.38,
+   "reason": "RVOL 1.38x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "CEPL",
+   "close": 2.65,
+   "chg1_pct": 29.27,
+   "relvol": 1.66,
+   "reason": "RVOL 1.66x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "CERS",
+   "close": 2.58,
+   "chg1_pct": 4.45,
+   "relvol": 1.02,
+   "reason": "RVOL 1.02x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "CHGG",
+   "close": 0.52,
+   "chg1_pct": 20.93,
+   "relvol": 1.77,
+   "reason": "price $0.52 outside $1.00-$5.00",
+   "reason_code": "price"
+  },
+  {
+   "ticker": "CHMI",
+   "close": 2.11,
+   "chg1_pct": 4.98,
+   "relvol": 3.17,
+   "reason": "float 36.4M outside 1M-20M",
+   "reason_code": "float"
+  },
+  {
+   "ticker": "CHRS",
+   "close": 0.456,
+   "chg1_pct": 25.62,
+   "relvol": 0.54,
+   "reason": "price $0.456 outside $1.00-$5.00",
+   "reason_code": "price"
+  },
+  {
+   "ticker": "CIG",
+   "close": 1.94,
+   "chg1_pct": 2.65,
+   "relvol": 1.13,
+   "reason": "RVOL 1.13x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "CLAR",
+   "close": 4.33,
+   "chg1_pct": -2.7,
+   "relvol": 0.52,
+   "reason": "RVOL 0.52x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "CLNE",
+   "close": 1.17,
+   "chg1_pct": 4.46,
+   "relvol": 0.69,
+   "reason": "RVOL 0.69x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "CLOV",
+   "close": 4.21,
+   "chg1_pct": 7.95,
+   "relvol": 1.25,
+   "reason": "RVOL 1.25x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "CLVT",
+   "close": 2.14,
+   "chg1_pct": 3.38,
+   "relvol": 1.0,
+   "reason": "RVOL 1.0x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "CMPX",
+   "close": 0.75,
+   "chg1_pct": -0.4,
+   "relvol": 0.39,
+   "reason": "price $0.75 outside $1.00-$5.00",
+   "reason_code": "price"
+  },
+  {
+   "ticker": "CMTG",
+   "close": 1.36,
+   "chg1_pct": 7.09,
+   "relvol": 0.51,
+   "reason": "RVOL 0.51x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "CNDT",
+   "close": 0.773,
+   "chg1_pct": 8.26,
+   "relvol": 0.83,
+   "reason": "price $0.773 outside $1.00-$5.00",
+   "reason_code": "price"
+  },
+  {
+   "ticker": "COTY",
+   "close": 3.61,
+   "chg1_pct": 6.49,
+   "relvol": 0.84,
+   "reason": "RVOL 0.84x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "COUR",
+   "close": 3.75,
+   "chg1_pct": 2.46,
+   "relvol": 0.97,
+   "reason": "RVOL 0.97x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "CRML",
+   "close": 2.33,
+   "chg1_pct": 7.37,
+   "relvol": 1.17,
+   "reason": "RVOL 1.17x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "CRON",
+   "close": 2.96,
+   "chg1_pct": 1.02,
+   "relvol": 0.77,
+   "reason": "RVOL 0.77x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "CSHR",
+   "close": 3.28,
+   "chg1_pct": 12.33,
+   "relvol": 0.44,
+   "reason": "RVOL 0.44x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "CTM",
+   "close": 0.464,
+   "chg1_pct": 21.78,
+   "relvol": 2.28,
+   "reason": "price $0.464 outside $1.00-$5.00",
+   "reason_code": "price"
+  },
+  {
+   "ticker": "CTMX",
+   "close": 2.3,
+   "chg1_pct": 9.0,
+   "relvol": 1.01,
+   "reason": "RVOL 1.01x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "CURI",
+   "close": 2.635,
+   "chg1_pct": 10.71,
+   "relvol": 0.74,
+   "reason": "RVOL 0.74x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "CWH",
+   "close": 4.43,
+   "chg1_pct": 5.98,
+   "relvol": 0.97,
+   "reason": "RVOL 0.97x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "CYH",
+   "close": 1.37,
+   "chg1_pct": 3.01,
+   "relvol": 0.98,
+   "reason": "RVOL 0.98x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "DBI",
+   "close": 3.62,
+   "chg1_pct": 2.84,
+   "relvol": 0.91,
+   "reason": "RVOL 0.91x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "DC",
+   "close": 4.15,
+   "chg1_pct": 5.6,
+   "relvol": 0.87,
+   "reason": "RVOL 0.87x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "DCH",
+   "close": 3.74,
+   "chg1_pct": 2.19,
+   "relvol": 0.87,
+   "reason": "RVOL 0.87x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "DDD",
+   "close": 1.36,
+   "chg1_pct": 17.24,
+   "relvol": 0.95,
+   "reason": "RVOL 0.95x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "DFDV",
+   "close": 1.84,
+   "chg1_pct": 8.88,
+   "relvol": 1.36,
+   "reason": "RVOL 1.36x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "DGXX",
+   "close": 2.04,
+   "chg1_pct": 3.03,
+   "relvol": 1.09,
+   "reason": "RVOL 1.09x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "DHX",
+   "close": 4.14,
+   "chg1_pct": 1.22,
+   "relvol": 0.35,
+   "reason": "RVOL 0.35x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "DJT",
+   "close": 2.87,
+   "chg1_pct": -5.59,
+   "relvol": 1.08,
+   "reason": "RVOL 1.08x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "DNN",
+   "close": 1.99,
+   "chg1_pct": 5.29,
+   "relvol": 0.72,
+   "reason": "RVOL 0.72x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "DNUT",
+   "close": 2.79,
+   "chg1_pct": 11.6,
+   "relvol": 0.99,
+   "reason": "RVOL 0.99x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "DPRO",
+   "close": 2.16,
+   "chg1_pct": 3.85,
+   "relvol": 1.57,
+   "reason": "RVOL 1.57x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "DSX",
+   "close": 2.51,
+   "chg1_pct": 6.81,
+   "relvol": 0.61,
+   "reason": "RVOL 0.61x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "DUOT",
+   "close": 2.63,
+   "chg1_pct": 9.13,
+   "relvol": 0.8,
+   "reason": "RVOL 0.8x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "EARN",
+   "close": 2.47,
+   "chg1_pct": 11.26,
+   "relvol": 1.68,
+   "reason": "RVOL 1.68x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "ECC",
+   "close": 2.64,
+   "chg1_pct": 11.39,
+   "relvol": 1.74,
+   "reason": "RVOL 1.74x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "EDIT",
+   "close": 1.87,
+   "chg1_pct": 11.98,
+   "relvol": 0.78,
+   "reason": "RVOL 0.78x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "EGHT",
+   "close": 2.0,
+   "chg1_pct": 14.94,
+   "relvol": 1.6,
+   "reason": "RVOL 1.6x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "EGY",
+   "close": 4.38,
+   "chg1_pct": 0.69,
+   "relvol": 1.0,
+   "reason": "RVOL 1.0x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "EH",
+   "close": 2.215,
+   "chg1_pct": 2.55,
+   "relvol": 0.74,
+   "reason": "RVOL 0.74x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "ELDN",
+   "close": 1.66,
+   "chg1_pct": 2.47,
+   "relvol": 0.91,
+   "reason": "RVOL 0.91x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "ELOG",
+   "close": 2.8,
+   "chg1_pct": 2.94,
+   "relvol": 1.33,
+   "reason": "RVOL 1.33x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "ELUT",
+   "close": 1.02,
+   "chg1_pct": 2.0,
+   "relvol": 2.54,
+   "reason": "RVOL 2.54x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "ELVA",
+   "close": 3.52,
+   "chg1_pct": 6.34,
+   "relvol": 0.56,
+   "reason": "RVOL 0.56x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "EMPD",
+   "close": 1.76,
+   "chg1_pct": -2.76,
+   "relvol": 3.9,
+   "reason": "down -2.76% on the day",
+   "reason_code": "not_up"
+  },
+  {
+   "ticker": "ENIC",
+   "close": 4.32,
+   "chg1_pct": 2.61,
+   "relvol": 1.72,
+   "reason": "RVOL 1.72x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "ENTX",
+   "close": 3.23,
+   "chg1_pct": -0.92,
+   "relvol": 2.08,
+   "reason": "RVOL 2.08x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "ENVX",
+   "close": 1.22,
+   "chg1_pct": 9.91,
+   "relvol": 1.25,
+   "reason": "RVOL 1.25x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "EOSE",
+   "close": 1.29,
+   "chg1_pct": 4.03,
+   "relvol": 1.01,
+   "reason": "RVOL 1.01x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "EPM",
+   "close": 3.38,
+   "chg1_pct": 3.36,
+   "relvol": 0.52,
+   "reason": "RVOL 0.52x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "ESYN",
+   "close": 1.05,
+   "chg1_pct": 5.0,
+   "relvol": 0.05,
+   "reason": "RVOL 0.05x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "EU",
+   "close": 0.42,
+   "chg1_pct": 16.67,
+   "relvol": 0.38,
+   "reason": "price $0.42 outside $1.00-$5.00",
+   "reason_code": "price"
+  },
+  {
+   "ticker": "EVEX",
+   "close": 1.13,
+   "chg1_pct": 5.61,
+   "relvol": 1.01,
+   "reason": "RVOL 1.01x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "EVGO",
+   "close": 1.16,
+   "chg1_pct": 3.57,
+   "relvol": 0.83,
+   "reason": "RVOL 0.83x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "EVH",
+   "close": 4.04,
+   "chg1_pct": 4.94,
+   "relvol": 1.18,
+   "reason": "RVOL 1.18x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "EXFY",
+   "close": 1.35,
+   "chg1_pct": -4.93,
+   "relvol": 0.29,
+   "reason": "RVOL 0.29x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "FAC",
+   "close": 4.71,
+   "chg1_pct": 3.52,
+   "relvol": 0.29,
+   "reason": "RVOL 0.29x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "FATE",
+   "close": 1.12,
+   "chg1_pct": -1.75,
+   "relvol": 0.28,
+   "reason": "RVOL 0.28x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "FEAM",
+   "close": 3.08,
+   "chg1_pct": 27.8,
+   "relvol": 1.92,
+   "reason": "RVOL 1.92x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "FF",
+   "close": 3.25,
+   "chg1_pct": 7.97,
+   "relvol": 0.76,
+   "reason": "RVOL 0.76x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "FHTX",
+   "close": 2.15,
+   "chg1_pct": 5.91,
+   "relvol": 0.4,
+   "reason": "RVOL 0.4x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "FINV",
+   "close": 3.11,
+   "chg1_pct": -6.33,
+   "relvol": 0.77,
+   "reason": "RVOL 0.77x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "FIP",
+   "close": 3.4,
+   "chg1_pct": 10.39,
+   "relvol": 0.71,
+   "reason": "RVOL 0.71x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "FISN",
+   "close": 3.85,
+   "chg1_pct": -2.28,
+   "relvol": 0.43,
+   "reason": "RVOL 0.43x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "FLO",
+   "close": 4.26,
+   "chg1_pct": 2.9,
+   "relvol": 1.03,
+   "reason": "RVOL 1.03x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "FMC",
+   "close": 3.98,
+   "chg1_pct": 10.86,
+   "relvol": 1.16,
+   "reason": "RVOL 1.16x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "FRMI",
+   "close": 2.08,
+   "chg1_pct": -3.7,
+   "relvol": 0.95,
+   "reason": "RVOL 0.95x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "FWDI",
+   "close": 2.63,
+   "chg1_pct": 10.5,
+   "relvol": 0.9,
+   "reason": "RVOL 0.9x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "GAU",
+   "close": 1.97,
+   "chg1_pct": 2.07,
+   "relvol": 0.79,
+   "reason": "RVOL 0.79x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "GCTS",
+   "close": 1.35,
+   "chg1_pct": 6.3,
+   "relvol": 1.23,
+   "reason": "RVOL 1.23x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "GDRX",
+   "close": 1.97,
+   "chg1_pct": 0.0,
+   "relvol": 1.34,
+   "reason": "RVOL 1.34x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "GEMI",
+   "close": 1.19,
+   "chg1_pct": 19.0,
+   "relvol": 0.94,
+   "reason": "RVOL 0.94x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "GERN",
+   "close": 0.97,
+   "chg1_pct": 6.59,
+   "relvol": 0.85,
+   "reason": "price $0.97 outside $1.00-$5.00",
+   "reason_code": "price"
+  },
+  {
+   "ticker": "GEVO",
+   "close": 1.63,
+   "chg1_pct": 2.52,
+   "relvol": 0.68,
+   "reason": "RVOL 0.68x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "GGB",
+   "close": 4.22,
+   "chg1_pct": 4.2,
+   "relvol": 1.36,
+   "reason": "RVOL 1.36x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "GLAS",
+   "close": 1.6,
+   "chg1_pct": 5.96,
+   "relvol": 0.41,
+   "reason": "RVOL 0.41x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "GLOO",
+   "close": 2.19,
+   "chg1_pct": 0.92,
+   "relvol": 0.35,
+   "reason": "RVOL 0.35x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "GOGO",
+   "close": 2.53,
+   "chg1_pct": 0.2,
+   "relvol": 1.05,
+   "reason": "RVOL 1.05x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "GORO",
+   "close": 2.68,
+   "chg1_pct": 1.13,
+   "relvol": 1.32,
+   "reason": "RVOL 1.32x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "GPRO",
+   "close": 0.461,
+   "chg1_pct": -4.75,
+   "relvol": 1.26,
+   "reason": "price $0.461 outside $1.00-$5.00",
+   "reason_code": "price"
+  },
+  {
+   "ticker": "GRAB",
+   "close": 2.69,
+   "chg1_pct": 0.75,
+   "relvol": 0.76,
+   "reason": "RVOL 0.76x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "GRML",
+   "close": 3.95,
+   "chg1_pct": -2.23,
+   "relvol": 1.43,
+   "reason": "RVOL 1.43x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "GROY",
+   "close": 2.69,
+   "chg1_pct": 5.91,
+   "relvol": 0.59,
+   "reason": "RVOL 0.59x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "GSIT",
+   "close": 3.17,
+   "chg1_pct": 2.92,
+   "relvol": 0.81,
+   "reason": "RVOL 0.81x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "GSM",
+   "close": 2.34,
+   "chg1_pct": 6.85,
+   "relvol": 1.25,
+   "reason": "RVOL 1.25x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "GT",
+   "close": 2.98,
+   "chg1_pct": -1.65,
+   "relvol": 1.16,
+   "reason": "RVOL 1.16x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "GTM",
+   "close": 2.34,
+   "chg1_pct": 4.46,
+   "relvol": 1.35,
+   "reason": "RVOL 1.35x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "GYRE",
+   "close": 3.62,
+   "chg1_pct": -14.22,
+   "relvol": 0.89,
+   "reason": "RVOL 0.89x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "HDSN",
+   "close": 3.76,
+   "chg1_pct": -1.05,
+   "relvol": 1.23,
+   "reason": "RVOL 1.23x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "HIVE",
+   "close": 1.46,
+   "chg1_pct": 3.55,
+   "relvol": 0.45,
+   "reason": "RVOL 0.45x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "HLLY",
+   "close": 2.27,
+   "chg1_pct": 0.0,
+   "relvol": 0.63,
+   "reason": "RVOL 0.63x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "HNST",
+   "close": 4.78,
+   "chg1_pct": 7.17,
+   "relvol": 1.18,
+   "reason": "RVOL 1.18x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "HOLO",
+   "close": 1.21,
+   "chg1_pct": 39.08,
+   "relvol": 4.69,
+   "reason": "float 22.3M outside 1M-20M",
+   "reason_code": "float"
+  },
+  {
+   "ticker": "HRZN",
+   "close": 3.02,
+   "chg1_pct": 0.33,
+   "relvol": 1.32,
+   "reason": "RVOL 1.32x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "HSDT",
+   "close": 1.26,
+   "chg1_pct": 11.5,
+   "relvol": 1.81,
+   "reason": "RVOL 1.81x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "HSLV",
+   "close": 3.92,
+   "chg1_pct": 5.38,
+   "relvol": 1.66,
+   "reason": "RVOL 1.66x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "HTZ",
+   "close": 0.958,
+   "chg1_pct": -1.44,
+   "relvol": 0.91,
+   "reason": "price $0.958 outside $1.00-$5.00",
+   "reason_code": "price"
+  },
+  {
+   "ticker": "HUCK",
+   "close": 3.0,
+   "chg1_pct": -0.5,
+   "relvol": 1.08,
+   "reason": "RVOL 1.08x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "HUMA",
+   "close": 0.409,
+   "chg1_pct": 4.87,
+   "relvol": 1.34,
+   "reason": "price $0.409 outside $1.00-$5.00",
+   "reason_code": "price"
+  },
+  {
+   "ticker": "HUYA",
+   "close": 2.01,
+   "chg1_pct": 2.03,
+   "relvol": 0.8,
+   "reason": "RVOL 0.8x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "HYLN",
+   "close": 2.05,
+   "chg1_pct": 6.22,
+   "relvol": 1.37,
+   "reason": "RVOL 1.37x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "IAUX",
+   "close": 1.09,
+   "chg1_pct": 1.87,
+   "relvol": 0.75,
+   "reason": "RVOL 0.75x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "ICL",
+   "close": 4.51,
+   "chg1_pct": 1.58,
+   "relvol": 0.8,
+   "reason": "RVOL 0.8x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "IEP",
+   "close": 2.14,
+   "chg1_pct": 9.18,
+   "relvol": 0.67,
+   "reason": "RVOL 0.67x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "IFRX",
+   "close": 1.17,
+   "chg1_pct": 0.86,
+   "relvol": 0.26,
+   "reason": "RVOL 0.26x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "IHRT",
+   "close": 0.378,
+   "chg1_pct": 7.08,
+   "relvol": 1.07,
+   "reason": "price $0.378 outside $1.00-$5.00",
+   "reason_code": "price"
+  },
+  {
+   "ticker": "IKT",
+   "close": 1.5,
+   "chg1_pct": 2.04,
+   "relvol": 0.7,
+   "reason": "RVOL 0.7x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "IMRX",
+   "close": 3.42,
+   "chg1_pct": 5.88,
+   "relvol": 0.48,
+   "reason": "RVOL 0.48x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "IMSR",
+   "close": 2.64,
+   "chg1_pct": 6.02,
+   "relvol": 0.44,
+   "reason": "RVOL 0.44x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "INDI",
+   "close": 1.6,
+   "chg1_pct": 10.34,
+   "relvol": 0.91,
+   "reason": "RVOL 0.91x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "INO",
+   "close": 1.45,
+   "chg1_pct": 7.41,
+   "relvol": 0.88,
+   "reason": "RVOL 0.88x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "INTR",
+   "close": 4.0,
+   "chg1_pct": 4.44,
+   "relvol": 1.08,
+   "reason": "RVOL 1.08x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "INVE",
+   "close": 2.04,
+   "chg1_pct": -3.77,
+   "relvol": 2.58,
+   "reason": "RVOL 2.58x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "IPSC",
+   "close": 2.05,
+   "chg1_pct": 21.3,
+   "relvol": 0.9,
+   "reason": "RVOL 0.9x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "IQ",
+   "close": 0.453,
+   "chg1_pct": 0.67,
+   "relvol": 1.02,
+   "reason": "price $0.453 outside $1.00-$5.00",
+   "reason_code": "price"
+  },
+  {
+   "ticker": "ITRG",
+   "close": 1.51,
+   "chg1_pct": 4.14,
+   "relvol": 0.48,
+   "reason": "RVOL 0.48x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "IVA",
+   "close": 0.664,
+   "chg1_pct": 5.4,
+   "relvol": 0.77,
+   "reason": "price $0.664 outside $1.00-$5.00",
+   "reason_code": "price"
+  },
+  {
+   "ticker": "IVVD",
+   "close": 0.55,
+   "chg1_pct": 1.29,
+   "relvol": 0.37,
+   "reason": "price $0.55 outside $1.00-$5.00",
+   "reason_code": "price"
+  },
+  {
+   "ticker": "JBI",
+   "close": 3.56,
+   "chg1_pct": 2.59,
+   "relvol": 0.65,
+   "reason": "RVOL 0.65x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "JBLU",
+   "close": 3.36,
+   "chg1_pct": 1.82,
+   "relvol": 1.03,
+   "reason": "RVOL 1.03x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "JELD",
+   "close": 0.608,
+   "chg1_pct": 1.16,
+   "relvol": 1.25,
+   "reason": "price $0.608 outside $1.00-$5.00",
+   "reason_code": "price"
+  },
+  {
+   "ticker": "JMIA",
+   "close": 4.4,
+   "chg1_pct": 12.53,
+   "relvol": 0.8,
+   "reason": "RVOL 0.8x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "JOBY",
+   "close": 3.36,
+   "chg1_pct": 0.3,
+   "relvol": 0.83,
+   "reason": "RVOL 0.83x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "KDK",
+   "close": 1.465,
+   "chg1_pct": 2.09,
+   "relvol": 0.66,
+   "reason": "RVOL 0.66x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "KEEL",
+   "close": 1.44,
+   "chg1_pct": 4.35,
+   "relvol": 0.7,
+   "reason": "RVOL 0.7x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "KLC",
+   "close": 1.29,
+   "chg1_pct": 18.35,
+   "relvol": 1.1,
+   "reason": "RVOL 1.1x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "KLXE",
+   "close": 0.89,
+   "chg1_pct": 9.88,
+   "relvol": 1.06,
+   "reason": "price $0.89 outside $1.00-$5.00",
+   "reason_code": "price"
+  },
+  {
+   "ticker": "KOPN",
+   "close": 2.49,
+   "chg1_pct": 12.67,
+   "relvol": 0.98,
+   "reason": "RVOL 0.98x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "KOS",
+   "close": 1.48,
+   "chg1_pct": 1.37,
+   "relvol": 0.94,
+   "reason": "RVOL 0.94x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "KRMD",
+   "close": 3.78,
+   "chg1_pct": 13.86,
+   "relvol": 0.31,
+   "reason": "RVOL 0.31x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "KULR",
+   "close": 1.43,
+   "chg1_pct": 18.18,
+   "relvol": 1.41,
+   "reason": "RVOL 1.41x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "KXIN",
+   "close": 4.24,
+   "chg1_pct": 32.5,
+   "relvol": 4.4,
+   "reason": "float 42.1M outside 1M-20M",
+   "reason_code": "float"
+  },
+  {
+   "ticker": "LAC",
+   "close": 1.04,
+   "chg1_pct": 0.97,
+   "relvol": 0.52,
+   "reason": "RVOL 0.52x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "LAES",
+   "close": 2.9,
+   "chg1_pct": -3.33,
+   "relvol": 0.69,
+   "reason": "RVOL 0.69x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "LAR",
+   "close": 3.73,
+   "chg1_pct": 6.27,
+   "relvol": 1.32,
+   "reason": "RVOL 1.32x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "LCID",
+   "close": 2.99,
+   "chg1_pct": 7.94,
+   "relvol": 0.99,
+   "reason": "RVOL 0.99x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "LCTX",
+   "close": 0.78,
+   "chg1_pct": 2.63,
+   "relvol": 0.75,
+   "reason": "price $0.78 outside $1.00-$5.00",
+   "reason_code": "price"
+  },
+  {
+   "ticker": "LENZ",
+   "close": 2.77,
+   "chg1_pct": 4.92,
+   "relvol": 0.43,
+   "reason": "RVOL 0.43x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "LFMD",
+   "close": 1.65,
+   "chg1_pct": -1.2,
+   "relvol": 0.4,
+   "reason": "RVOL 0.4x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "LIDR",
+   "close": 0.753,
+   "chg1_pct": -29.63,
+   "relvol": 0.49,
+   "reason": "price $0.753 outside $1.00-$5.00",
+   "reason_code": "price"
+  },
+  {
+   "ticker": "LODE",
+   "close": 1.06,
+   "chg1_pct": -0.93,
+   "relvol": 0.5,
+   "reason": "RVOL 0.5x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "LPL",
+   "close": 2.64,
+   "chg1_pct": 5.18,
+   "relvol": 0.98,
+   "reason": "RVOL 0.98x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "LRMR",
+   "close": 3.01,
+   "chg1_pct": 9.45,
+   "relvol": 1.37,
+   "reason": "RVOL 1.37x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "LTBR",
+   "close": 3.5,
+   "chg1_pct": 20.69,
+   "relvol": 1.05,
+   "reason": "RVOL 1.05x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "LTRX",
+   "close": 3.96,
+   "chg1_pct": 5.6,
+   "relvol": 1.03,
+   "reason": "RVOL 1.03x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "LUCD",
+   "close": 0.4,
+   "chg1_pct": 13.31,
+   "relvol": 0.47,
+   "reason": "price $0.4 outside $1.00-$5.00",
+   "reason_code": "price"
+  },
+  {
+   "ticker": "LUMN",
+   "close": 4.83,
+   "chg1_pct": 1.68,
+   "relvol": 0.66,
+   "reason": "RVOL 0.66x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "LUNG",
+   "close": 3.07,
+   "chg1_pct": -6.69,
+   "relvol": 1.07,
+   "reason": "RVOL 1.07x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "LWLG",
+   "close": 3.15,
+   "chg1_pct": 2.94,
+   "relvol": 0.99,
+   "reason": "RVOL 0.99x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "LX",
+   "close": 0.962,
+   "chg1_pct": 7.49,
+   "relvol": 0.74,
+   "reason": "price $0.962 outside $1.00-$5.00",
+   "reason_code": "price"
+  },
+  {
+   "ticker": "LXEO",
+   "close": 3.38,
+   "chg1_pct": 7.3,
+   "relvol": 0.93,
+   "reason": "RVOL 0.93x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "LXRX",
+   "close": 1.92,
+   "chg1_pct": 6.67,
+   "relvol": 0.83,
+   "reason": "RVOL 0.83x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "LYG",
+   "close": 4.59,
+   "chg1_pct": 2.23,
+   "relvol": 0.98,
+   "reason": "RVOL 0.98x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "LZ",
+   "close": 4.01,
+   "chg1_pct": 3.89,
+   "relvol": 1.35,
+   "reason": "RVOL 1.35x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "LZM",
+   "close": 3.31,
+   "chg1_pct": 23.05,
+   "relvol": 1.12,
+   "reason": "RVOL 1.12x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "MBI",
+   "close": 4.09,
+   "chg1_pct": 6.23,
+   "relvol": 0.73,
+   "reason": "RVOL 0.73x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "MBLY",
+   "close": 4.52,
+   "chg1_pct": 2.26,
+   "relvol": 0.9,
+   "reason": "RVOL 0.9x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "MDXG",
+   "close": 3.06,
+   "chg1_pct": 2.68,
+   "relvol": 0.89,
+   "reason": "RVOL 0.89x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "MFM",
+   "close": 4.87,
+   "chg1_pct": -1.42,
+   "relvol": 1.09,
+   "reason": "RVOL 1.09x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "MGNX",
+   "close": 2.05,
+   "chg1_pct": 4.59,
+   "relvol": 1.21,
+   "reason": "RVOL 1.21x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "MITT",
+   "close": 4.01,
+   "chg1_pct": 11.7,
+   "relvol": 1.75,
+   "reason": "RVOL 1.75x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "MLCO",
+   "close": 3.6,
+   "chg1_pct": -2.44,
+   "relvol": 1.67,
+   "reason": "RVOL 1.67x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "MNKD",
+   "close": 4.37,
+   "chg1_pct": 4.3,
+   "relvol": 1.24,
+   "reason": "RVOL 1.24x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "MNTS",
+   "close": 1.63,
+   "chg1_pct": 15.6,
+   "relvol": 0.9,
+   "reason": "RVOL 0.9x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "MOMO",
+   "close": 3.9,
+   "chg1_pct": 1.83,
+   "relvol": 1.13,
+   "reason": "RVOL 1.13x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "MPT",
+   "close": 1.98,
+   "chg1_pct": 4.76,
+   "relvol": 0.5,
+   "reason": "RVOL 0.5x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "MRLN",
+   "close": 0.664,
+   "chg1_pct": 9.57,
+   "relvol": 1.27,
+   "reason": "price $0.664 outside $1.00-$5.00",
+   "reason_code": "price"
+  },
+  {
+   "ticker": "MVIS",
+   "close": 0.9,
+   "chg1_pct": 12.5,
+   "relvol": 0.71,
+   "reason": "price $0.9 outside $1.00-$5.00",
+   "reason_code": "price"
+  },
+  {
+   "ticker": "MWYN",
+   "close": 0.591,
+   "chg1_pct": -53.83,
+   "relvol": 4.76,
+   "reason": "price $0.591 outside $1.00-$5.00",
+   "reason_code": "price"
+  },
+  {
+   "ticker": "MX",
+   "close": 2.54,
+   "chg1_pct": 13.39,
+   "relvol": 1.79,
+   "reason": "RVOL 1.79x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "MXCT",
+   "close": 1.47,
+   "chg1_pct": 6.52,
+   "relvol": 0.26,
+   "reason": "RVOL 0.26x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "NAGE",
+   "close": 1.92,
+   "chg1_pct": 7.87,
+   "relvol": 0.92,
+   "reason": "RVOL 0.92x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "NAUT",
+   "close": 2.65,
+   "chg1_pct": 7.72,
+   "relvol": 0.9,
+   "reason": "RVOL 0.9x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "NB",
+   "close": 2.15,
+   "chg1_pct": 3.37,
+   "relvol": 0.88,
+   "reason": "RVOL 0.88x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "NCTY",
+   "close": 2.38,
+   "chg1_pct": -7.39,
+   "relvol": 4.72,
+   "reason": "only $1.92M traded",
+   "reason_code": "liquidity"
+  },
+  {
+   "ticker": "NEOV",
+   "close": 1.465,
+   "chg1_pct": -3.62,
+   "relvol": 0.79,
+   "reason": "RVOL 0.79x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "NEWP",
+   "close": 4.07,
+   "chg1_pct": 0.74,
+   "relvol": 1.27,
+   "reason": "RVOL 1.27x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "NFGC",
+   "close": 1.27,
+   "chg1_pct": 5.83,
+   "relvol": 0.96,
+   "reason": "RVOL 0.96x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "NGEN",
+   "close": 2.27,
+   "chg1_pct": 9.13,
+   "relvol": 0.54,
+   "reason": "RVOL 0.54x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "NIO",
+   "close": 2.53,
+   "chg1_pct": 0.4,
+   "relvol": 0.53,
+   "reason": "RVOL 0.53x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "NKLR",
+   "close": 1.84,
+   "chg1_pct": 33.33,
+   "relvol": 1.65,
+   "reason": "RVOL 1.65x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "NNBR",
+   "close": 3.73,
+   "chg1_pct": 4.78,
+   "relvol": 0.8,
+   "reason": "RVOL 0.8x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "NNDM",
+   "close": 1.11,
+   "chg1_pct": 0.0,
+   "relvol": 0.88,
+   "reason": "RVOL 0.88x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "NPWR",
+   "close": 0.726,
+   "chg1_pct": -7.4,
+   "relvol": 1.43,
+   "reason": "price $0.726 outside $1.00-$5.00",
+   "reason_code": "price"
+  },
+  {
+   "ticker": "NRGV",
+   "close": 3.08,
+   "chg1_pct": 7.32,
+   "relvol": 0.96,
+   "reason": "RVOL 0.96x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "NRXP",
+   "close": 2.21,
+   "chg1_pct": -2.21,
+   "relvol": 1.18,
+   "reason": "RVOL 1.18x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "NVA",
+   "close": 2.44,
+   "chg1_pct": 9.42,
+   "relvol": 0.36,
+   "reason": "RVOL 0.36x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "NWCL",
+   "close": 2.2,
+   "chg1_pct": -14.4,
+   "relvol": 1.58,
+   "reason": "RVOL 1.58x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "NXDR",
+   "close": 2.56,
+   "chg1_pct": 4.07,
+   "relvol": 0.63,
+   "reason": "RVOL 0.63x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "NXH",
+   "close": 1.1,
+   "chg1_pct": 3.77,
+   "relvol": 0.79,
+   "reason": "RVOL 0.79x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "OCGN",
+   "close": 0.787,
+   "chg1_pct": 2.21,
+   "relvol": 0.6,
+   "reason": "price $0.787 outside $1.00-$5.00",
+   "reason_code": "price"
+  },
+  {
+   "ticker": "OEC",
+   "close": 2.39,
+   "chg1_pct": 3.02,
+   "relvol": 0.7,
+   "reason": "RVOL 0.7x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "OGG",
+   "close": 1.91,
+   "chg1_pct": 2.69,
+   "relvol": 0.68,
+   "reason": "RVOL 0.68x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "OI",
+   "close": 3.77,
+   "chg1_pct": 3.29,
+   "relvol": 0.87,
+   "reason": "RVOL 0.87x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "OMH",
+   "close": 0.523,
+   "chg1_pct": -12.31,
+   "relvol": 1.28,
+   "reason": "price $0.523 outside $1.00-$5.00",
+   "reason_code": "price"
+  },
+  {
+   "ticker": "ONDS",
+   "close": 4.22,
+   "chg1_pct": 13.14,
+   "relvol": 1.29,
+   "reason": "RVOL 1.29x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "ONL",
+   "close": 2.39,
+   "chg1_pct": 1.27,
+   "relvol": 0.16,
+   "reason": "RVOL 0.16x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "OPEN",
+   "close": 1.0,
+   "chg1_pct": 9.29,
+   "relvol": 0.6,
+   "reason": "RVOL 0.6x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "OPK",
+   "close": 1.72,
+   "chg1_pct": 1.18,
+   "relvol": 0.88,
+   "reason": "RVOL 0.88x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "OPTU",
+   "close": 0.437,
+   "chg1_pct": 1.86,
+   "relvol": 2.43,
+   "reason": "price $0.437 outside $1.00-$5.00",
+   "reason_code": "price"
+  },
+  {
+   "ticker": "ORBS",
+   "close": 0.54,
+   "chg1_pct": 17.39,
+   "relvol": 0.94,
+   "reason": "price $0.54 outside $1.00-$5.00",
+   "reason_code": "price"
+  },
+  {
+   "ticker": "OSUR",
+   "close": 3.7,
+   "chg1_pct": 3.35,
+   "relvol": 0.85,
+   "reason": "RVOL 0.85x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "OVID",
+   "close": 2.83,
+   "chg1_pct": 10.55,
+   "relvol": 1.08,
+   "reason": "RVOL 1.08x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "OXSQ",
+   "close": 0.64,
+   "chg1_pct": -2.29,
+   "relvol": 1.38,
+   "reason": "price $0.64 outside $1.00-$5.00",
+   "reason_code": "price"
+  },
+  {
+   "ticker": "PACB",
+   "close": 1.47,
+   "chg1_pct": 10.53,
+   "relvol": 0.57,
+   "reason": "RVOL 0.57x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "PACK",
+   "close": 2.88,
+   "chg1_pct": 4.73,
+   "relvol": 0.99,
+   "reason": "RVOL 0.99x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "PAL",
+   "close": 3.15,
+   "chg1_pct": 5.7,
+   "relvol": 0.58,
+   "reason": "RVOL 0.58x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "PALI",
+   "close": 1.12,
+   "chg1_pct": 8.74,
+   "relvol": 0.72,
+   "reason": "RVOL 0.72x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "PCT",
+   "close": 1.87,
+   "chg1_pct": -5.56,
+   "relvol": 1.4,
+   "reason": "RVOL 1.4x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "PDSB",
+   "close": 0.449,
+   "chg1_pct": -5.07,
+   "relvol": 0.82,
+   "reason": "price $0.449 outside $1.00-$5.00",
+   "reason_code": "price"
+  },
+  {
+   "ticker": "PDYN",
+   "close": 2.815,
+   "chg1_pct": 11.49,
+   "relvol": 0.88,
+   "reason": "RVOL 0.88x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "PEPG",
+   "close": 4.95,
+   "chg1_pct": 1.43,
+   "relvol": 0.42,
+   "reason": "RVOL 0.42x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "PGEN",
+   "close": 4.47,
+   "chg1_pct": -1.11,
+   "relvol": 1.17,
+   "reason": "RVOL 1.17x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "PLBY",
+   "close": 0.695,
+   "chg1_pct": 7.25,
+   "relvol": 0.52,
+   "reason": "price $0.695 outside $1.00-$5.00",
+   "reason_code": "price"
+  },
+  {
+   "ticker": "PLTK",
+   "close": 1.78,
+   "chg1_pct": -3.26,
+   "relvol": 1.25,
+   "reason": "RVOL 1.25x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "PLUG",
+   "close": 1.07,
+   "chg1_pct": 7.0,
+   "relvol": 0.84,
+   "reason": "RVOL 0.84x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "PLX",
+   "close": 3.67,
+   "chg1_pct": 7.94,
+   "relvol": 1.26,
+   "reason": "RVOL 1.26x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "PNNT",
+   "close": 2.63,
+   "chg1_pct": 1.94,
+   "relvol": 1.11,
+   "reason": "RVOL 1.11x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "POET",
+   "close": 4.22,
+   "chg1_pct": 9.9,
+   "relvol": 1.12,
+   "reason": "RVOL 1.12x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "PONY",
+   "close": 2.84,
+   "chg1_pct": 4.8,
+   "relvol": 1.17,
+   "reason": "RVOL 1.17x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "POWW",
+   "close": 2.88,
+   "chg1_pct": 2.13,
+   "relvol": 0.56,
+   "reason": "RVOL 0.56x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "PRME",
+   "close": 4.33,
+   "chg1_pct": 11.6,
+   "relvol": 0.96,
+   "reason": "RVOL 0.96x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "PROK",
+   "close": 1.1,
+   "chg1_pct": 5.77,
+   "relvol": 0.65,
+   "reason": "RVOL 0.65x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "PRQR",
+   "close": 0.695,
+   "chg1_pct": -0.71,
+   "relvol": 0.81,
+   "reason": "price $0.695 outside $1.00-$5.00",
+   "reason_code": "price"
+  },
+  {
+   "ticker": "PSEC",
+   "close": 1.2,
+   "chg1_pct": 14.29,
+   "relvol": 1.61,
+   "reason": "RVOL 1.61x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "PSFE",
+   "close": 2.72,
+   "chg1_pct": 11.02,
+   "relvol": 0.53,
+   "reason": "RVOL 0.53x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "PUSA",
+   "close": 2.32,
+   "chg1_pct": 7.41,
+   "relvol": 0.66,
+   "reason": "RVOL 0.66x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "PYXS",
+   "close": 2.23,
+   "chg1_pct": 9.85,
+   "relvol": 0.49,
+   "reason": "RVOL 0.49x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "QNC",
+   "close": 1.83,
+   "chg1_pct": 5.17,
+   "relvol": 1.1,
+   "reason": "RVOL 1.1x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "QS",
+   "close": 2.66,
+   "chg1_pct": 3.1,
+   "relvol": 1.14,
+   "reason": "RVOL 1.14x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "QSI",
+   "close": 1.14,
+   "chg1_pct": 0.88,
+   "relvol": 0.5,
+   "reason": "RVOL 0.5x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "QTEX",
+   "close": 0.813,
+   "chg1_pct": 0.49,
+   "relvol": 1.3,
+   "reason": "price $0.813 outside $1.00-$5.00",
+   "reason_code": "price"
+  },
+  {
+   "ticker": "QTRX",
+   "close": 2.74,
+   "chg1_pct": 0.37,
+   "relvol": 0.28,
+   "reason": "RVOL 0.28x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "RANI",
+   "close": 0.577,
+   "chg1_pct": -2.37,
+   "relvol": 1.86,
+   "reason": "price $0.577 outside $1.00-$5.00",
+   "reason_code": "price"
+  },
+  {
+   "ticker": "RBBN",
+   "close": 1.37,
+   "chg1_pct": 23.42,
+   "relvol": 0.51,
+   "reason": "RVOL 0.51x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "RC",
+   "close": 4.68,
+   "chg1_pct": 32.58,
+   "relvol": 1.34,
+   "reason": "RVOL 1.34x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "RCAT",
+   "close": 2.26,
+   "chg1_pct": 23.84,
+   "relvol": 1.56,
+   "reason": "RVOL 1.56x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "RCKT",
+   "close": 2.37,
+   "chg1_pct": 5.33,
+   "relvol": 1.13,
+   "reason": "RVOL 1.13x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "REA",
+   "close": 3.56,
+   "chg1_pct": 16.72,
+   "relvol": 1.67,
+   "reason": "RVOL 1.67x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "REI",
+   "close": 0.96,
+   "chg1_pct": 5.49,
+   "relvol": 0.9,
+   "reason": "price $0.96 outside $1.00-$5.00",
+   "reason_code": "price"
+  },
+  {
+   "ticker": "RERE",
+   "close": 3.98,
+   "chg1_pct": 0.0,
+   "relvol": 1.14,
+   "reason": "RVOL 1.14x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "RGP",
+   "close": 2.04,
+   "chg1_pct": 6.81,
+   "relvol": 2.0,
+   "reason": "RVOL 2.0x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "RILY",
+   "close": 2.5,
+   "chg1_pct": 5.93,
+   "relvol": 0.77,
+   "reason": "RVOL 0.77x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "RLMD",
+   "close": 3.46,
+   "chg1_pct": 8.12,
+   "relvol": 0.69,
+   "reason": "RVOL 0.69x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "RLX",
+   "close": 1.59,
+   "chg1_pct": 0.0,
+   "relvol": 0.77,
+   "reason": "RVOL 0.77x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "RPAY",
+   "close": 3.23,
+   "chg1_pct": -4.44,
+   "relvol": 0.58,
+   "reason": "RVOL 0.58x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "RR",
+   "close": 0.575,
+   "chg1_pct": 19.79,
+   "relvol": 1.28,
+   "reason": "price $0.575 outside $1.00-$5.00",
+   "reason_code": "price"
+  },
+  {
+   "ticker": "RSSS",
+   "close": 3.15,
+   "chg1_pct": 0.32,
+   "relvol": 0.93,
+   "reason": "RVOL 0.93x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "RUM",
+   "close": 4.6,
+   "chg1_pct": 7.23,
+   "relvol": 0.95,
+   "reason": "RVOL 0.95x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "RWT",
+   "close": 2.39,
+   "chg1_pct": 2.58,
+   "relvol": 0.96,
+   "reason": "RVOL 0.96x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "RXRX",
+   "close": 3.03,
+   "chg1_pct": 12.64,
+   "relvol": 1.3,
+   "reason": "RVOL 1.3x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "RXT",
+   "close": 1.96,
+   "chg1_pct": 20.25,
+   "relvol": 1.62,
+   "reason": "RVOL 1.62x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "RZAI",
+   "close": 0.76,
+   "chg1_pct": -33.33,
+   "relvol": 3.64,
+   "reason": "price $0.76 outside $1.00-$5.00",
+   "reason_code": "price"
+  },
+  {
+   "ticker": "RZLT",
+   "close": 4.05,
+   "chg1_pct": 0.25,
+   "relvol": 1.27,
+   "reason": "RVOL 1.27x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "RZLV",
+   "close": 1.47,
+   "chg1_pct": 8.09,
+   "relvol": 1.24,
+   "reason": "RVOL 1.24x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "SABR",
+   "close": 1.67,
+   "chg1_pct": 2.77,
+   "relvol": 0.88,
+   "reason": "RVOL 0.88x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "SABS",
+   "close": 3.49,
+   "chg1_pct": 7.06,
+   "relvol": 1.22,
+   "reason": "RVOL 1.22x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "SANA",
+   "close": 2.27,
+   "chg1_pct": 4.61,
+   "relvol": 1.19,
+   "reason": "RVOL 1.19x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "SATL",
+   "close": 2.3,
+   "chg1_pct": 7.98,
+   "relvol": 0.99,
+   "reason": "RVOL 0.99x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "SBET",
+   "close": 4.26,
+   "chg1_pct": 11.81,
+   "relvol": 1.01,
+   "reason": "RVOL 1.01x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "SDEV",
+   "close": 0.64,
+   "chg1_pct": 16.36,
+   "relvol": 1.78,
+   "reason": "price $0.64 outside $1.00-$5.00",
+   "reason_code": "price"
+  },
+  {
+   "ticker": "SEER",
+   "close": 1.93,
+   "chg1_pct": 0.0,
+   "relvol": 1.05,
+   "reason": "RVOL 1.05x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "SERV",
+   "close": 2.16,
+   "chg1_pct": 22.03,
+   "relvol": 1.06,
+   "reason": "RVOL 1.06x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "SES",
+   "close": 0.53,
+   "chg1_pct": 18.57,
+   "relvol": 0.82,
+   "reason": "price $0.53 outside $1.00-$5.00",
+   "reason_code": "price"
+  },
+  {
+   "ticker": "SFIX",
+   "close": 3.43,
+   "chg1_pct": 4.26,
+   "relvol": 0.35,
+   "reason": "RVOL 0.35x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "SGML",
+   "close": 3.9,
+   "chg1_pct": 6.85,
+   "relvol": 0.84,
+   "reason": "RVOL 0.84x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "SHMD",
+   "close": 2.33,
+   "chg1_pct": 4.02,
+   "relvol": 1.34,
+   "reason": "RVOL 1.34x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "SIDU",
+   "close": 0.959,
+   "chg1_pct": 1.7,
+   "relvol": 0.83,
+   "reason": "price $0.959 outside $1.00-$5.00",
+   "reason_code": "price"
+  },
+  {
+   "ticker": "SIGA",
+   "close": 2.64,
+   "chg1_pct": 3.53,
+   "relvol": 0.83,
+   "reason": "RVOL 0.83x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "SION",
+   "close": 3.19,
+   "chg1_pct": 9.62,
+   "relvol": 0.99,
+   "reason": "RVOL 0.99x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "SLDP",
+   "close": 1.37,
+   "chg1_pct": -0.72,
+   "relvol": 1.17,
+   "reason": "RVOL 1.17x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "SLI",
+   "close": 1.0,
+   "chg1_pct": 0.7,
+   "relvol": 0.68,
+   "reason": "RVOL 0.68x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "SLNH",
+   "close": 0.31,
+   "chg1_pct": 6.9,
+   "relvol": 0.18,
+   "reason": "price $0.31 outside $1.00-$5.00",
+   "reason_code": "price"
+  },
+  {
+   "ticker": "SMJF",
+   "close": 0.638,
+   "chg1_pct": 127.05,
+   "relvol": 4.37,
+   "reason": "price $0.638 outside $1.00-$5.00",
+   "reason_code": "price"
+  },
+  {
+   "ticker": "SMR",
+   "close": 2.68,
+   "chg1_pct": 1.13,
+   "relvol": 0.93,
+   "reason": "RVOL 0.93x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "SMRT",
+   "close": 1.6,
+   "chg1_pct": 0.63,
+   "relvol": 0.47,
+   "reason": "RVOL 0.47x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "SNDL",
+   "close": 1.35,
+   "chg1_pct": 1.5,
+   "relvol": 0.94,
+   "reason": "RVOL 0.94x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "SOC",
+   "close": 0.486,
+   "chg1_pct": -4.14,
+   "relvol": 0.83,
+   "reason": "price $0.486 outside $1.00-$5.00",
+   "reason_code": "price"
+  },
+  {
+   "ticker": "SOUN",
+   "close": 2.61,
+   "chg1_pct": 11.54,
+   "relvol": 1.37,
+   "reason": "RVOL 1.37x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "SPCE",
+   "close": 1.09,
+   "chg1_pct": 1.87,
+   "relvol": 0.72,
+   "reason": "RVOL 0.72x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "SPRY",
+   "close": 3.82,
+   "chg1_pct": 12.19,
+   "relvol": 1.16,
+   "reason": "RVOL 1.16x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "SPWH",
+   "close": 2.61,
+   "chg1_pct": -0.38,
+   "relvol": 0.55,
+   "reason": "RVOL 0.55x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "SRFM",
+   "close": 0.409,
+   "chg1_pct": 8.78,
+   "relvol": 0.43,
+   "reason": "price $0.409 outside $1.00-$5.00",
+   "reason_code": "price"
+  },
+  {
+   "ticker": "SSP",
+   "close": 4.0,
+   "chg1_pct": -2.44,
+   "relvol": 0.62,
+   "reason": "RVOL 0.62x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "SSTK",
+   "close": 2.79,
+   "chg1_pct": 11.6,
+   "relvol": 0.82,
+   "reason": "RVOL 0.82x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "STAK",
+   "close": 1.19,
+   "chg1_pct": -6.3,
+   "relvol": 1.32,
+   "reason": "RVOL 1.32x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "STIM",
+   "close": 1.83,
+   "chg1_pct": 14.38,
+   "relvol": 1.36,
+   "reason": "RVOL 1.36x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "STLA",
+   "close": 2.82,
+   "chg1_pct": 3.3,
+   "relvol": 0.54,
+   "reason": "RVOL 0.54x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "STLN",
+   "close": 3.47,
+   "chg1_pct": 10.33,
+   "relvol": 1.21,
+   "reason": "RVOL 1.21x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "STTK",
+   "close": 4.39,
+   "chg1_pct": 4.03,
+   "relvol": 0.96,
+   "reason": "RVOL 0.96x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "STXS",
+   "close": 0.82,
+   "chg1_pct": 1.23,
+   "relvol": 0.88,
+   "reason": "price $0.82 outside $1.00-$5.00",
+   "reason_code": "price"
+  },
+  {
+   "ticker": "SVIA",
+   "close": 1.41,
+   "chg1_pct": 7.63,
+   "relvol": 1.04,
+   "reason": "RVOL 1.04x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "SVRA",
+   "close": 4.23,
+   "chg1_pct": 4.19,
+   "relvol": 0.85,
+   "reason": "RVOL 0.85x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "SWRD",
+   "close": 2.25,
+   "chg1_pct": -8.91,
+   "relvol": 0.65,
+   "reason": "RVOL 0.65x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "TARA",
+   "close": 2.29,
+   "chg1_pct": -11.92,
+   "relvol": 2.99,
+   "reason": "RVOL 2.99x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "TBLA",
+   "close": 1.93,
+   "chg1_pct": 3.76,
+   "relvol": 0.57,
+   "reason": "RVOL 0.57x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "TCPC",
+   "close": 3.78,
+   "chg1_pct": 0.8,
+   "relvol": 1.54,
+   "reason": "RVOL 1.54x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "TDUP",
+   "close": 1.26,
+   "chg1_pct": 4.13,
+   "relvol": 0.47,
+   "reason": "RVOL 0.47x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "TE",
+   "close": 0.778,
+   "chg1_pct": -27.96,
+   "relvol": 3.43,
+   "reason": "price $0.778 outside $1.00-$5.00",
+   "reason_code": "price"
+  },
+  {
+   "ticker": "TENX",
+   "close": 1.09,
+   "chg1_pct": 5.83,
+   "relvol": 0.36,
+   "reason": "RVOL 0.36x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "TGEN",
+   "close": 1.88,
+   "chg1_pct": 4.44,
+   "relvol": 0.6,
+   "reason": "RVOL 0.6x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "TIGR",
+   "close": 4.4,
+   "chg1_pct": 0.0,
+   "relvol": 1.79,
+   "reason": "RVOL 1.79x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "TKC",
+   "close": 4.02,
+   "chg1_pct": 4.69,
+   "relvol": 0.27,
+   "reason": "RVOL 0.27x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "TLRY",
+   "close": 1.84,
+   "chg1_pct": 3.37,
+   "relvol": 0.71,
+   "reason": "RVOL 0.71x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "TLSI",
+   "close": 2.27,
+   "chg1_pct": 5.83,
+   "relvol": 1.16,
+   "reason": "RVOL 1.16x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "TMC",
+   "close": 1.82,
+   "chg1_pct": -5.7,
+   "relvol": 1.34,
+   "reason": "RVOL 1.34x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "TMCR",
+   "close": 2.67,
+   "chg1_pct": 35.53,
+   "relvol": 2.09,
+   "reason": "RVOL 2.09x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "TMQ",
+   "close": 1.21,
+   "chg1_pct": 7.08,
+   "relvol": 1.25,
+   "reason": "RVOL 1.25x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "TNXP",
+   "close": 2.56,
+   "chg1_pct": 5.35,
+   "relvol": 0.51,
+   "reason": "RVOL 0.51x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "TONX",
+   "close": 2.13,
+   "chg1_pct": 12.11,
+   "relvol": 0.4,
+   "reason": "RVOL 0.4x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "TOYO",
+   "close": 3.91,
+   "chg1_pct": 4.83,
+   "relvol": 0.93,
+   "reason": "RVOL 0.93x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "TPVG",
+   "close": 3.2,
+   "chg1_pct": 5.26,
+   "relvol": 0.81,
+   "reason": "RVOL 0.81x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "TRON",
+   "close": 1.85,
+   "chg1_pct": 14.91,
+   "relvol": 0.94,
+   "reason": "RVOL 0.94x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "TROO",
+   "close": 3.5,
+   "chg1_pct": 19.45,
+   "relvol": 1.74,
+   "reason": "RVOL 1.74x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "TROX",
+   "close": 1.74,
+   "chg1_pct": 8.75,
+   "relvol": 0.94,
+   "reason": "RVOL 0.94x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "TRVG",
+   "close": 3.77,
+   "chg1_pct": -29.14,
+   "relvol": 3.66,
+   "reason": "down -29.14% on the day",
+   "reason_code": "not_up"
+  },
+  {
+   "ticker": "TSHA",
+   "close": 4.12,
+   "chg1_pct": 6.74,
+   "relvol": 1.09,
+   "reason": "RVOL 1.09x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "TTGT",
+   "close": 1.62,
+   "chg1_pct": 6.58,
+   "relvol": 0.89,
+   "reason": "RVOL 0.89x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "TV",
+   "close": 1.91,
+   "chg1_pct": 5.52,
+   "relvol": 1.09,
+   "reason": "RVOL 1.09x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "TWI",
+   "close": 4.53,
+   "chg1_pct": 8.11,
+   "relvol": 0.72,
+   "reason": "RVOL 0.72x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "UA",
+   "close": 3.92,
+   "chg1_pct": 0.51,
+   "relvol": 0.64,
+   "reason": "RVOL 0.64x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "UAA",
+   "close": 4.08,
+   "chg1_pct": 0.25,
+   "relvol": 0.85,
+   "reason": "RVOL 0.85x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "UAMY",
+   "close": 1.99,
+   "chg1_pct": 6.99,
+   "relvol": 1.2,
+   "reason": "RVOL 1.2x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "UIS",
+   "close": 2.69,
+   "chg1_pct": 1.89,
+   "relvol": 0.58,
+   "reason": "RVOL 0.58x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "UNCY",
+   "close": 4.35,
+   "chg1_pct": 2.11,
+   "relvol": 0.49,
+   "reason": "RVOL 0.49x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "UNIT",
+   "close": 4.26,
+   "chg1_pct": 17.84,
+   "relvol": 1.41,
+   "reason": "RVOL 1.41x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "UPB",
+   "close": 2.21,
+   "chg1_pct": 42.58,
+   "relvol": 1.87,
+   "reason": "RVOL 1.87x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "UPXI",
+   "close": 0.307,
+   "chg1_pct": 18.53,
+   "relvol": 3.25,
+   "reason": "price $0.307 outside $1.00-$5.00",
+   "reason_code": "price"
+  },
+  {
+   "ticker": "URG",
+   "close": 0.38,
+   "chg1_pct": 5.56,
+   "relvol": 0.51,
+   "reason": "price $0.38 outside $1.00-$5.00",
+   "reason_code": "price"
+  },
+  {
+   "ticker": "UROY",
+   "close": 2.38,
+   "chg1_pct": 12.8,
+   "relvol": 0.46,
+   "reason": "RVOL 0.46x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "USAS",
+   "close": 2.03,
+   "chg1_pct": 11.54,
+   "relvol": 1.12,
+   "reason": "RVOL 1.12x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "UWMC",
+   "close": 1.03,
+   "chg1_pct": 4.04,
+   "relvol": 0.77,
+   "reason": "RVOL 0.77x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "VELO",
+   "close": 2.71,
+   "chg1_pct": 11.07,
+   "relvol": 1.41,
+   "reason": "RVOL 1.41x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "VERU",
+   "close": 1.52,
+   "chg1_pct": 1.33,
+   "relvol": 1.52,
+   "reason": "RVOL 1.52x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "VFF",
+   "close": 2.36,
+   "chg1_pct": 5.36,
+   "relvol": 0.9,
+   "reason": "RVOL 0.9x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "VGZ",
+   "close": 2.22,
+   "chg1_pct": 2.3,
+   "relvol": 0.47,
+   "reason": "RVOL 0.47x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "VISN",
+   "close": 4.31,
+   "chg1_pct": 3.36,
+   "relvol": 1.03,
+   "reason": "RVOL 1.03x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "VIVO",
+   "close": 1.42,
+   "chg1_pct": -1.39,
+   "relvol": 1.95,
+   "reason": "RVOL 1.95x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "VLN",
+   "close": 1.25,
+   "chg1_pct": 4.17,
+   "relvol": 0.93,
+   "reason": "RVOL 0.93x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "VNET",
+   "close": 2.17,
+   "chg1_pct": 10.15,
+   "relvol": 1.13,
+   "reason": "RVOL 1.13x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "VOXR",
+   "close": 4.03,
+   "chg1_pct": 1.77,
+   "relvol": 1.25,
+   "reason": "RVOL 1.25x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "VRCA",
+   "close": 3.25,
+   "chg1_pct": 4.5,
+   "relvol": 3.55,
+   "reason": "only $1.38M traded",
+   "reason_code": "liquidity"
+  },
+  {
+   "ticker": "VRRM",
+   "close": 1.47,
+   "chg1_pct": 11.36,
+   "relvol": 1.0,
+   "reason": "RVOL 1.0x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "VTEX",
+   "close": 3.16,
+   "chg1_pct": -1.56,
+   "relvol": 0.95,
+   "reason": "RVOL 0.95x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "VUZI",
+   "close": 1.02,
+   "chg1_pct": -0.97,
+   "relvol": 1.13,
+   "reason": "RVOL 1.13x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "VYGR",
+   "close": 1.04,
+   "chg1_pct": 8.33,
+   "relvol": 0.35,
+   "reason": "RVOL 0.35x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "VZLA",
+   "close": 3.25,
+   "chg1_pct": 3.17,
+   "relvol": 0.96,
+   "reason": "RVOL 0.96x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "WIT",
+   "close": 2.07,
+   "chg1_pct": 0.98,
+   "relvol": 1.15,
+   "reason": "RVOL 1.15x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "WNW",
+   "close": 0.777,
+   "chg1_pct": 21.41,
+   "relvol": 1.41,
+   "reason": "price $0.777 outside $1.00-$5.00",
+   "reason_code": "price"
+  },
+  {
+   "ticker": "WOOF",
+   "close": 1.41,
+   "chg1_pct": -0.7,
+   "relvol": 0.72,
+   "reason": "RVOL 0.72x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "WRD",
+   "close": 2.87,
+   "chg1_pct": 5.9,
+   "relvol": 1.03,
+   "reason": "RVOL 1.03x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "WRN",
+   "close": 1.21,
+   "chg1_pct": 6.14,
+   "relvol": 0.85,
+   "reason": "RVOL 0.85x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "WTI",
+   "close": 2.65,
+   "chg1_pct": 3.92,
+   "relvol": 0.83,
+   "reason": "RVOL 0.83x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "WVE",
+   "close": 3.1,
+   "chg1_pct": 16.1,
+   "relvol": 0.91,
+   "reason": "RVOL 0.91x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "XGN",
+   "close": 4.99,
+   "chg1_pct": 1.84,
+   "relvol": 0.53,
+   "reason": "RVOL 0.53x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "XHG",
+   "close": 0.366,
+   "chg1_pct": -75.92,
+   "relvol": 3.54,
+   "reason": "price $0.366 outside $1.00-$5.00",
+   "reason_code": "price"
+  },
+  {
+   "ticker": "XLAB",
+   "close": 2.5,
+   "chg1_pct": 19.62,
+   "relvol": 0.2,
+   "reason": "RVOL 0.2x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "XNDU",
+   "close": 3.36,
+   "chg1_pct": 7.69,
+   "relvol": 1.0,
+   "reason": "RVOL 1.0x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "XPOF",
+   "close": 4.79,
+   "chg1_pct": 3.01,
+   "relvol": 0.75,
+   "reason": "RVOL 0.75x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "XRX",
+   "close": 0.72,
+   "chg1_pct": 30.91,
+   "relvol": 1.16,
+   "reason": "price $0.72 outside $1.00-$5.00",
+   "reason_code": "price"
+  },
+  {
+   "ticker": "XTIA",
+   "close": 0.956,
+   "chg1_pct": 56.98,
+   "relvol": 3.7,
+   "reason": "price $0.956 outside $1.00-$5.00",
+   "reason_code": "price"
+  },
+  {
+   "ticker": "XTND",
+   "close": 2.59,
+   "chg1_pct": 4.02,
+   "relvol": 0.65,
+   "reason": "RVOL 0.65x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "XXI",
+   "close": 4.9,
+   "chg1_pct": 16.67,
+   "relvol": 1.28,
+   "reason": "RVOL 1.28x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "YAAS",
+   "close": 4.92,
+   "chg1_pct": 19.42,
+   "relvol": 0.03,
+   "reason": "RVOL 0.03x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "YSS",
+   "close": 3.01,
+   "chg1_pct": 1.69,
+   "relvol": 1.5,
+   "reason": "RVOL 1.5x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "YSXT",
+   "close": 0.917,
+   "chg1_pct": -13.49,
+   "relvol": 0.06,
+   "reason": "price $0.917 outside $1.00-$5.00",
+   "reason_code": "price"
+  },
+  {
+   "ticker": "ZDGE",
+   "close": 2.05,
+   "chg1_pct": 3.02,
+   "relvol": 2.11,
+   "reason": "RVOL 2.11x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "ZENA",
+   "close": 0.423,
+   "chg1_pct": 12.8,
+   "relvol": 0.68,
+   "reason": "price $0.423 outside $1.00-$5.00",
+   "reason_code": "price"
+  },
+  {
+   "ticker": "ZNTL",
+   "close": 1.49,
+   "chg1_pct": 4.2,
+   "relvol": 0.82,
+   "reason": "RVOL 0.82x outside 3.0-20.0x",
+   "reason_code": "rvol"
+  },
+  {
+   "ticker": "ZURA",
+   "close": 0.988,
+   "chg1_pct": 13.3,
+   "relvol": 2.02,
+   "reason": "price $0.988 outside $1.00-$5.00",
+   "reason_code": "price"
+  }
+ ],
+ "failed_counts": {
+  "price": 66,
+  "rvol": 382,
+  "liquidity": 2,
+  "not_up": 2,
+  "float": 3,
+  "move": 1,
+  "error": 0
+ },
+ "cannot_evaluate": [
+  "a real catalyst (needs news or event classification, not price data)",
+  "dilution or secondary offering risk (needs filings and share-count growth)",
+  "repeated scanner alerts (needs several intraday runs, not one daily snapshot)",
+  "short interest / zero-to-borrow (borrow availability is broker-side)",
+  "entry confirmations: VWAP, 9 EMA, Level 2, Time & Sales, spread, 5s pullback"
+ ]
+}

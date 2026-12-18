@@ -1,0 +1,115 @@
+{
+ "date": "20261218",
+ "generated_at_utc": "2026-12-18 08:52:53",
+ "generated_at_cairo": "2026-12-18 10:52",
+ "price_basis": "previous session close",
+ "second_vendor": "cnbc.com public quote service (CTA feed)",
+ "divergence_rule": "flagged when |yahoo - nasdaq| > max(1% of price, $0.02)",
+ "names": [
+  {
+   "ticker": "SMJF",
+   "primary_close": 0.638,
+   "primary_source": "yahoo daily close (scanner)",
+   "second_close": 0.638,
+   "second_previous_close": 0.638,
+   "second_source": "cnbc.com public quote service (CTA feed)",
+   "venue_market_status": "PRE_MKT",
+   "venue_close_stamp": "12/17/26 EST",
+   "venue_exchange": "NYSE American",
+   "extended_market": {
+    "session": "PRE_MKT",
+    "price": 0.45,
+    "stamp": "3:40 AM EST"
+   },
+   "second_day_high": 0.0,
+   "second_day_low": 0.0,
+   "second_volume": "7,228,634",
+   "divergence_abs": 0.0,
+   "divergence_pct": 0.0,
+   "divergent": false,
+   "price_basis": "previous session close (not a live price)",
+   "halt_check": {
+    "status": "not_implemented",
+    "reason": "halt state needs an intraday feed; not inferred from daily bars"
+   },
+   "dilution": {
+    "status": "ok",
+    "cik": 2070954,
+    "window_days": 240,
+    "filings": [],
+    "dilution_flag": false,
+    "note": "registration forms in the window; a flag is a reason to look, not a verdict"
+   }
+  },
+  {
+   "ticker": "MLGO",
+   "primary_close": 2.43,
+   "primary_source": "yahoo daily close (scanner)",
+   "second_close": 2.43,
+   "second_previous_close": 2.43,
+   "second_source": "cnbc.com public quote service (CTA feed)",
+   "venue_market_status": "PRE_MKT",
+   "venue_close_stamp": "12/17/26 EST",
+   "venue_exchange": "NASDAQ",
+   "extended_market": {
+    "session": "PRE_MKT",
+    "price": 2.35,
+    "stamp": "3:39 AM EST"
+   },
+   "second_day_high": 0.0,
+   "second_day_low": 0.0,
+   "second_volume": "7,063,965",
+   "divergence_abs": 0.0,
+   "divergence_pct": 0.0,
+   "divergent": false,
+   "price_basis": "previous session close (not a live price)",
+   "halt_check": {
+    "status": "not_implemented",
+    "reason": "halt state needs an intraday feed; not inferred from daily bars"
+   },
+   "dilution": {
+    "status": "ok",
+    "cik": 1800392,
+    "window_days": 240,
+    "filings": [],
+    "dilution_flag": false,
+    "note": "registration forms in the window; a flag is a reason to look, not a verdict"
+   }
+  },
+  {
+   "ticker": "XTIA",
+   "primary_close": 0.956,
+   "primary_source": "yahoo daily close (scanner)",
+   "second_close": 0.956,
+   "second_previous_close": 0.956,
+   "second_source": "cnbc.com public quote service (CTA feed)",
+   "venue_market_status": "PRE_MKT",
+   "venue_close_stamp": "12/17/26 EST",
+   "venue_exchange": "NASDAQ",
+   "extended_market": {
+    "session": "PRE_MKT",
+    "price": 0.88,
+    "stamp": "3:10 AM EST"
+   },
+   "second_day_high": 0.0,
+   "second_day_low": 0.0,
+   "second_volume": "6,402,705",
+   "divergence_abs": 0.0,
+   "divergence_pct": 0.0,
+   "divergent": false,
+   "price_basis": "previous session close (not a live price)",
+   "halt_check": {
+    "status": "not_implemented",
+    "reason": "halt state needs an intraday feed; not inferred from daily bars"
+   },
+   "dilution": {
+    "status": "ok",
+    "cik": 1529113,
+    "window_days": 240,
+    "filings": [],
+    "dilution_flag": false,
+    "note": "registration forms in the window; a flag is a reason to look, not a verdict"
+   }
+  }
+ ]
+}

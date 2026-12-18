@@ -1,31 +1,31 @@
 {
  "picks": [
   {
-   "ticker": "LIDR",
-   "close": 1.07,
-   "chg1_pct": 82.59,
-   "chg5_pct": 32.1,
-   "relvol": 4.94,
-   "volume": 197553500,
-   "score": 417.72
+   "ticker": "SMJF",
+   "close": 0.638,
+   "chg1_pct": 127.05,
+   "chg5_pct": -29.11,
+   "relvol": 4.37,
+   "volume": 10517400,
+   "score": 546.3
   },
   {
-   "ticker": "CANG",
-   "close": 1.43,
-   "chg1_pct": 36.19,
-   "chg5_pct": 14.4,
-   "relvol": 4.34,
-   "volume": 7695900,
-   "score": 161.34
+   "ticker": "MLGO",
+   "close": 2.43,
+   "chg1_pct": 63.86,
+   "chg5_pct": 3.85,
+   "relvol": 4.88,
+   "volume": 7578300,
+   "score": 312.48
   },
   {
-   "ticker": "TMCR",
-   "close": 1.97,
-   "chg1_pct": 48.12,
-   "chg5_pct": -1.99,
-   "relvol": 2.79,
-   "volume": 1050800,
-   "score": 133.57
+   "ticker": "XTIA",
+   "close": 0.956,
+   "chg1_pct": 56.98,
+   "chg5_pct": 33.52,
+   "relvol": 3.7,
+   "volume": 6484400,
+   "score": 220.67
   }
  ]
 }
