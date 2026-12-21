@@ -22,6 +22,8 @@ import json
 import os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import sessions as exch
 REPORTS = os.environ.get("JOURNAL_REPORTS") or os.path.join(HERE, "..", "reports")
 UA = ("Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) "
       "Chrome/122.0 Safari/537.36")
@@ -87,32 +89,38 @@ def _next_session(bars, day):
 
 
 def previous_trading_day(today=None):
-    """The last weekday before today. Holidays are not handled: a holiday finds
-    no gate report and the resolver simply walks further back."""
-    d = (today or datetime.date.today()) - datetime.timedelta(days=1)
-    while d.weekday() >= 5:
-        d -= datetime.timedelta(days=1)
-    return d.strftime("%Y%m%d")
+    """The last exchange session strictly before today."""
+    try:
+        return exch.previous_session(today or datetime.date.today()).strftime("%Y%m%d")
+    except exch.CalendarError as e:
+        print("journal: " + str(e))
+        return (today or datetime.date.today()).strftime("%Y%m%d")
 
 
 def next_trading_day(day):
-    d = datetime.datetime.strptime(str(day), "%Y%m%d").date() + datetime.timedelta(days=1)
-    while d.weekday() >= 5:
-        d += datetime.timedelta(days=1)
-    return d.strftime("%Y%m%d")
+    """The next exchange session strictly after that date, holidays included."""
+    try:
+        return exch.next_session(exch._as_date(day)).strftime("%Y%m%d")
+    except exch.CalendarError as e:
+        print("journal: " + str(e))
+        return str(day)
 
 
 def session_closed(day, now=None):
-    """True once the US session on `day` has finished. The close is 16:00 ET,
-    which is 21:00 UTC in winter and 20:00 UTC in summer, so 21:00 UTC is the
-    conservative line in both."""
+    """True once that session has finished, early closes included.
+
+    A 13:00 ET close is a session that ended early, not a day without a close:
+    it is closed from 18:00 UTC in winter rather than 21:00.
+    """
     now = now or datetime.datetime.utcnow()
-    today = now.strftime("%Y%m%d")
-    if str(day) < today:
-        return True
-    if str(day) > today:
+    try:
+        d = exch._as_date(day)
+        if not exch.is_session(d):
+            return True                     # nothing to wait for
+        return now >= exch.close_utc(d)
+    except exch.CalendarError as e:
+        print("journal: " + str(e))
         return False
-    return now.hour >= 21
 
 
 def find_scoreable_day(today=None, now=None, lookback=10):
@@ -272,6 +280,11 @@ def build(day, write=True, strict=True, rescore=False, target=None):
         gate = json.load(f)
     base = str(gate.get("session") or day)   # the session the numbers came from
     target = str(target or next_trading_day(base))   # the session to measure
+    try:
+        target_label = exch.session_label(exch._as_date(target))
+        session_note = exch.gap_note(exch._as_date(base), exch._as_date(target))
+    except exch.CalendarError as e:
+        target_label, session_note = None, str(e)
     names = gate.get("matches", []) + gate.get("unverified", [])
     rows = []
     for n in names:
@@ -340,6 +353,8 @@ def build(day, write=True, strict=True, rescore=False, target=None):
         "summary": summary,
         "names": rows,
         "target_session": target,
+        "target_session_label": target_label,
+        "session_note": session_note,
         "generated_at_utc": datetime.datetime.utcnow().strftime("%Y-%m-%d %H:%M:%S"),
     }
     if rescore:
@@ -416,6 +431,8 @@ def _report(out, verb, day, reason):
           % (verb, day, m.get("names", 0), m.get("scored", 0),
              m.get("down_at_next_close", 0), stats, u.get("names", 0), u.get("scored", 0),
              day, (" [%s]" % reason) if reason else ""))
+    if out.get("session_note"):
+        print("journal: " + out["session_note"])
     if m.get("mean_note"):
         print("journal: " + m["mean_note"])
 
