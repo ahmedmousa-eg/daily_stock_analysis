@@ -1,0 +1,71 @@
+{
+ "date": "20261217",
+ "label": "filter performance, not his performance",
+ "measured_from": "next session open to next session close",
+ "biases": [
+  "paper fill at the next open is optimistic on names this thin; his size moves the price",
+  "the universe changes between runs; names that dropped out stop being counted"
+ ],
+ "cannot_measure": "his entry rules: Level 2, time & sales, spread, 5-second pullbacks. No tick data in this pipeline.",
+ "summary": {
+  "names": 2,
+  "scored": 2,
+  "down_at_next_close": 1,
+  "unscored": 0,
+  "matches": {
+   "names": 2,
+   "scored": 2,
+   "down_at_next_close": 1,
+   "median_open_to_close_pct": 0.09,
+   "mean_open_to_close_pct": 0.08,
+   "largest_open_to_close_pct": 6.21
+  },
+  "unverified": {
+   "names": 0,
+   "scored": 0,
+   "down_at_next_close": 0,
+   "median_open_to_close_pct": null,
+   "mean_open_to_close_pct": null
+  }
+ },
+ "names": [
+  {
+   "ticker": "CANG",
+   "label": "match",
+   "report_close": 1.43,
+   "report_chg_pct": 36.19,
+   "report_relvol": 4.34,
+   "report_float": 16564188,
+   "suitability": "suitable",
+   "next_day": "20261217",
+   "next_open": 1.49,
+   "next_close": 1.4,
+   "next_high": 1.54,
+   "next_low": 1.31,
+   "open_to_close_pct": -6.04,
+   "max_up_from_open_pct": 3.36,
+   "max_down_from_open_pct": -12.08,
+   "down_at_next_close": true
+  },
+  {
+   "ticker": "TGEN",
+   "label": "match",
+   "report_close": 1.8,
+   "report_chg_pct": 8.43,
+   "report_relvol": 4.11,
+   "report_float": 18099411,
+   "suitability": "suitable",
+   "next_day": "20261217",
+   "next_open": 1.77,
+   "next_close": 1.88,
+   "next_high": 1.95,
+   "next_low": 1.66,
+   "open_to_close_pct": 6.21,
+   "max_up_from_open_pct": 10.17,
+   "max_down_from_open_pct": -6.21,
+   "down_at_next_close": false
+  }
+ ],
+ "target_session": "20261217",
+ "generated_at_utc": "2026-12-21 09:02:50"
+}

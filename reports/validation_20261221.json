@@ -1,0 +1,152 @@
+{
+ "date": "20261221",
+ "generated_at_utc": "2026-12-21 08:59:50",
+ "generated_at_cairo": "2026-12-21 10:59",
+ "price_basis": "previous session close",
+ "second_vendor": "cnbc.com public quote service (CTA feed)",
+ "divergence_rule": "flagged when |yahoo - nasdaq| > max(1% of price, $0.02)",
+ "names": [
+  {
+   "ticker": "ZDGE",
+   "primary_close": 3.01,
+   "primary_source": "yahoo daily close (scanner)",
+   "second_close": 3.01,
+   "second_previous_close": 3.01,
+   "second_source": "cnbc.com public quote service (CTA feed)",
+   "venue_market_status": "PRE_MKT",
+   "venue_close_stamp": "12/18/26 EST",
+   "venue_exchange": "NYSE American",
+   "extended_market": {
+    "session": "PRE_MKT",
+    "price": 2.2,
+    "stamp": "2:33 AM EST"
+   },
+   "second_day_high": 0.0,
+   "second_day_low": 0.0,
+   "second_volume": "651,600",
+   "divergence_abs": 0.0,
+   "divergence_pct": 0.0,
+   "divergent": false,
+   "price_basis": "previous session close (not a live price)",
+   "halt_check": {
+    "status": "not_implemented",
+    "reason": "halt state needs an intraday feed; not inferred from daily bars"
+   },
+   "dilution": {
+    "status": "ok",
+    "cik": 1667313,
+    "window_days": 240,
+    "filings": [],
+    "dilution_flag": false,
+    "note": "registration forms in the window; a flag is a reason to look, not a verdict"
+   }
+  },
+  {
+   "ticker": "NWCL",
+   "primary_close": 3.55,
+   "primary_source": "yahoo daily close (scanner)",
+   "second_close": 3.55,
+   "second_previous_close": 3.55,
+   "second_source": "cnbc.com public quote service (CTA feed)",
+   "venue_market_status": "PRE_MKT",
+   "venue_close_stamp": "12/18/26 EST",
+   "venue_exchange": "NASDAQ",
+   "extended_market": {
+    "session": "PRE_MKT",
+    "price": 3.82,
+    "stamp": "3:19 AM EST"
+   },
+   "second_day_high": 0.0,
+   "second_day_low": 0.0,
+   "second_volume": "2,788,603",
+   "divergence_abs": 0.0,
+   "divergence_pct": 0.0,
+   "divergent": false,
+   "price_basis": "previous session close (not a live price)",
+   "halt_check": {
+    "status": "not_implemented",
+    "reason": "halt state needs an intraday feed; not inferred from daily bars"
+   },
+   "dilution": {
+    "status": "ok",
+    "cik": 2131813,
+    "window_days": 240,
+    "filings": [
+     {
+      "form": "424B3",
+      "date": "2026-12-18",
+      "url": "https://www.sec.gov/Archives/edgar/data/2131813/000095010326019486/dp258859_424b3.htm"
+     },
+     {
+      "form": "424B3",
+      "date": "2026-11-18",
+      "url": "https://www.sec.gov/Archives/edgar/data/2131813/000095010326017729/dp257032_424b3.htm"
+     },
+     {
+      "form": "424B3",
+      "date": "2026-10-16",
+      "url": "https://www.sec.gov/Archives/edgar/data/2131813/000114036126039925/ny20082989x3_424b3.htm"
+     },
+     {
+      "form": "F-1",
+      "date": "2026-10-06",
+      "url": "https://www.sec.gov/Archives/edgar/data/2131813/000114036126038802/ny20082989x1_f1.htm"
+     },
+     {
+      "form": "424B3",
+      "date": "2026-08-10",
+      "url": "https://www.sec.gov/Archives/edgar/data/2131813/000114036126031950/ny20072209x8_424b3.htm"
+     }
+    ],
+    "dilution_flag": true,
+    "note": "registration forms in the window; a flag is a reason to look, not a verdict"
+   }
+  },
+  {
+   "ticker": "SER",
+   "primary_close": 1.96,
+   "primary_source": "yahoo daily close (scanner)",
+   "second_close": 1.96,
+   "second_previous_close": 1.96,
+   "second_source": "cnbc.com public quote service (CTA feed)",
+   "venue_market_status": "PRE_MKT",
+   "venue_close_stamp": "12/18/26 EST",
+   "venue_exchange": "NYSE American",
+   "extended_market": {
+    "session": "PRE_MKT",
+    "price": 1.74,
+    "stamp": "3:50 AM EST"
+   },
+   "second_day_high": 0.0,
+   "second_day_low": 0.0,
+   "second_volume": "6,774,213",
+   "divergence_abs": 0.0,
+   "divergence_pct": 0.0,
+   "divergent": false,
+   "price_basis": "previous session close (not a live price)",
+   "halt_check": {
+    "status": "not_implemented",
+    "reason": "halt state needs an intraday feed; not inferred from daily bars"
+   },
+   "dilution": {
+    "status": "ok",
+    "cik": 1708599,
+    "window_days": 240,
+    "filings": [
+     {
+      "form": "S-1",
+      "date": "2026-08-24",
+      "url": "https://www.sec.gov/Archives/edgar/data/1708599/000149315226039910/forms-1.htm"
+     },
+     {
+      "form": "S-3",
+      "date": "2026-05-22",
+      "url": "https://www.sec.gov/Archives/edgar/data/1708599/000149315226025007/forms-3.htm"
+     }
+    ],
+    "dilution_flag": true,
+    "note": "registration forms in the window; a flag is a reason to look, not a verdict"
+   }
+  }
+ ]
+}

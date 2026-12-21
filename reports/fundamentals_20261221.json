@@ -1,0 +1,38 @@
+{
+ "date": "20261221",
+ "stocks": [
+  {
+   "ticker": "ZDGE",
+   "name": "Zedge, Inc.",
+   "sector": "Communication Services",
+   "industry": "Internet Content & Information",
+   "price_used": 3.01,
+   "shares_outstanding": 14998014,
+   "market_cap": 45144022.13999999,
+   "market_cap_source": "price 3.01 x shares outstanding 14,998,014 (yfinance, session close 20261221)",
+   "float_shares": 10366584
+  },
+  {
+   "ticker": "NWCL",
+   "name": "newcleo plc",
+   "sector": "Industrials",
+   "industry": "Specialty Industrial Machinery",
+   "price_used": 3.55,
+   "shares_outstanding": 281534950,
+   "market_cap": 999449072.5,
+   "market_cap_source": "price 3.55 x shares outstanding 281,534,950 (yfinance, session close 20261221)",
+   "float_shares": 415420192
+  },
+  {
+   "ticker": "SER",
+   "name": "Serina Therapeutics, Inc.",
+   "sector": "Healthcare",
+   "industry": "Biotechnology",
+   "price_used": 1.96,
+   "shares_outstanding": 26569458,
+   "market_cap": 52076137.68,
+   "market_cap_source": "price 1.96 x shares outstanding 26,569,458 (yfinance, session close 20261221)",
+   "float_shares": 10727950
+  }
+ ]
+}
