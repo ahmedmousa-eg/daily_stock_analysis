@@ -224,7 +224,8 @@ def render(day, matches, unverified, failed, legacy, screened, band, meta=None):
     if meta.get("session"):
         src = {"yahoo": "ياهو", "cnbc": "CNBC (احتياطي)"}.get(
             meta.get("session_source"), meta.get("session_source"))
-        L.append(f"جلسة الأرقام: {meta['session']} (المصدر: {src})")
+        lab = f" — {meta['session_label']}" if meta.get("session_label") else ""
+        L.append(f"جلسة الأرقام: {meta['session']} (المصدر: {src}){lab}")
         L.append("")
         if meta.get("session_stale"):
             L.append(f"> تحذير: أحدث جلسة في المصدر ({meta.get('feed_newest')}) بلا إغلاق، "
@@ -313,6 +314,7 @@ def run(rows, day=None, enrich=None, write=True, meta=None):
                  "float": [FLOAT_MIN, FLOAT_MAX], "up_today": True},
         "screened": len(rows),
         "session": (meta or {}).get("session"),
+        "session_label": (meta or {}).get("session_label"),
         "session_source": (meta or {}).get("session_source"),
         "session_stale": bool((meta or {}).get("session_stale")),
         "feed_newest": (meta or {}).get("feed_newest"),
@@ -348,7 +350,7 @@ def load_candidates(day=None):
             meta = {k: payload.get(k) for k in
                     ("session", "session_source", "session_stale",
                      "feed_newest", "tickers_read", "session_coverage",
-                     "market_closed", "skipped")}
+                     "market_closed", "skipped", "session_label")}
             return payload.get("rows", []), meta
         except Exception as e:
             print(f"candidates unreadable ({e}); screening instead")
