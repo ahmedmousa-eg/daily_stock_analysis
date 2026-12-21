@@ -187,6 +187,7 @@ def screen(tickers):
     rows = build_rows(per_ticker, session, source, second)
     meta = {
         "session": session.strftime("%Y%m%d"),
+        "session_label": exch.session_label(session),
         "session_source": source,
         "session_stale": bool(stale),
         "feed_newest": max(v["newest"] for v in per_ticker.values()).strftime("%Y%m%d"),
@@ -205,6 +206,7 @@ def write_market_closed(day, name, last_session):
         "session_source": "calendar",
         "session_stale": True,
         "feed_newest": None,
+        "session_label": exch.session_label(last_session) if last_session else None,
         "market_closed": {"date": day.strftime("%Y%m%d"), "name": name},
         "skipped": "market closed: %s" % name,
         "rows": [],
