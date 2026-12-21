@@ -127,6 +127,25 @@ with tempfile.TemporaryDirectory() as tmp:
             os.environ["JOURNAL_BARS"] = old_bars
         journal.REPORTS = old_reports or os.path.join(HERE, "..", "reports")
 
+# 9. the machine-readable gate record carries the session and its label
+import his_gate
+
+rows = [{"ticker": "AAA", "close": 1.0, "chg1_pct": 5.0, "relvol": 4.0,
+         "volume": 3_000_000, "score": 20.0}]
+for sess, label, want in (
+        ("20261222", "full session", "full session"),
+        ("20261224", "early close 13:00 ET (Christmas Eve)", "early close")):
+    text, data = his_gate.run(rows, day="20261224", write=False,
+                              enrich=lambda r: r.update(float_shares=5_000_000),
+                              meta={"session": sess, "session_label": label,
+                                    "session_source": "yahoo", "session_stale": False})
+    check("gate record: session is machine-readable (%s)" % sess,
+          data.get("session") == sess, data.get("session"))
+    check("gate record: label is machine-readable (%s)" % sess,
+          want in (data.get("session_label") or ""), data.get("session_label"))
+    check("gate record: the markdown shows the label (%s)" % sess,
+          label in text, text[:120])
+
 print()
 print("%d passed, %d failed" % (passed, failed))
 sys.exit(1 if failed else 0)
