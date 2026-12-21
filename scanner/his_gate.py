@@ -347,7 +347,8 @@ def load_candidates(day=None):
                 payload = json.load(f)
             meta = {k: payload.get(k) for k in
                     ("session", "session_source", "session_stale",
-                     "feed_newest", "tickers_read", "session_coverage")}
+                     "feed_newest", "tickers_read", "session_coverage",
+                     "market_closed", "skipped")}
             return payload.get("rows", []), meta
         except Exception as e:
             print(f"candidates unreadable ({e}); screening instead")
@@ -357,8 +358,47 @@ def load_candidates(day=None):
     return screened, {}
 
 
+def run_market_closed(meta, day=None):
+    """A record that says the market was shut, with the last session it saw."""
+    day = day or datetime.datetime.now().strftime("%Y%m%d")
+    closed = meta.get("market_closed") or {}
+    session = meta.get("session")
+    label = ""
+    if session:
+        try:
+            label = legacy_scan.exch.session_label(legacy_scan.exch._as_date(session))
+        except Exception:
+            label = ""
+    name = closed.get("name") or meta.get("skipped") or "closed"
+    L = [f"# فلتر قواعد أحمد خالد — {day}", "",
+         "> نسخة مرحلية للمراجعة. ليست تقرير اليوم المنشور، ولم تُغيّر مخرجات العمل اليومي.",
+         "", f"## السوق مغلق اليوم: {name}", ""]
+    if session:
+        L.append(f"آخر جلسة: {session} ({label}). لا يوجد فحص جديد، ولا يُعرض أي سهم "
+                 f"كمرشح لهذا اليوم.")
+    else:
+        L.append("لا يوجد فحص جديد، ولا يُعرض أي سهم كمرشح لهذا اليوم.")
+    text = "\n".join(L) + "\n"
+    data = {"date": day, "staged": True, "market_closed": closed or {"name": name},
+            "skipped": meta.get("skipped"), "session": session,
+            "session_label": label, "session_stale": True, "screened": 0,
+            "matches": [], "unverified": [], "study_only": [], "rejected": [],
+            "legacy": [], "failed_counts": {},
+            "generated_at_utc": datetime.datetime.utcnow().strftime("%Y-%m-%d %H:%M:%S")}
+    os.makedirs(REPORTS, exist_ok=True)
+    with open(os.path.join(REPORTS, f"his_gate_{day}.md"), "w") as f:
+        f.write(text)
+    with open(os.path.join(REPORTS, f"his_gate_{day}.json"), "w") as f:
+        json.dump(data, f, indent=1, ensure_ascii=False)
+    print(text)
+    return text, data
+
+
 def main():
     rows, meta = load_candidates()
+    if meta.get("market_closed"):
+        run_market_closed(meta)
+        return
 
     def enrich(r):
         try:
