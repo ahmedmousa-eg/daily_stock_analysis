@@ -164,11 +164,18 @@ def find_scoreable_day(today=None, now=None, lookback=10):
                         pending = ("record %s is waiting on the %s session, which has "
                                    "not closed yet" % (d, target))
             else:
-                nxt = next_trading_day(d)
+                # the session to measure is the one after the gate's own session,
+                # not the one after the file name: a pre-open report reads the
+                # previous close, so the file date is one session ahead
+                if gate_doc.get("session"):
+                    nxt = next_trading_day(str(gate_doc["session"]))
+                else:
+                    nxt = next_trading_day(d)   # older reports carry no session
                 if session_closed(nxt, now=now):
                     return d, "gate report %s, scored against the %s session" % (d, nxt), False
-                pending = ("gate report %s exists, but it is scored against the %s "
-                           "session and that session has not closed yet" % (d, nxt))
+                else:
+                    pending = ("gate report %s exists, but it is scored against the %s "
+                               "session and that session has not closed yet" % (d, nxt))
         seen.append(d)
         d = previous_trading_day(datetime.datetime.strptime(d, "%Y%m%d").date())
     if pending:
@@ -401,12 +408,13 @@ def _report(out, verb, day, reason):
     s = out["summary"]
     m = s.get("matches") or {}
     u = s.get("unverified") or {}
+    med = m.get("median_open_to_close_pct")
+    stats = ("median %s%%, mean %s%%" % (med, m.get("mean_open_to_close_pct"))
+             if med is not None else "nothing scored")
     print("journal: %s %s - matches: %d names, %d scored, %d down at the next close; "
-          "median %s%%, mean %s%%; unverified appendix: %d names, %d scored "
-          "(reports/journal_%s.json)%s"
+          "%s; unverified appendix: %d names, %d scored (reports/journal_%s.json)%s"
           % (verb, day, m.get("names", 0), m.get("scored", 0),
-             m.get("down_at_next_close", 0), m.get("median_open_to_close_pct"),
-             m.get("mean_open_to_close_pct"), u.get("names", 0), u.get("scored", 0),
+             m.get("down_at_next_close", 0), stats, u.get("names", 0), u.get("scored", 0),
              day, (" [%s]" % reason) if reason else ""))
     if m.get("mean_note"):
         print("journal: " + m["mean_note"])
