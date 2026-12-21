@@ -3,7 +3,7 @@
 Reads scanner/universe_us_smallcap.txt, screens with yfinance daily bars,
 writes the top picks to $GITHUB_ENV as STOCK_LIST and to scanner/picks.json.
 """
-import json, os, sys, time
+import datetime, json, os, sys, time
 import yfinance as yf
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -16,6 +16,7 @@ MIN_DOLLAR_VOL = 800_000      # close * volume
 RELVOL_MIN = 1.3              # latest volume vs 5-day average
 SECOND_SOURCE_MIN_COVERAGE = 0.90   # share of the universe the fallback must cover
 sys.path.insert(0, HERE)
+import sessions as exch
 TOP_N = 3  # Groq free tier: 3 models x 1 stock each per run (8K TPM per model)
 BATCH = 150
 
@@ -195,7 +196,47 @@ def screen(tickers):
     return rows, meta
 
 
+def write_market_closed(day, name, last_session):
+    """A marker instead of a screen: the gate and the page read this and say the
+    market was closed, rather than publishing a report built on an old bar."""
+    payload = {
+        "date": day.strftime("%Y%m%d"),
+        "session": last_session.strftime("%Y%m%d") if last_session else None,
+        "session_source": "calendar",
+        "session_stale": True,
+        "feed_newest": None,
+        "market_closed": {"date": day.strftime("%Y%m%d"), "name": name},
+        "skipped": "market closed: %s" % name,
+        "rows": [],
+    }
+    rp = os.path.join(HERE, "..", "reports")
+    os.makedirs(rp, exist_ok=True)
+    path = os.path.join(rp, "candidates_%s.json" % day.strftime("%Y%m%d"))
+    with open(path, "w") as f:
+        json.dump(payload, f, indent=1, ensure_ascii=False)
+    return path
+
+
 def main():
+    today = datetime.date.today()
+    try:
+        if not exch.is_session(today):
+            name = exch.holiday(today) or ("weekend" if today.weekday() >= 5 else "closed")
+            last = None
+            try:
+                last = exch.previous_session(today)
+            except exch.CalendarError:
+                pass
+            path = write_market_closed(today, name, last)
+            print("market closed: %s (%s). No screen today; wrote %s"
+                  % (today.isoformat(), name, path))
+            if last:
+                print("the last session was %s (%s)"
+                      % (last.isoformat(), exch.session_label(last)))
+            return
+    except exch.CalendarError as e:
+        print("WARNING: " + str(e))
+
     tickers = load_universe()
     print(f"universe: {len(tickers)} tickers")
     rows, meta = screen(tickers)
@@ -218,7 +259,6 @@ def main():
     # Sidecar for the phone page: market cap, float and sector per pick.
     # Additive only; a failure here never touches the report or STOCK_LIST.
     try:
-        import datetime
         reports_dir = os.path.join(HERE, "..", "reports")
         os.makedirs(reports_dir, exist_ok=True)
         day = datetime.datetime.now().strftime("%Y%m%d")
