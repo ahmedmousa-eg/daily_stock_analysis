@@ -44,11 +44,19 @@ jobs:
     outputs:
       skip: ${{ steps.guard.outputs.skip }}
     steps:
-      - name: 检出代码
+      # 显式检出 main 的最新提交，而不是事件自带的 SHA：
+      # 排在主时段后面的备用时段，事件 SHA 可能早于主时段的报告提交，
+      # 用事件 SHA 会读到没有当天报告的旧树，从而重复运行。
+      - name: 检出 main 最新提交
         uses: actions/checkout@v5
+        with:
+          ref: main
+          fetch-depth: 1
       - name: 备用时段守卫（当天报告已存在则跳过）
         id: guard
         run: |
+          echo "event sha: ${{ github.sha }}"
+          echo "guard tree: $(git rev-parse HEAD) ($(git log -1 --format=%cI))"
           if [ "${{ github.event_name }}" != "schedule" ]; then
             echo "手动触发，不跳过。"
             echo "skip=0" >> "$GITHUB_OUTPUT"
@@ -57,7 +65,7 @@ jobs:
           DAY=$(date -u +%Y%m%d)
           F="reports/his_gate_${DAY}.json"
           if [ -s "$F" ] && python3 -c "import json,sys; d=json.load(open('$F')); sys.exit(0 if str(d.get('date'))=='$DAY' else 1)"; then
-            echo "当天报告已存在：$F —— 本次为备用时段，跳过。"
+            echo "当天报告已存在：$F（来自 $(git rev-parse HEAD)）—— 本次为备用时段，跳过。"
             echo "skip=1" >> "$GITHUB_OUTPUT"
           else
             echo "当天报告不存在 —— 本次是当天唯一一次运行。"
@@ -700,3 +708,4 @@ jobs:
           fi
 # schedule re-registered 2026-12-09
 # schedule de-duplicated 2026-12-22: the 09:13 UTC slot now runs only when the day's report is missing
+# preflight reads main HEAD (not the event SHA) so a backup queued behind the primary still sees the primary's report commit
