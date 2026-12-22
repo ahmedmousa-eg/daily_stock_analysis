@@ -1,10 +1,13 @@
 name: 每日股票分析
 
 on:
-  # 定时触发 - 每天北京时间 18:00 (UTC 10:00)
+  # 定时触发 - 周一到周五，每天只真正产出一次报告
   schedule:
-    - cron: '7 8 * * 1-5'      # 周一到周五，UTC 08:00 = 北京时间 16:00 = 开罗 10:00（提前两小时，抵消 GitHub 定时任务的延迟）
-    - cron: '13 9 * * 1-5'      # 备用时段：08:00 的定时若被 GitHub 丢弃，09:00（开罗 11:00）再试一次
+    # 主时段：UTC 08:07 = 北京时间 16:07 = 开罗 10:07（提前，抵消 GitHub 定时任务的延迟）
+    - cron: '7 8 * * 1-5'
+    # 备用时段：UTC 09:13 = 北京时间 17:13 = 开罗 11:13
+    # 只有当主时段没有产出当天的报告时，preflight 才会放行这个时段运行。
+    - cron: '13 9 * * 1-5'
   
   # 手动触发
   workflow_dispatch:
@@ -34,7 +37,36 @@ permissions:
   models: read
 
 jobs:
+  # 每天只产出一份 gate 报告。备用时段在这里先检查当天的报告是否已经存在：
+  # 已存在就跳过 analyze，不存在才真正运行；手动触发永不跳过。
+  preflight:
+    runs-on: ubuntu-latest
+    outputs:
+      skip: ${{ steps.guard.outputs.skip }}
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v5
+      - name: 备用时段守卫（当天报告已存在则跳过）
+        id: guard
+        run: |
+          if [ "${{ github.event_name }}" != "schedule" ]; then
+            echo "手动触发，不跳过。"
+            echo "skip=0" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          DAY=$(date -u +%Y%m%d)
+          F="reports/his_gate_${DAY}.json"
+          if [ -s "$F" ] && python3 -c "import json,sys; d=json.load(open('$F')); sys.exit(0 if str(d.get('date'))=='$DAY' else 1)"; then
+            echo "当天报告已存在：$F —— 本次为备用时段，跳过。"
+            echo "skip=1" >> "$GITHUB_OUTPUT"
+          else
+            echo "当天报告不存在 —— 本次是当天唯一一次运行。"
+            echo "skip=0" >> "$GITHUB_OUTPUT"
+          fi
+
   analyze:
+    needs: preflight
+    if: needs.preflight.outputs.skip != '1'
     runs-on: ubuntu-latest
     # 兼容误将 STOCK_LIST 配到同名 Environment variables 的场景；
     # 推荐位置仍是 Settings -> Secrets and variables -> Actions -> Repository variables。
@@ -70,7 +102,7 @@ jobs:
           pip install --quiet yfinance
           python scanner/scan.py
 
-      - name: His gate screen (new format)
+      - name: His gate screen (new format) — 当天唯一的 gate 报告
         # The daily output from Monday: his rules, the $1-5 band, the volatility
         # guard and the rejected list. Never fails the run; the legacy report
         # below is produced either way.
@@ -667,3 +699,4 @@ jobs:
             tail -30 logs/stock_analysis_*.log 2>/dev/null || echo "无日志"
           fi
 # schedule re-registered 2026-12-09
+# schedule de-duplicated 2026-12-22: the 09:13 UTC slot now runs only when the day's report is missing
