@@ -1,0 +1,91 @@
+{
+ "date": "20261221",
+ "label": "filter performance, not his performance",
+ "measured_from": "next session open to next session close",
+ "biases": [
+  "paper fill at the next open is optimistic on names this thin; his size moves the price",
+  "the universe changes between runs; names that dropped out stop being counted"
+ ],
+ "cannot_measure": "his entry rules: Level 2, time & sales, spread, 5-second pullbacks. No tick data in this pipeline.",
+ "summary": {
+  "names": 3,
+  "scored": 3,
+  "down_at_next_close": 2,
+  "unscored": 0,
+  "matches": {
+   "names": 3,
+   "scored": 3,
+   "down_at_next_close": 2,
+   "median_open_to_close_pct": -3.35,
+   "mean_open_to_close_pct": -1.07,
+   "largest_open_to_close_pct": 9.41
+  },
+  "unverified": {
+   "names": 0,
+   "scored": 0,
+   "down_at_next_close": 0,
+   "median_open_to_close_pct": null,
+   "mean_open_to_close_pct": null
+  }
+ },
+ "names": [
+  {
+   "ticker": "ZDGE",
+   "label": "match",
+   "report_close": 3.01,
+   "report_chg_pct": 46.83,
+   "report_relvol": 4.45,
+   "report_float": 10366584,
+   "suitability": "suitable",
+   "next_day": "20261221",
+   "next_open": 2.09,
+   "next_close": 2.02,
+   "next_high": 2.26,
+   "next_low": 1.93,
+   "open_to_close_pct": -3.35,
+   "max_up_from_open_pct": 8.13,
+   "max_down_from_open_pct": -7.66,
+   "down_at_next_close": true
+  },
+  {
+   "ticker": "SER",
+   "label": "match",
+   "report_close": 1.96,
+   "report_chg_pct": 24.84,
+   "report_relvol": 3.86,
+   "report_float": 10727950,
+   "suitability": "suitable",
+   "next_day": "20261221",
+   "next_open": 1.7,
+   "next_close": 1.86,
+   "next_high": 1.9,
+   "next_low": 1.66,
+   "open_to_close_pct": 9.41,
+   "max_up_from_open_pct": 11.76,
+   "max_down_from_open_pct": -2.35,
+   "down_at_next_close": false
+  },
+  {
+   "ticker": "HOST",
+   "label": "match",
+   "report_close": 3.02,
+   "report_chg_pct": 6.34,
+   "report_relvol": 3.5,
+   "report_float": 15368641,
+   "suitability": "suitable",
+   "next_day": "20261221",
+   "next_open": 3.02,
+   "next_close": 2.74,
+   "next_high": 3.02,
+   "next_low": 2.56,
+   "open_to_close_pct": -9.27,
+   "max_up_from_open_pct": 0.0,
+   "max_down_from_open_pct": -15.23,
+   "down_at_next_close": true
+  }
+ ],
+ "target_session": "20261221",
+ "target_session_label": "full session",
+ "session_note": "the next session after 2026-12-18 is 2026-12-21: 2026-12-19 weekend; 2026-12-20 weekend",
+ "generated_at_utc": "2026-12-22 08:58:08"
+}

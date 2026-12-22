@@ -1,0 +1,38 @@
+{
+ "date": "20261222",
+ "stocks": [
+  {
+   "ticker": "MODD",
+   "name": "Modular Medical, Inc.",
+   "sector": "Healthcare",
+   "industry": "Medical Devices",
+   "price_used": 1.12,
+   "shares_outstanding": 9736909,
+   "market_cap": 10905338.080000002,
+   "market_cap_source": "price 1.12 x shares outstanding 9,736,909 (yfinance, session close 20261222)",
+   "float_shares": 9597963
+  },
+  {
+   "ticker": "DXLG",
+   "name": "Destination XL Group, Inc.",
+   "sector": "Consumer Cyclical",
+   "industry": "Apparel Retail",
+   "price_used": 0.49,
+   "shares_outstanding": 55719527,
+   "market_cap": 27302568.23,
+   "market_cap_source": "price 0.49 x shares outstanding 55,719,527 (yfinance, session close 20261222)",
+   "float_shares": 27460812
+  },
+  {
+   "ticker": "XRX",
+   "name": "Xerox Holdings Corporation",
+   "sector": "Industrials",
+   "industry": "Business Equipment & Supplies",
+   "price_used": 1.07,
+   "shares_outstanding": 140952877,
+   "market_cap": 150819578.39000002,
+   "market_cap_source": "price 1.07 x shares outstanding 140,952,877 (yfinance, session close 20261222)",
+   "float_shares": 121346514
+  }
+ ]
+}
