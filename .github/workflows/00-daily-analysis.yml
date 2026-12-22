@@ -680,13 +680,53 @@ jobs:
           python scanner/journal.py record-previous || echo "journal skipped; daily run unaffected"
 
       - name: Commit reports to repo
+        # 报告必须真的落到 main：推送失败不能只打一行日志。仓库里
+        # “当天没有报告”和“报告生成了但没推上去”长得一模一样。
         if: always()
         run: |
+          DAY=$(date -u +%Y%m%d)
+          REPORT="reports/his_gate_${DAY}.json"
+          SESSION=$(python3 -c "import json; print(json.load(open('$REPORT')).get('session','unknown'))" 2>/dev/null || echo "unknown")
           git config user.name "ahmedmousa-eg"
           git config user.email "ahmedmousa-eg@users.noreply.github.com"
-          git add -f reports/ scanner/picks.json || true
-          git commit -m "daily analysis $(date +%F)" || echo "nothing to commit"
-          git push || echo "push failed"
+          if [ ! -s "$REPORT" ]; then
+            {
+              echo "### ❌ 今天没有生成报告：$REPORT"
+              echo ""
+              echo "扫描步骤没有产出当天的 gate 报告（交易日 ${SESSION}）。"
+              echo "不要把今天当作“没有选股”——报告根本没有生成。"
+            } >> "$GITHUB_STEP_SUMMARY"
+            echo "::error::no report produced today: $REPORT"
+            exit 1
+          fi
+          git add -f reports/ || true
+          git add -f scanner/picks.json 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo "nothing to commit"
+            echo "### 报告已在 main 上（本次没有新改动）：$REPORT（交易日 ${SESSION}）" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          git commit -m "daily analysis $(date +%F)" || { echo "::error::commit failed"; exit 1; }
+          pushed=0
+          for attempt in 1 2; do
+            if git push origin HEAD:main; then pushed=1; break; fi
+            if [ "$attempt" = "1" ]; then
+              echo "push failed (attempt 1); rebasing onto origin/main and retrying once"
+              git pull --rebase --autostash origin main || { echo "rebase failed"; break; }
+            fi
+          done
+          if [ "$pushed" != "1" ]; then
+            {
+              echo "### ❌ 报告已生成，但没有提交到 main"
+              echo ""
+              echo "报告文件：$REPORT（交易日 ${SESSION}）"
+              echo "工作流产出了这份报告，但两次推送都没有成功，main 上没有它。"
+              echo "在把今天当作“没有报告 / 没有选股”之前，先看这次运行的日志。"
+            } >> "$GITHUB_STEP_SUMMARY"
+            echo "::error::report produced but NOT committed to main: $REPORT (session ${SESSION})"
+            exit 1
+          fi
+          echo "### ✅ 报告已提交到 main：$REPORT（交易日 ${SESSION}），提交 $(git rev-parse --short HEAD)" >> "$GITHUB_STEP_SUMMARY"
 
       - name: 显示运行结果
         if: always()
@@ -709,3 +749,4 @@ jobs:
 # schedule re-registered 2026-12-09
 # schedule de-duplicated 2026-12-22: the 09:13 UTC slot now runs only when the day's report is missing
 # preflight reads main HEAD (not the event SHA) so a backup queued behind the primary still sees the primary's report commit
+# commit step 2026-12-22: rebase + one retry, then fail the run loudly if the report does not reach main
