@@ -1,0 +1,152 @@
+{
+ "date": "20261223",
+ "generated_at_utc": "2026-12-23 08:57:39",
+ "generated_at_cairo": "2026-12-23 10:57",
+ "price_basis": "previous session close",
+ "second_vendor": "cnbc.com public quote service (CTA feed)",
+ "divergence_rule": "flagged when |yahoo - nasdaq| > max(1% of price, $0.02)",
+ "names": [
+  {
+   "ticker": "CPHI",
+   "primary_close": 0.725,
+   "primary_source": "yahoo daily close (scanner)",
+   "second_close": 0.7245,
+   "second_previous_close": 0.7245,
+   "second_source": "cnbc.com public quote service (CTA feed)",
+   "venue_market_status": "PRE_MKT",
+   "venue_close_stamp": "12/22/26 EST",
+   "venue_exchange": "NYSE American",
+   "extended_market": {
+    "session": "PRE_MKT",
+    "price": 0.68,
+    "stamp": "3:56 AM EST"
+   },
+   "second_day_high": 0.0,
+   "second_day_low": 0.0,
+   "second_volume": "168,154,662",
+   "divergence_abs": 0.0005,
+   "divergence_pct": 0.07,
+   "divergent": false,
+   "price_basis": "previous session close (not a live price)",
+   "halt_check": {
+    "status": "not_implemented",
+    "reason": "halt state needs an intraday feed; not inferred from daily bars"
+   },
+   "dilution": {
+    "status": "ok",
+    "cik": 1106644,
+    "window_days": 240,
+    "filings": [
+     {
+      "form": "424B5",
+      "date": "2026-07-23",
+      "url": "https://www.sec.gov/Archives/edgar/data/1106644/000121390026080581/ea0298951-424b5_china.htm"
+     }
+    ],
+    "dilution_flag": true,
+    "note": "registration forms in the window; a flag is a reason to look, not a verdict"
+   }
+  },
+  {
+   "ticker": "CELU",
+   "primary_close": 0.733,
+   "primary_source": "yahoo daily close (scanner)",
+   "second_close": 0.733,
+   "second_previous_close": 0.733,
+   "second_source": "cnbc.com public quote service (CTA feed)",
+   "venue_market_status": "PRE_MKT",
+   "venue_close_stamp": "12/22/26 EST",
+   "venue_exchange": "NASDAQ",
+   "extended_market": {
+    "session": "PRE_MKT",
+    "price": 0.69,
+    "stamp": "3:46 AM EST"
+   },
+   "second_day_high": 0.0,
+   "second_day_low": 0.0,
+   "second_volume": "7,225,905",
+   "divergence_abs": 0.0,
+   "divergence_pct": 0.0,
+   "divergent": false,
+   "price_basis": "previous session close (not a live price)",
+   "halt_check": {
+    "status": "not_implemented",
+    "reason": "halt state needs an intraday feed; not inferred from daily bars"
+   },
+   "dilution": {
+    "status": "ok",
+    "cik": 1752828,
+    "window_days": 240,
+    "filings": [],
+    "dilution_flag": false,
+    "note": "registration forms in the window; a flag is a reason to look, not a verdict"
+   }
+  },
+  {
+   "ticker": "SOC",
+   "primary_close": 0.64,
+   "primary_source": "yahoo daily close (scanner)",
+   "second_close": 0.6403,
+   "second_previous_close": 0.6403,
+   "second_source": "cnbc.com public quote service (CTA feed)",
+   "venue_market_status": "PRE_MKT",
+   "venue_close_stamp": "12/22/26 EST",
+   "venue_exchange": "NYSE",
+   "extended_market": {
+    "session": "PRE_MKT",
+    "price": 0.64,
+    "stamp": "3:50 AM EST"
+   },
+   "second_day_high": 0.0,
+   "second_day_low": 0.0,
+   "second_volume": "191,428,745",
+   "divergence_abs": 0.0003,
+   "divergence_pct": 0.05,
+   "divergent": false,
+   "price_basis": "previous session close (not a live price)",
+   "halt_check": {
+    "status": "not_implemented",
+    "reason": "halt state needs an intraday feed; not inferred from daily bars"
+   },
+   "dilution": {
+    "status": "ok",
+    "cik": 1831481,
+    "window_days": 240,
+    "filings": [
+     {
+      "form": "424B5",
+      "date": "2026-07-02",
+      "url": "https://www.sec.gov/Archives/edgar/data/1831481/000183148126000089/a424b5-finalprosuppxxconve.htm"
+     },
+     {
+      "form": "424B5",
+      "date": "2026-07-02",
+      "url": "https://www.sec.gov/Archives/edgar/data/1831481/000183148126000087/a424b5-finalprosuppxxcommo.htm"
+     },
+     {
+      "form": "424B5",
+      "date": "2026-07-01",
+      "url": "https://www.sec.gov/Archives/edgar/data/1831481/000183148126000082/a424b5-ptsxxconvertiblenot.htm"
+     },
+     {
+      "form": "424B5",
+      "date": "2026-07-01",
+      "url": "https://www.sec.gov/Archives/edgar/data/1831481/000183148126000080/a424b5-ptsxxcommonstockmas.htm"
+     },
+     {
+      "form": "424B5",
+      "date": "2026-06-30",
+      "url": "https://www.sec.gov/Archives/edgar/data/1831481/000162828026046145/a424b5-prelimprosuppxxconv.htm"
+     },
+     {
+      "form": "424B5",
+      "date": "2026-06-30",
+      "url": "https://www.sec.gov/Archives/edgar/data/1831481/000162828026046144/a424b5-prelimprosuppxxcomm.htm"
+     }
+    ],
+    "dilution_flag": true,
+    "note": "registration forms in the window; a flag is a reason to look, not a verdict"
+   }
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "date": "20261223",
+ "stocks": [
+  {
+   "ticker": "CPHI",
+   "name": "China Pharma Holdings, Inc.",
+   "sector": "Healthcare",
+   "industry": "Drug Manufacturers - Specialty & Generic",
+   "price_used": 0.725,
+   "shares_outstanding": 43022002,
+   "market_cap": 31190951.45,
+   "market_cap_source": "price 0.725 x shares outstanding 43,022,002 (yfinance, session close 20261223)",
+   "float_shares": 2400628
+  },
+  {
+   "ticker": "CELU",
+   "name": "Celularity Inc.",
+   "sector": "Healthcare",
+   "industry": "Biotechnology",
+   "price_used": 0.733,
+   "shares_outstanding": 32450679,
+   "market_cap": 23786347.707,
+   "market_cap_source": "price 0.733 x shares outstanding 32,450,679 (yfinance, session close 20261223)",
+   "float_shares": 22463658
+  },
+  {
+   "ticker": "SOC",
+   "name": "Sable Offshore Corp.",
+   "sector": "Energy",
+   "industry": "Oil & Gas Drilling",
+   "price_used": 0.64,
+   "shares_outstanding": 207980283,
+   "market_cap": 133107381.12,
+   "market_cap_source": "price 0.64 x shares outstanding 207,980,283 (yfinance, session close 20261223)",
+   "float_shares": 124669621
+  }
+ ]
+}
