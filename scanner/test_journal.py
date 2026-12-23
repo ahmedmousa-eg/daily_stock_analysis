@@ -132,6 +132,44 @@ with tempfile.TemporaryDirectory() as tmp4:
     check("report prints the verified sample first",
           "matches: 1 names, 1 scored" in out4, out4)
 
+    # --- excursions: the move he actually trades, not buy-open-hold-close -----
+    me = (summ4.get("matches") or {}).get("excursions") or {}
+    check("excursions: verified name counted at +3, +5 and +8",
+          me.get("reached_up_3") == 1 and me.get("reached_up_5") == 1
+          and me.get("reached_up_8") == 1, me)
+    check("excursions: drawdown below the open counted",
+          me.get("fell_3") == 1, me)
+    check("excursions: denominator is the scored names that carry the field",
+          me.get("scored_with_excursion") == 1, me)
+    ue = (summ4.get("unverified") or {}).get("excursions") or {}
+    check("excursions: unverified kept in its own sample",
+          ue.get("reached_up_3") == 0 and ue.get("fell_3") == 1, ue)
+    check("journal prints the excursion line",
+          "excursions from the open" in out4 and "+8% 1/1" in out4, out4)
+
+    # --- rolling record and the Arabic line the daily report quotes -----------
+    env5 = dict(os.environ)
+    env5["JOURNAL_REPORTS"] = r4
+    env5.pop("JOURNAL_BARS", None)
+    p5 = subprocess.run([sys.executable, SCRIPT], capture_output=True, text=True,
+                        env=env5, cwd=HERE)
+    try:
+        roll = json.loads(p5.stdout)
+    except Exception:
+        roll = {}
+    rm = roll.get("match") or {}
+    re_ = rm.get("excursions") or {}
+    check("rolling: verified excursions aggregated across files",
+          re_.get("reached_up_8") == 1 and re_.get("fell_3") == 1, roll)
+    check("rolling: verified count is not inflated by the unverified name",
+          rm.get("scored") == 1, rm)
+    line = roll.get("line_ar") or ""
+    check("rolling: Arabic line quotes the steps", "+3%" in line and "+8%" in line, line)
+    check("rolling: Arabic line says these are not realised profit",
+          "ليست ربحاً محققاً" in line, line)
+    check("rolling: Arabic line names the median before the mean",
+          line.find("الوسيط") >= 0 and line.find("الوسيط") < line.find("المتوسط"), line)
+
 print()
 print("%d passed, %d failed" % (passed, failed))
 sys.exit(1 if failed else 0)

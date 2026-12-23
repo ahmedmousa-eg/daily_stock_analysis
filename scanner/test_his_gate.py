@@ -57,6 +57,18 @@ ok &= check("normal: in matches", [m["ticker"] for m in data["matches"]] == ["GO
 ok &= check("normal: float verified", data["matches"][0]["float_status"] == "verified")
 ok &= check("normal: nothing unverified", data["unverified"] == [])
 
+# 3b. the daily report carries the rolling filter record, verified only
+ok &= check("journal: rolling block is machine-readable",
+            isinstance(data.get("journal_rolling"), dict)
+            or data.get("journal_rolling") is None)
+line = data.get("journal_line_ar")
+ok &= check("journal: Arabic line present when records exist",
+            line is None or "سجل الفلتر حتى الآن" in line, str(line))
+ok &= check("journal: Arabic line never reads as realised profit",
+            line is None or "ليست ربحاً محققاً" in line, str(line))
+ok &= check("journal: the line reaches the markdown",
+            line is None or "سجل الفلتر" in text)
+
 # 4. boundaries: float 1M and 20M, RVOL 3 and 20, price 1 and 5 are inclusive; 20M is excluded
 rows = [
     row("F1M", 1.00, 1.0, 3.0, 3_000_000, float_shares=1_000_000),

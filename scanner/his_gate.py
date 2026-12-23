@@ -231,6 +231,11 @@ def render(day, matches, unverified, failed, legacy, screened, band, meta=None):
             L.append(f"> تحذير: أحدث جلسة في المصدر ({meta.get('feed_newest')}) بلا إغلاق، "
                      f"والأرقام أدناه من جلسة {meta['session']} وليست جلسة اليوم.")
             L.append("")
+    if meta.get("journal_line_ar"):
+        L.append("## سجل الفلتر (قياس للفلتر، ليس لأرباحك)")
+        L.append("")
+        L.append(f"> {meta['journal_line_ar']}")
+        L.append("")
     L.append("## مطابقات الفلتر")
     L.append("")
     L.append(f"> {SCREEN_NOTE}.")
@@ -303,6 +308,16 @@ def run(rows, day=None, enrich=None, write=True, meta=None):
     day = day or datetime.datetime.now().strftime("%Y%m%d")
     matches, unverified, failed = gate(rows, enrich=enrich)
     legacy = legacy_ranked(rows)
+    meta = dict(meta or {})
+    # the rolling filter record, quoted in the report. Never allowed to break the
+    # gate: a missing journal is a missing line, not a failed screen.
+    try:
+        import journal as _journal
+        meta["journal_rolling"] = _journal.rolling()
+        meta["journal_line_ar"] = _journal.rolling_line_ar(meta["journal_rolling"])
+    except Exception as e:
+        meta["journal_rolling"], meta["journal_line_ar"] = None, None
+        meta["journal_error"] = str(e)[:120]
     text = render(day, matches, unverified, failed, legacy, len(rows),
                   (PRICE_MIN, PRICE_MAX), meta=meta)
     _now = datetime.datetime.utcnow()
@@ -319,6 +334,8 @@ def run(rows, day=None, enrich=None, write=True, meta=None):
         "session_stale": bool((meta or {}).get("session_stale")),
         "feed_newest": (meta or {}).get("feed_newest"),
         "matches": matches, "unverified": unverified, "legacy": legacy,
+        "journal_rolling": meta.get("journal_rolling"),
+        "journal_line_ar": meta.get("journal_line_ar"),
         "study_only": failed.get("study_only", []),
         "rejected": failed.get("rejected", []),
         "failed_counts": {k: v for k, v in failed.items()

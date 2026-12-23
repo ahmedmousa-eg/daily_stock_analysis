@@ -33,6 +33,12 @@ BIASES = [
     "the universe changes between runs; names that dropped out stop being counted",
 ]
 
+# How far a name travelled from its open inside the session. He buys early and
+# sells into the first move, so open-to-close alone measures the opposite of his
+# method; these steps are the ones he actually watches.
+EXCURSION_STEPS = (3.0, 5.0, 8.0)
+EXCURSION_DOWN = 3.0
+
 
 def _finite(v):
     """A real number, or None. NaN and inf are not results."""
@@ -260,6 +266,27 @@ def _reading(values):
     return out
 
 
+def _excursions(rows):
+    """How far the scored names actually travelled from their open, in counts.
+
+    max_up_from_open_pct is the highest point the session reached above the open,
+    not a fill: nobody bought the open and sold the high. Counts only, and the
+    denominator is the scored names that carried the field, so a name with no
+    usable high can never be counted as having reached a step.
+    """
+    have = [r for r in rows if _finite(r.get("max_up_from_open_pct")) is not None]
+    n = len(have)
+    out = {"scored_with_excursion": n}
+    for step in EXCURSION_STEPS:
+        out["reached_up_%g" % step] = sum(
+            1 for r in have if _finite(r["max_up_from_open_pct"]) >= step)
+    out["fell_%g" % EXCURSION_DOWN] = sum(
+        1 for r in have
+        if _finite(r.get("max_down_from_open_pct")) is not None
+        and _finite(r["max_down_from_open_pct"]) <= -EXCURSION_DOWN)
+    return out
+
+
 def _stats(rows, label):
     """One sample. Verified screen matches and unverified names are never pooled."""
     group = [r for r in rows if r.get("label") == label]
@@ -267,6 +294,7 @@ def _stats(rows, label):
     out = {"names": len(group), "scored": len(scored),
            "down_at_next_close": sum(1 for r in scored if r.get("down_at_next_close"))}
     out.update(_reading([_finite(r["open_to_close_pct"]) for r in scored]))
+    out["excursions"] = _excursions(scored)
     return out
 
 
@@ -390,8 +418,8 @@ def build(day, write=True, strict=True, rescore=False, target=None):
 
 def rolling():
     days = sorted(glob.glob(os.path.join(REPORTS, "journal_*.json")))
-    acc = {"match": {"names": 0, "scored": 0, "down": 0, "ret": []},
-           "unverified": {"names": 0, "scored": 0, "down": 0, "ret": []}}
+    acc = {"match": {"names": 0, "scored": 0, "down": 0, "ret": [], "rows": []},
+           "unverified": {"names": 0, "scored": 0, "down": 0, "ret": [], "rows": []}}
     n_days = 0
     for p in days:
         with open(p) as f:
@@ -404,6 +432,7 @@ def rolling():
             if _finite(r.get("open_to_close_pct")) is not None:
                 a["scored"] += 1
                 a["ret"].append(_finite(r["open_to_close_pct"]))
+                a["rows"].append(r)
                 if r.get("down_at_next_close"):
                     a["down"] += 1
     out = {"label": "filter performance, not his performance", "days_recorded": n_days}
@@ -413,9 +442,53 @@ def rolling():
                  "down_rate_pct": (round(a["down"] / a["scored"] * 100, 1)
                                    if a["scored"] else None)}
         block.update(_reading(a["ret"]))
+        block["excursions"] = _excursions(a["rows"])
         out[label] = block
     out["biases"] = BIASES
+    out["line_ar"] = rolling_line_ar(out)
     return out
+
+
+def _ar_num(v):
+    """Signed two decimals: +13.01, -3.24."""
+    try:
+        return "%+.2f" % float(v)
+    except (TypeError, ValueError):
+        return ""
+
+
+def rolling_line_ar(roll):
+    """The one Arabic line the daily report prints about the whole record.
+
+    Median first, mean second, then the excursion counts, verified names only:
+    the unverified appendix is never merged into these figures. The last sentence
+    is not decoration. The excursions are the highest point reached, not a fill,
+    and a number that reads like realised profit would be a lie about his method.
+    """
+    m = (roll or {}).get("match") or {}
+    e = m.get("excursions") or {}
+    scored = m.get("scored") or 0
+    if not scored:
+        return None
+    n = e.get("scored_with_excursion") or 0
+    med = m.get("median_open_to_close_pct")
+    mean = m.get("mean_open_to_close_pct")
+    parts = ["سجل الفلتر حتى الآن: %d أسماء مُقاسة" % scored]
+    parts.append("هبطت عند الإغلاق %d/%d" % (m.get("down_at_next_close") or 0, scored))
+    if med is not None:
+        parts.append("الوسيط من الافتتاح إلى الإغلاق %s%%" % _ar_num(med))
+    if mean is not None:
+        note = " (يقوده سهم واحد كبير)" if m.get("mean_note") else ""
+        parts.append("المتوسط %s%%%s" % (_ar_num(mean), note))
+    if n:
+        parts.append("وصل إلى +3%% من الافتتاح %d/%d" % (e.get("reached_up_3", 0), n))
+        parts.append("و+5%% %d/%d" % (e.get("reached_up_5", 0), n))
+        parts.append("و+8%% %d/%d" % (e.get("reached_up_8", 0), n))
+        parts.append("وهبط 3%% تحت الافتتاح %d/%d" % (e.get("fell_3", 0), n))
+    line = "، ".join(parts) + ". "
+    line += ("هذه أعلى نقطة وصلها السهم فوق الافتتاح وليست ربحاً محققاً: "
+             "لا أحد اشترى عند الافتتاح ولا باع عند القمة.")
+    return line
 
 
 def _report(out, verb, day, reason):
@@ -431,6 +504,13 @@ def _report(out, verb, day, reason):
           % (verb, day, m.get("names", 0), m.get("scored", 0),
              m.get("down_at_next_close", 0), stats, u.get("names", 0), u.get("scored", 0),
              day, (" [%s]" % reason) if reason else ""))
+    e = m.get("excursions") or {}
+    if e.get("scored_with_excursion"):
+        n = e["scored_with_excursion"]
+        print("journal: excursions from the open (highest point reached, not a fill): "
+              "+3%% %d/%d, +5%% %d/%d, +8%% %d/%d, -3%% %d/%d"
+              % (e.get("reached_up_3", 0), n, e.get("reached_up_5", 0), n,
+                 e.get("reached_up_8", 0), n, e.get("fell_3", 0), n))
     if out.get("session_note"):
         print("journal: " + out["session_note"])
     if m.get("mean_note"):
