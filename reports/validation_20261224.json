@@ -1,0 +1,254 @@
+{
+ "date": "20261224",
+ "generated_at_utc": "2026-12-24 08:57:30",
+ "generated_at_cairo": "2026-12-24 10:57",
+ "price_basis": "previous session close",
+ "second_vendor": "cnbc.com public quote service (CTA feed)",
+ "divergence_rule": "flagged when |yahoo - nasdaq| > max(1% of price, $0.02)",
+ "names": [
+  {
+   "ticker": "GPRO",
+   "primary_close": 0.73,
+   "primary_source": "yahoo daily close (scanner)",
+   "second_close": 0.73,
+   "second_previous_close": 0.73,
+   "second_source": "cnbc.com public quote service (CTA feed)",
+   "venue_market_status": "PRE_MKT",
+   "venue_close_stamp": "12/23/26 EST",
+   "venue_exchange": "NASDAQ",
+   "extended_market": {
+    "session": "PRE_MKT",
+    "price": 0.69,
+    "stamp": "3:55 AM EST"
+   },
+   "second_day_high": 0.0,
+   "second_day_low": 0.0,
+   "second_volume": "158,577,364",
+   "divergence_abs": 0.0,
+   "divergence_pct": 0.0,
+   "divergent": false,
+   "price_basis": "previous session close (not a live price)",
+   "halt_check": {
+    "status": "not_implemented",
+    "reason": "halt state needs an intraday feed; not inferred from daily bars"
+   },
+   "dilution": {
+    "status": "ok",
+    "cik": 1500435,
+    "window_days": 240,
+    "filings": [
+     {
+      "form": "424B3",
+      "date": "2026-11-05",
+      "url": "https://www.sec.gov/Archives/edgar/data/1500435/000162828026071061/gpro-posamno1yorkville424b.htm"
+     },
+     {
+      "form": "424B3",
+      "date": "2026-11-05",
+      "url": "https://www.sec.gov/Archives/edgar/data/1500435/000162828026071048/gpro-posamno3farallon424b3.htm"
+     },
+     {
+      "form": "424B3",
+      "date": "2026-09-17",
+      "url": "https://www.sec.gov/Archives/edgar/data/1500435/000162828026062502/gpro-stickerprosuppno9yorka.htm"
+     },
+     {
+      "form": "424B3",
+      "date": "2026-09-17",
+      "url": "https://www.sec.gov/Archives/edgar/data/1500435/000162828026062501/gpro-stickerprosuppno9matea.htm"
+     },
+     {
+      "form": "424B3",
+      "date": "2026-09-08",
+      "url": "https://www.sec.gov/Archives/edgar/data/1500435/000150043526000042/gpro-stickerprosupno8yorkv.htm"
+     },
+     {
+      "form": "424B3",
+      "date": "2026-09-08",
+      "url": "https://www.sec.gov/Archives/edgar/data/1500435/000150043526000041/gpro-stickerprosuppno8matea.htm"
+     },
+     {
+      "form": "424B3",
+      "date": "2026-09-02",
+      "url": "https://www.sec.gov/Archives/edgar/data/1500435/000162828026060188/gpro-stickerprosuppno7yorka.htm"
+     },
+     {
+      "form": "424B3",
+      "date": "2026-09-02",
+      "url": "https://www.sec.gov/Archives/edgar/data/1500435/000162828026060186/gpro-stickerprosuppno7matea.htm"
+     },
+     {
+      "form": "424B3",
+      "date": "2026-09-01",
+      "url": "https://www.sec.gov/Archives/edgar/data/1500435/000162828026059918/gpro2026-09x01424b3prosuppa.htm"
+     },
+     {
+      "form": "424B3",
+      "date": "2026-09-01",
+      "url": "https://www.sec.gov/Archives/edgar/data/1500435/000162828026059917/gpro2026-09x01424b3prosuppa.htm"
+     },
+     {
+      "form": "424B3",
+      "date": "2026-08-10",
+      "url": "https://www.sec.gov/Archives/edgar/data/1500435/000162828026055366/gopro424b3stickeryorkville.htm"
+     },
+     {
+      "form": "424B3",
+      "date": "2026-08-10",
+      "url": "https://www.sec.gov/Archives/edgar/data/1500435/000162828026055342/gopro424b3stickermateo5-8x.htm"
+     },
+     {
+      "form": "424B3",
+      "date": "2026-07-24",
+      "url": "https://www.sec.gov/Archives/edgar/data/1500435/000162828026049614/gopro424b3stickeryorkville.htm"
+     },
+     {
+      "form": "424B3",
+      "date": "2026-07-24",
+      "url": "https://www.sec.gov/Archives/edgar/data/1500435/000162828026049612/gopro424b3stickermateo72426.htm"
+     },
+     {
+      "form": "424B3",
+      "date": "2026-07-13",
+      "url": "https://www.sec.gov/Archives/edgar/data/1500435/000162828026047947/gopro424b3stickeryorkville.htm"
+     },
+     {
+      "form": "424B3",
+      "date": "2026-07-13",
+      "url": "https://www.sec.gov/Archives/edgar/data/1500435/000162828026047945/gopro424b3stickermateo37-1.htm"
+     },
+     {
+      "form": "424B3",
+      "date": "2026-07-08",
+      "url": "https://www.sec.gov/Archives/edgar/data/1500435/000162828026047688/gopro424b3stickeryorkville.htm"
+     },
+     {
+      "form": "424B3",
+      "date": "2026-07-08",
+      "url": "https://www.sec.gov/Archives/edgar/data/1500435/000162828026047687/gopro424b3stickermateo27826.htm"
+     },
+     {
+      "form": "424B3",
+      "date": "2026-07-08",
+      "url": "https://www.sec.gov/Archives/edgar/data/1500435/000162828026047686/gopro424b3stickeryorkville.htm"
+     },
+     {
+      "form": "424B3",
+      "date": "2026-07-08",
+      "url": "https://www.sec.gov/Archives/edgar/data/1500435/000162828026047685/gopro424stickerprosupp1.htm"
+     },
+     {
+      "form": "424B3",
+      "date": "2026-06-03",
+      "url": "https://www.sec.gov/Archives/edgar/data/1500435/000162828026040055/goproinc-posam424b3.htm"
+     },
+     {
+      "form": "424B3",
+      "date": "2026-06-03",
+      "url": "https://www.sec.gov/Archives/edgar/data/1500435/000162828026040053/goproinc-resale424b3june20.htm"
+     },
+     {
+      "form": "S-1/A",
+      "date": "2026-06-01",
+      "url": "https://www.sec.gov/Archives/edgar/data/1500435/000162828026039299/goproinc-resalesx1ajune2026.htm"
+     }
+    ],
+    "dilution_flag": true,
+    "note": "registration forms in the window; a flag is a reason to look, not a verdict"
+   }
+  },
+  {
+   "ticker": "UP",
+   "primary_close": 1.29,
+   "primary_source": "yahoo daily close (scanner)",
+   "second_close": 1.29,
+   "second_previous_close": 1.29,
+   "second_source": "cnbc.com public quote service (CTA feed)",
+   "venue_market_status": "PRE_MKT",
+   "venue_close_stamp": "12/23/26 EST",
+   "venue_exchange": "NYSE",
+   "extended_market": {
+    "session": "PRE_MKT",
+    "price": 1.29,
+    "stamp": "3:45 AM EST"
+   },
+   "second_day_high": 0.0,
+   "second_day_low": 0.0,
+   "second_volume": "1,519,491",
+   "divergence_abs": 0.0,
+   "divergence_pct": 0.0,
+   "divergent": false,
+   "price_basis": "previous session close (not a live price)",
+   "halt_check": {
+    "status": "not_implemented",
+    "reason": "halt state needs an intraday feed; not inferred from daily bars"
+   },
+   "dilution": {
+    "status": "ok",
+    "cik": 1819516,
+    "window_days": 240,
+    "filings": [
+     {
+      "form": "S-3/A",
+      "date": "2026-06-01",
+      "url": "https://www.sec.gov/Archives/edgar/data/1819516/000110465926069019/tm2614180d3_s3a.htm"
+     },
+     {
+      "form": "S-3",
+      "date": "2026-05-22",
+      "url": "https://www.sec.gov/Archives/edgar/data/1819516/000110465926065813/tm2614180d1_exfilingfees.htm"
+     }
+    ],
+    "dilution_flag": true,
+    "note": "registration forms in the window; a flag is a reason to look, not a verdict"
+   }
+  },
+  {
+   "ticker": "LXEH",
+   "primary_close": 2.09,
+   "primary_source": "yahoo daily close (scanner)",
+   "second_close": 2.09,
+   "second_previous_close": 1.91,
+   "second_source": "cnbc.com public quote service (CTA feed)",
+   "venue_market_status": "REG_MKT",
+   "venue_close_stamp": "12/23/26 EST",
+   "venue_exchange": "NASDAQ",
+   "extended_market": null,
+   "second_day_high": 0.0,
+   "second_day_low": 0.0,
+   "second_volume": "0",
+   "divergence_abs": 0.0,
+   "divergence_pct": 0.0,
+   "divergent": false,
+   "price_basis": "previous session close (not a live price)",
+   "halt_check": {
+    "status": "not_implemented",
+    "reason": "halt state needs an intraday feed; not inferred from daily bars"
+   },
+   "dilution": {
+    "status": "ok",
+    "cik": 1814067,
+    "window_days": 240,
+    "filings": [
+     {
+      "form": "424B3",
+      "date": "2026-11-18",
+      "url": "https://www.sec.gov/Archives/edgar/data/1814067/000121390026121557/ea0312590-424b3_lixiang.htm"
+     },
+     {
+      "form": "F-1/A",
+      "date": "2026-10-20",
+      "url": "https://www.sec.gov/Archives/edgar/data/1814067/000121390026110833/ea0308955-f1a1_lixiang.htm"
+     },
+     {
+      "form": "F-1",
+      "date": "2026-09-11",
+      "url": "https://www.sec.gov/Archives/edgar/data/1814067/000121390026099306/ea0303291-f1_lixiang.htm"
+     }
+    ],
+    "dilution_flag": true,
+    "note": "registration forms in the window; a flag is a reason to look, not a verdict"
+   }
+  }
+ ]
+}

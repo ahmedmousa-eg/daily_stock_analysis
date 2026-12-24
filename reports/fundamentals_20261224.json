@@ -1,0 +1,38 @@
+{
+ "date": "20261224",
+ "stocks": [
+  {
+   "ticker": "GPRO",
+   "name": "GoPro, Inc.",
+   "sector": "Technology",
+   "industry": "Consumer Electronics",
+   "price_used": 0.73,
+   "shares_outstanding": 194579136,
+   "market_cap": 142042769.28,
+   "market_cap_source": "price 0.73 x shares outstanding 194,579,136 (yfinance, session close 20261224)",
+   "float_shares": 169024544
+  },
+  {
+   "ticker": "UP",
+   "name": "Wheels Up Experience Inc.",
+   "sector": "Industrials",
+   "industry": "Airports & Air Services",
+   "price_used": 1.29,
+   "shares_outstanding": 36386642,
+   "market_cap": 46938768.18,
+   "market_cap_source": "price 1.29 x shares outstanding 36,386,642 (yfinance, session close 20261224)",
+   "float_shares": 5798211
+  },
+  {
+   "ticker": "LXEH",
+   "name": "Lixiang Education Holding Co., ",
+   "sector": "Consumer Defensive",
+   "industry": "Education & Training Services",
+   "price_used": 2.09,
+   "shares_outstanding": 21871667,
+   "market_cap": 45711784.029999994,
+   "market_cap_source": "price 2.09 x shares outstanding 21,871,667 (yfinance, session close 20261224)",
+   "float_shares": 1548686
+  }
+ ]
+}

@@ -1,31 +1,31 @@
 {
  "picks": [
   {
-   "ticker": "CPHI",
-   "close": 0.725,
-   "chg1_pct": 61.0,
-   "chg5_pct": 39.33,
-   "relvol": 4.99,
-   "volume": 168154662,
-   "score": 316.45
+   "ticker": "GPRO",
+   "close": 0.73,
+   "chg1_pct": 55.98,
+   "chg5_pct": 50.52,
+   "relvol": 4.17,
+   "volume": 186675700,
+   "score": 248.59
   },
   {
-   "ticker": "CELU",
-   "close": 0.733,
-   "chg1_pct": 45.15,
-   "chg5_pct": 18.04,
-   "relvol": 4.67,
-   "volume": 7225905,
-   "score": 216.05
+   "ticker": "UP",
+   "close": 1.29,
+   "chg1_pct": 18.35,
+   "chg5_pct": 35.65,
+   "relvol": 3.17,
+   "volume": 1530200,
+   "score": 68.77
   },
   {
-   "ticker": "SOC",
-   "close": 0.64,
-   "chg1_pct": 38.59,
-   "chg5_pct": 23.13,
-   "relvol": 4.0,
-   "volume": 191428745,
-   "score": 161.41
+   "ticker": "LXEH",
+   "close": 2.09,
+   "chg1_pct": 9.54,
+   "chg5_pct": 93.52,
+   "relvol": 2.79,
+   "volume": 697400,
+   "score": 54.71
   }
  ]
 }
