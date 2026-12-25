@@ -1,0 +1,14 @@
+{
+ "date": "20261225",
+ "session": "20261224",
+ "session_source": "calendar",
+ "session_stale": true,
+ "feed_newest": null,
+ "session_label": "early close 13:00 ET (Christmas Eve)",
+ "market_closed": {
+  "date": "20261225",
+  "name": "Christmas Day"
+ },
+ "skipped": "market closed: Christmas Day",
+ "rows": []
+}

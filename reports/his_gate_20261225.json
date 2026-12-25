@@ -1,0 +1,20 @@
+{
+ "date": "20261225",
+ "staged": true,
+ "market_closed": {
+  "date": "20261225",
+  "name": "Christmas Day"
+ },
+ "skipped": "market closed: Christmas Day",
+ "session": "20261224",
+ "session_label": "early close 13:00 ET (Christmas Eve)",
+ "session_stale": true,
+ "screened": 0,
+ "matches": [],
+ "unverified": [],
+ "study_only": [],
+ "rejected": [],
+ "legacy": [],
+ "failed_counts": {},
+ "generated_at_utc": "2026-12-25 08:53:47"
+}
