@@ -652,8 +652,12 @@ jobs:
             echo "⚡ 已启用强制运行模式（跳过交易日检查）"
           fi
 
-          # 执行分析
-          if [ "$MODE" = "market-only" ]; then
+          # 非交易日：不跑上游的 A 股分析，改写一份休市说明。
+          # 否则 report_<day>.md 会是一份与他的筛选无关的 A 股名单，
+          # 页面上点开会被当成当天的输出。force_run 仍然照旧跑上游分析。
+          if [ -z "$FORCE_RUN_ARG" ] && python3 scanner/legacy_notice.py; then
+            echo "🛑 今天休市：已写休市说明，跳过上游分析"
+          elif [ "$MODE" = "market-only" ]; then
             python main.py --market-review $FORCE_RUN_ARG
           elif [ "$MODE" = "stocks-only" ]; then
             python main.py --no-market-review $FORCE_RUN_ARG
