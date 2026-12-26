@@ -28,9 +28,15 @@ def check(name, cond, detail=""):
         print("FAIL  " + name + ("  [" + str(detail) + "]" if detail else ""))
 
 
+# Pin the journal's notion of today: these fixtures name 20261209, and a fixed
+# fixture date must keep measuring that session however long the repo lives.
+PINNED_TODAY = "20261210"
+
+
 def run(reports_dir, bars_path=None):
     env = dict(os.environ)
     env["JOURNAL_REPORTS"] = reports_dir
+    env["JOURNAL_TODAY"] = PINNED_TODAY
     if bars_path:
         env["JOURNAL_BARS"] = bars_path
     else:
@@ -150,6 +156,7 @@ with tempfile.TemporaryDirectory() as tmp4:
     # --- rolling record and the Arabic line the daily report quotes -----------
     env5 = dict(os.environ)
     env5["JOURNAL_REPORTS"] = r4
+    env5["JOURNAL_TODAY"] = PINNED_TODAY
     env5.pop("JOURNAL_BARS", None)
     p5 = subprocess.run([sys.executable, SCRIPT], capture_output=True, text=True,
                         env=env5, cwd=HERE)

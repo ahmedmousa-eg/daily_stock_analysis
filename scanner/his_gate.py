@@ -48,6 +48,21 @@ CANNOT_EVALUATE = [
 
 SCREEN_LABEL = {"suitable": "مطابق للفلتر اليومي",
                 "not suitable": "غير مطابق للفلتر اليومي"}
+
+# A half day carries roughly half its usual volume, so RVOL and dollar volume
+# bite harder and a low count is partly mechanical. Said once, driven by the
+# session label in the record, and the thresholds are never touched.
+EARLY_CLOSE_NOTE_AR = (
+    "الجلسة التي فُحصت كانت نصف يوم (إغلاق 13:00 بتوقيت نيويورك)، فحجم التداول وRVOL فيها "
+    "أقل من المعتاد، وبالتالي عدد أقل من الأسماء يستطيع تجاوز شرطي السيولة وRVOL مقارنة "
+    "بجلسة كاملة، والشرطان نفساهما لم يتغيّرا.")
+
+
+def early_close_note(label):
+    """The half-day sentence when the screened session closed early, else None."""
+    if isinstance(label, str) and label.startswith("early close"):
+        return EARLY_CLOSE_NOTE_AR
+    return None
 SCREEN_NOTE = "للمتابعة فقط - المحفز والتخفيف والتأكيدات مش مفحوصة"
 
 
@@ -231,6 +246,9 @@ def render(day, matches, unverified, failed, legacy, screened, band, meta=None):
             L.append(f"> تحذير: أحدث جلسة في المصدر ({meta.get('feed_newest')}) بلا إغلاق، "
                      f"والأرقام أدناه من جلسة {meta['session']} وليست جلسة اليوم.")
             L.append("")
+    if meta.get("early_close_note_ar"):
+        L.append(f"> {meta['early_close_note_ar']}")
+        L.append("")
     if meta.get("journal_line_ar"):
         L.append("## سجل الفلتر (قياس للفلتر، ليس لأرباحك)")
         L.append("")
@@ -309,6 +327,7 @@ def run(rows, day=None, enrich=None, write=True, meta=None):
     matches, unverified, failed = gate(rows, enrich=enrich)
     legacy = legacy_ranked(rows)
     meta = dict(meta or {})
+    meta["early_close_note_ar"] = early_close_note(meta.get("session_label"))
     # the rolling filter record, quoted in the report. Never allowed to break the
     # gate: a missing journal is a missing line, not a failed screen.
     try:
@@ -334,6 +353,7 @@ def run(rows, day=None, enrich=None, write=True, meta=None):
         "session_stale": bool((meta or {}).get("session_stale")),
         "feed_newest": (meta or {}).get("feed_newest"),
         "matches": matches, "unverified": unverified, "legacy": legacy,
+        "early_close_note_ar": meta.get("early_close_note_ar"),
         "journal_rolling": meta.get("journal_rolling"),
         "journal_line_ar": meta.get("journal_line_ar"),
         "study_only": failed.get("study_only", []),

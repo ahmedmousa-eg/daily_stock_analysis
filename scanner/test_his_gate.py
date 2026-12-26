@@ -69,6 +69,26 @@ ok &= check("journal: Arabic line never reads as realised profit",
 ok &= check("journal: the line reaches the markdown",
             line is None or "سجل الفلتر" in text)
 
+# 3c. half-day session: one Arabic sentence, driven by the label, thresholds untouched
+rows_ec = [row("HALF", 2.50, 6.0, 4.0, 3_000_000, float_shares=5_000_000)]
+text_ec, data_ec = his_gate.run(rows_ec, day="20260105", write=False,
+                                meta={"session": "20261224",
+                                      "session_label": "early close 13:00 ET (Christmas Eve)"})
+ok &= check("half day: the sentence is in the record",
+            bool(data_ec.get("early_close_note_ar")), str(data_ec.get("early_close_note_ar")))
+ok &= check("half day: the sentence reaches the markdown",
+            "نصف يوم" in text_ec, text_ec[:400])
+ok &= check("half day: thresholds are unchanged",
+            data_ec["gate"]["rvol"] == [3.0, 20.0] and data_ec["gate"]["min_dollar_vol"] == 2_000_000,
+            data_ec["gate"])
+text_full, data_full = his_gate.run(rows_ec, day="20260106", write=False,
+                                    meta={"session": "20261223",
+                                          "session_label": "full session"})
+ok &= check("full session: no half-day sentence",
+            data_full.get("early_close_note_ar") is None and "نصف يوم" not in text_full)
+ok &= check("no label: no half-day sentence",
+            his_gate.early_close_note(None) is None and his_gate.early_close_note("closed: Christmas Day") is None)
+
 # 4. boundaries: float 1M and 20M, RVOL 3 and 20, price 1 and 5 are inclusive; 20M is excluded
 rows = [
     row("F1M", 1.00, 1.0, 3.0, 3_000_000, float_shares=1_000_000),

@@ -94,6 +94,21 @@ def _next_session(bars, day):
     return later[0] if later else None
 
 
+def _today():
+    """Today, or the day JOURNAL_TODAY names.
+
+    Tests pin the day so a fixture written months earlier still measures the
+    session it names; the workflow never sets it.
+    """
+    pin = os.environ.get("JOURNAL_TODAY")
+    if pin:
+        try:
+            return datetime.datetime.strptime(pin, "%Y%m%d").date()
+        except ValueError:
+            pass
+    return datetime.date.today()
+
+
 def previous_trading_day(today=None):
     """The last exchange session strictly before today."""
     try:
@@ -139,7 +154,7 @@ def find_scoreable_day(today=None, now=None, lookback=10):
                                   close, so it is re-attempted on later runs,
                                   against that same session only
     """
-    today = today or datetime.date.today()
+    today = today or _today()
     d = previous_trading_day(today)
     seen, settled, pending = [], [], None
     for _ in range(lookback):
@@ -537,7 +552,7 @@ def main(argv=None):
         return 0
 
     if cmd == "record":
-        day = argv[1] if len(argv) > 1 else datetime.datetime.now().strftime("%Y%m%d")
+        day = argv[1] if len(argv) > 1 else _today().strftime("%Y%m%d")
         out = build(day)
         _report(out, "recorded", day, "")
         return 0
