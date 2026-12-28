@@ -1,0 +1,38 @@
+{
+ "date": "20261228",
+ "stocks": [
+  {
+   "ticker": "WNW",
+   "name": "Meiwu Technology Company Limite",
+   "sector": "Consumer Cyclical",
+   "industry": "Internet Retail",
+   "price_used": 1.05,
+   "shares_outstanding": 26195398,
+   "market_cap": 27505167.900000002,
+   "market_cap_source": "price 1.05 x shares outstanding 26,195,398 (yfinance, session close 20261228)",
+   "float_shares": 26060320
+  },
+  {
+   "ticker": "NUCL",
+   "name": "Eagle Nuclear Energy Corp.",
+   "sector": "Energy",
+   "industry": "Uranium",
+   "price_used": 3.54,
+   "shares_outstanding": 29683966,
+   "market_cap": 105081239.64,
+   "market_cap_source": "price 3.54 x shares outstanding 29,683,966 (yfinance, session close 20261228)",
+   "float_shares": 12861592
+  },
+  {
+   "ticker": "CMRC",
+   "name": "Commerce.com, Inc. - Series 1",
+   "sector": "Technology",
+   "industry": "Software - Application",
+   "price_used": 4.16,
+   "shares_outstanding": 83352671,
+   "market_cap": 346747111.36,
+   "market_cap_source": "price 4.16 x shares outstanding 83,352,671 (yfinance, session close 20261228)",
+   "float_shares": 57932607
+  }
+ ]
+}

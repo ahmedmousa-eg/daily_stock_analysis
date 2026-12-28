@@ -1,0 +1,127 @@
+{
+ "date": "20261228",
+ "generated_at_utc": "2026-12-28 09:01:44",
+ "generated_at_cairo": "2026-12-28 11:01",
+ "price_basis": "previous session close",
+ "second_vendor": "cnbc.com public quote service (CTA feed)",
+ "divergence_rule": "flagged when |yahoo - nasdaq| > max(1% of price, $0.02)",
+ "names": [
+  {
+   "ticker": "WNW",
+   "primary_close": 1.05,
+   "primary_source": "yahoo daily close (scanner)",
+   "second_close": 1.05,
+   "second_previous_close": 1.05,
+   "second_source": "cnbc.com public quote service (CTA feed)",
+   "venue_market_status": "PRE_MKT",
+   "venue_close_stamp": "12/24/26 EST",
+   "venue_exchange": "NASDAQ",
+   "extended_market": {
+    "session": "PRE_MKT",
+    "price": 0.74,
+    "stamp": "4:00 AM EST"
+   },
+   "second_day_high": 0.0,
+   "second_day_low": 0.0,
+   "second_volume": "98,496,806",
+   "divergence_abs": 0.0,
+   "divergence_pct": 0.0,
+   "divergent": false,
+   "price_basis": "previous session close (not a live price)",
+   "halt_check": {
+    "status": "not_implemented",
+    "reason": "halt state needs an intraday feed; not inferred from daily bars"
+   },
+   "dilution": {
+    "status": "ok",
+    "cik": 1787803,
+    "window_days": 240,
+    "filings": [
+     {
+      "form": "424B5",
+      "date": "2026-12-02",
+      "url": "https://www.sec.gov/Archives/edgar/data/1787803/000149315226055033/form424b5.htm"
+     }
+    ],
+    "dilution_flag": true,
+    "note": "registration forms in the window; a flag is a reason to look, not a verdict"
+   }
+  },
+  {
+   "ticker": "NUCL",
+   "primary_close": 3.54,
+   "primary_source": "yahoo daily close (scanner)",
+   "second_close": 3.54,
+   "second_previous_close": 3.54,
+   "second_source": "cnbc.com public quote service (CTA feed)",
+   "venue_market_status": "PRE_MKT",
+   "venue_close_stamp": "12/24/26 EST",
+   "venue_exchange": "NASDAQ",
+   "extended_market": {
+    "session": "PRE_MKT",
+    "price": 3.52,
+    "stamp": "4:01 AM EST"
+   },
+   "second_day_high": 0.0,
+   "second_day_low": 0.0,
+   "second_volume": "8,043,722",
+   "divergence_abs": 0.0,
+   "divergence_pct": 0.0,
+   "divergent": false,
+   "price_basis": "previous session close (not a live price)",
+   "halt_check": {
+    "status": "not_implemented",
+    "reason": "halt state needs an intraday feed; not inferred from daily bars"
+   },
+   "dilution": {
+    "status": "ok",
+    "cik": 2089283,
+    "window_days": 240,
+    "filings": [
+     {
+      "form": "424B3",
+      "date": "2026-07-20",
+      "url": "https://www.sec.gov/Archives/edgar/data/2089283/000110465926085077/tm2620577d2_424b3.htm"
+     }
+    ],
+    "dilution_flag": true,
+    "note": "registration forms in the window; a flag is a reason to look, not a verdict"
+   }
+  },
+  {
+   "ticker": "CMRC",
+   "primary_close": 4.16,
+   "primary_source": "yahoo daily close (scanner)",
+   "second_close": 4.16,
+   "second_previous_close": 4.16,
+   "second_source": "cnbc.com public quote service (CTA feed)",
+   "venue_market_status": "PRE_MKT",
+   "venue_close_stamp": "12/24/26 EST",
+   "venue_exchange": "NASDAQ",
+   "extended_market": {
+    "session": "PRE_MKT",
+    "price": 4.12,
+    "stamp": "4:01 AM EST"
+   },
+   "second_day_high": 0.0,
+   "second_day_low": 0.0,
+   "second_volume": "18,099,113",
+   "divergence_abs": 0.0,
+   "divergence_pct": 0.0,
+   "divergent": false,
+   "price_basis": "previous session close (not a live price)",
+   "halt_check": {
+    "status": "not_implemented",
+    "reason": "halt state needs an intraday feed; not inferred from daily bars"
+   },
+   "dilution": {
+    "status": "ok",
+    "cik": 1626450,
+    "window_days": 240,
+    "filings": [],
+    "dilution_flag": false,
+    "note": "registration forms in the window; a flag is a reason to look, not a verdict"
+   }
+  }
+ ]
+}

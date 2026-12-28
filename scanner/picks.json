@@ -1,31 +1,31 @@
 {
  "picks": [
   {
-   "ticker": "GPRO",
-   "close": 0.73,
-   "chg1_pct": 55.98,
-   "chg5_pct": 50.52,
-   "relvol": 4.17,
-   "volume": 186675700,
-   "score": 248.59
+   "ticker": "WNW",
+   "close": 1.05,
+   "chg1_pct": 82.29,
+   "chg5_pct": -6.67,
+   "relvol": 4.96,
+   "volume": 99827600,
+   "score": 405.9
   },
   {
-   "ticker": "UP",
-   "close": 1.29,
-   "chg1_pct": 18.35,
-   "chg5_pct": 35.65,
-   "relvol": 3.17,
-   "volume": 1530200,
-   "score": 68.77
+   "ticker": "NUCL",
+   "close": 3.54,
+   "chg1_pct": 48.12,
+   "chg5_pct": 67.77,
+   "relvol": 3.04,
+   "volume": 8091700,
+   "score": 166.71
   },
   {
-   "ticker": "LXEH",
-   "close": 2.09,
-   "chg1_pct": 9.54,
-   "chg5_pct": 93.52,
-   "relvol": 2.79,
-   "volume": 697400,
-   "score": 54.71
+   "ticker": "CMRC",
+   "close": 4.16,
+   "chg1_pct": 28.0,
+   "chg5_pct": 23.81,
+   "relvol": 4.54,
+   "volume": 26061100,
+   "score": 134.32
   }
  ]
 }
