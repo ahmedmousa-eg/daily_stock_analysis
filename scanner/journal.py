@@ -506,6 +506,67 @@ def rolling_line_ar(roll):
     return line
 
 
+ROLLING_FILE_NAME = "journal_rolling.json"
+BLOCK_HEAD = "## سجل الفلتر (قياس للفلتر، ليس لأرباحك)"
+MATCHES_HEAD = "## مطابقات الفلتر"
+
+
+def write_rolling():
+    """Write reports/journal_rolling.json, the one source of the rolling figures.
+
+    Everything that quotes them reads this file: the page fetches it, and the
+    report's blockquote is patched from it below. The gate's embedded copy stays
+    for compatibility only, because the gate runs before this step and its copy
+    would always lag by one session.
+    """
+    roll = rolling()
+    roll["generated_at_utc"] = datetime.datetime.utcnow().strftime("%Y-%m-%d %H:%M:%S")
+    os.makedirs(REPORTS, exist_ok=True)
+    with open(os.path.join(REPORTS, ROLLING_FILE_NAME), "w") as f:
+        json.dump(roll, f, indent=1, ensure_ascii=False)
+    return roll
+
+
+def refresh_gate_markdown(day, line):
+    """Put the current line into that day's report, replacing any older block.
+
+    The gate cannot write it: it runs before this step scores the previous
+    session, so anything it wrote would be a session behind. This is the only
+    writer of the blockquote.
+    """
+    path = os.path.join(REPORTS, "his_gate_%s.md" % day)
+    if not os.path.exists(path):
+        return False
+    with open(path) as f:
+        lines = f.read().splitlines()
+    out, skipping = [], False
+    for l in lines:
+        if l.strip() == BLOCK_HEAD:
+            skipping = True
+            continue
+        if skipping:
+            if l.startswith("## "):
+                skipping = False
+            else:
+                continue
+        out.append(l)
+    if line:
+        idx = next((i for i, l in enumerate(out) if l.startswith(MATCHES_HEAD)), len(out))
+        out[idx:idx] = [BLOCK_HEAD, "", "> " + line, ""]
+    with open(path, "w") as f:
+        f.write("\n".join(out) + "\n")
+    return True
+
+
+def _publish(day):
+    """Write the rolling artefact and the report block, never failing the run."""
+    try:
+        roll = write_rolling()
+        refresh_gate_markdown(day, roll.get("line_ar"))
+    except Exception as e:
+        print("journal: rolling artefact skipped (%s)" % str(e)[:120])
+
+
 def _report(out, verb, day, reason):
     """Print the verified sample first, then the unverified appendix."""
     s = out["summary"]
@@ -536,25 +597,32 @@ def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
     cmd = argv[0] if argv else "summary"
 
+    today = _today().strftime("%Y%m%d")
+
     if cmd == "record-previous":
         day, reason, rescore = find_scoreable_day()
         if day is None:
             print("journal: nothing recorded - " + reason)
+            _publish(today)
             return 0
         out = build(day, strict=False, rescore=rescore)
         if out is None:
             print("journal: nothing recorded - gate report for %s vanished" % day)
+            _publish(today)
             return 0
         if out.get("wrote") is False:
             print("journal: %s stays pending - %s" % (day, out.get("pending_reason")))
+            _publish(today)
             return 0
         _report(out, "rescored" if out.get("rescored") else "recorded", day, reason)
+        _publish(today)
         return 0
 
     if cmd == "record":
-        day = argv[1] if len(argv) > 1 else _today().strftime("%Y%m%d")
+        day = argv[1] if len(argv) > 1 else today
         out = build(day)
         _report(out, "recorded", day, "")
+        _publish(today)
         return 0
 
     print(json.dumps(rolling(), indent=1))

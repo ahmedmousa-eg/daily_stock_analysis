@@ -249,11 +249,8 @@ def render(day, matches, unverified, failed, legacy, screened, band, meta=None):
     if meta.get("early_close_note_ar"):
         L.append(f"> {meta['early_close_note_ar']}")
         L.append("")
-    if meta.get("journal_line_ar"):
-        L.append("## سجل الفلتر (قياس للفلتر، ليس لأرباحك)")
-        L.append("")
-        L.append(f"> {meta['journal_line_ar']}")
-        L.append("")
+    # سجل الفلتر لا يُكتب هنا: خطوة السجل تعمل بعد هذه الخطوة، فأي رقم نكتبه
+    # الآن سيتخلّف جلسة كاملة. journal.py يكتبه في مكانه بعد التقييم.
     L.append("## مطابقات الفلتر")
     L.append("")
     L.append(f"> {SCREEN_NOTE}.")

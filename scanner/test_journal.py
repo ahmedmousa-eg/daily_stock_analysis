@@ -177,6 +177,39 @@ with tempfile.TemporaryDirectory() as tmp4:
     check("rolling: Arabic line names the median before the mean",
           line.find("الوسيط") >= 0 and line.find("الوسيط") < line.find("المتوسط"), line)
 
+# --- rolling artefact and the report block it writes ----------------------
+with tempfile.TemporaryDirectory() as tmp6:
+    r6 = os.path.join(tmp6, "reports")
+    os.makedirs(r6)
+    gate6 = {"date": "20261209", "matches": [
+        {"ticker": "AAA", "close": 1.0, "chg1_pct": 5.0, "relvol": 4.0,
+         "float_shares": 5_000_000, "float_status": "verified", "suitability": "suitable"}]}
+    with open(os.path.join(r6, "his_gate_20261209.json"), "w") as f:
+        json.dump(gate6, f)
+    bars6 = {"AAA": [{"day": "20261209", "open": 1.0, "high": 1.2, "low": 0.9, "close": 1.1},
+                     {"day": "20261210", "open": 1.1, "high": 1.5, "low": 1.0, "close": 1.4}]}
+    b6 = os.path.join(tmp6, "bars.json")
+    with open(b6, "w") as f:
+        json.dump(bars6, f)
+    # today's report, as the gate would leave it: no journal block
+    with open(os.path.join(r6, "his_gate_20261210.md"), "w") as f:
+        f.write("# report\n\nجلسة الأرقام: 20261209\n\n## مطابقات الفلتر\n\nAAA\n")
+    code6, out6 = run(r6, b6)
+    rollp = os.path.join(r6, "journal_rolling.json")
+    roll6 = json.load(open(rollp)) if os.path.exists(rollp) else {}
+    check("rolling artefact: written by the journal step", os.path.exists(rollp), out6)
+    check("rolling artefact: carries the line the page reads",
+          bool(roll6.get("line_ar")) and "+3%" in (roll6.get("line_ar") or ""), roll6.get("line_ar"))
+    check("rolling artefact: counts the session scored in this run",
+          (roll6.get("match") or {}).get("scored") == 1, roll6.get("match"))
+    md = open(os.path.join(r6, "his_gate_20261210.md")).read()
+    check("report block: the journal writes it", "سجل الفلتر (قياس للفلتر" in md, md)
+    check("report block: it quotes the same line as the artefact",
+          (roll6.get("line_ar") or "x") in md, md)
+    check("report block: it sits above the matches section",
+          md.find("سجل الفلتر") < md.find("## مطابقات الفلتر"), md)
+    check("report block: written once, not duplicated", md.count("سجل الفلتر (قياس للفلتر") == 1, md)
+
 print()
 print("%d passed, %d failed" % (passed, failed))
 sys.exit(1 if failed else 0)

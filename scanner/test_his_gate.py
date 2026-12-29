@@ -66,8 +66,8 @@ ok &= check("journal: Arabic line present when records exist",
             line is None or "سجل الفلتر حتى الآن" in line, str(line))
 ok &= check("journal: Arabic line never reads as realised profit",
             line is None or "ليست ربحاً محققاً" in line, str(line))
-ok &= check("journal: the line reaches the markdown",
-            line is None or "سجل الفلتر" in text)
+ok &= check("journal: the gate does not write the block (the journal step owns it)",
+            "سجل الفلتر (قياس للفلتر" not in text)
 
 # 3c. half-day session: one Arabic sentence, driven by the label, thresholds untouched
 rows_ec = [row("HALF", 2.50, 6.0, 4.0, 3_000_000, float_shares=5_000_000)]
