@@ -1,0 +1,105 @@
+{
+ "date": "20261228",
+ "label": "filter performance, not his performance",
+ "measured_from": "next session open to next session close",
+ "biases": [
+  "paper fill at the next open is optimistic on names this thin; his size moves the price",
+  "the universe changes between runs; names that dropped out stop being counted"
+ ],
+ "cannot_measure": "his entry rules: Level 2, time & sales, spread, 5-second pullbacks. No tick data in this pipeline.",
+ "summary": {
+  "names": 3,
+  "scored": 3,
+  "down_at_next_close": 3,
+  "unscored": 0,
+  "matches": {
+   "names": 3,
+   "scored": 3,
+   "down_at_next_close": 3,
+   "median_open_to_close_pct": -11.43,
+   "mean_open_to_close_pct": -13.69,
+   "largest_open_to_close_pct": -26.55,
+   "excursions": {
+    "scored_with_excursion": 3,
+    "reached_up_3": 1,
+    "reached_up_5": 1,
+    "reached_up_8": 0,
+    "fell_3": 3
+   }
+  },
+  "unverified": {
+   "names": 0,
+   "scored": 0,
+   "down_at_next_close": 0,
+   "median_open_to_close_pct": null,
+   "mean_open_to_close_pct": null,
+   "excursions": {
+    "scored_with_excursion": 0,
+    "reached_up_3": 0,
+    "reached_up_5": 0,
+    "reached_up_8": 0,
+    "fell_3": 0
+   }
+  }
+ },
+ "names": [
+  {
+   "ticker": "ETS",
+   "label": "match",
+   "report_close": 3.52,
+   "report_chg_pct": 0.57,
+   "report_relvol": 3.5,
+   "report_float": 8900049,
+   "suitability": "suitable",
+   "next_day": "20261228",
+   "next_open": 3.5,
+   "next_close": 3.1,
+   "next_high": 3.6,
+   "next_low": 2.69,
+   "open_to_close_pct": -11.43,
+   "max_up_from_open_pct": 2.86,
+   "max_down_from_open_pct": -23.14,
+   "down_at_next_close": true
+  },
+  {
+   "ticker": "QXL",
+   "label": "match",
+   "report_close": 3.96,
+   "report_chg_pct": 15.45,
+   "report_relvol": 3.34,
+   "report_float": 14282503,
+   "suitability": "suitable",
+   "next_day": "20261228",
+   "next_open": 3.88,
+   "next_close": 3.76,
+   "next_high": 3.93,
+   "next_low": 3.6012,
+   "open_to_close_pct": -3.09,
+   "max_up_from_open_pct": 1.29,
+   "max_down_from_open_pct": -7.19,
+   "down_at_next_close": true
+  },
+  {
+   "ticker": "NUCL",
+   "label": "match",
+   "report_close": 3.54,
+   "report_chg_pct": 48.12,
+   "report_relvol": 3.04,
+   "report_float": 12861592,
+   "suitability": "suitable",
+   "next_day": "20261228",
+   "next_open": 3.54,
+   "next_close": 2.6,
+   "next_high": 3.73,
+   "next_low": 2.59,
+   "open_to_close_pct": -26.55,
+   "max_up_from_open_pct": 5.37,
+   "max_down_from_open_pct": -26.84,
+   "down_at_next_close": true
+  }
+ ],
+ "target_session": "20261228",
+ "target_session_label": "full session",
+ "session_note": "the next session after 2026-12-24 is 2026-12-28: 2026-12-25 Christmas Day; 2026-12-26 weekend; 2026-12-27 weekend",
+ "generated_at_utc": "2026-12-29 09:00:30"
+}

@@ -1,0 +1,38 @@
+{
+ "date": "20261229",
+ "stocks": [
+  {
+   "ticker": "BDAI",
+   "name": "Biddance AI Systems, Inc.",
+   "sector": "Technology",
+   "industry": "Information Technology Services",
+   "price_used": 2.41,
+   "shares_outstanding": 4799860,
+   "market_cap": 11567662.600000001,
+   "market_cap_source": "price 2.41 x shares outstanding 4,799,860 (yfinance, session close 20261229)",
+   "float_shares": 795330
+  },
+  {
+   "ticker": "CTW",
+   "name": "CTW",
+   "sector": "Communication Services",
+   "industry": "Electronic Gaming & Multimedia",
+   "price_used": 1.69,
+   "shares_outstanding": 50529048,
+   "market_cap": 85394091.11999999,
+   "market_cap_source": "price 1.69 x shares outstanding 50,529,048 (yfinance, session close 20261229)",
+   "float_shares": 2384858
+  },
+  {
+   "ticker": "RFL",
+   "name": "Rafael Holdings, Inc.",
+   "sector": "Real Estate",
+   "industry": "Real Estate Services",
+   "price_used": 1.17,
+   "shares_outstanding": 51389353,
+   "market_cap": 60125543.01,
+   "market_cap_source": "price 1.17 x shares outstanding 51,389,353 (yfinance, session close 20261229)",
+   "float_shares": 31936202
+  }
+ ]
+}

@@ -1,31 +1,31 @@
 {
  "picks": [
   {
-   "ticker": "WNW",
-   "close": 1.05,
-   "chg1_pct": 82.29,
-   "chg5_pct": -6.67,
-   "relvol": 4.96,
-   "volume": 99827600,
-   "score": 405.9
+   "ticker": "BDAI",
+   "close": 2.41,
+   "chg1_pct": 82.58,
+   "chg5_pct": 77.21,
+   "relvol": 5.0,
+   "volume": 44530600,
+   "score": 435.77
   },
   {
-   "ticker": "NUCL",
-   "close": 3.54,
-   "chg1_pct": 48.12,
-   "chg5_pct": 67.77,
-   "relvol": 3.04,
-   "volume": 8091700,
-   "score": 166.71
+   "ticker": "CTW",
+   "close": 1.69,
+   "chg1_pct": 65.69,
+   "chg5_pct": 60.95,
+   "relvol": 4.97,
+   "volume": 10678900,
+   "score": 344.75
   },
   {
-   "ticker": "CMRC",
-   "close": 4.16,
-   "chg1_pct": 28.0,
-   "chg5_pct": 23.81,
-   "relvol": 4.54,
-   "volume": 26061100,
-   "score": 134.32
+   "ticker": "RFL",
+   "close": 1.17,
+   "chg1_pct": 32.5,
+   "chg5_pct": 68.59,
+   "relvol": 4.86,
+   "volume": 22883800,
+   "score": 178.46
   }
  ]
 }
