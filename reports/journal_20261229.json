@@ -1,0 +1,69 @@
+{
+ "date": "20261229",
+ "label": "filter performance, not his performance",
+ "measured_from": "next session open to next session close",
+ "biases": [
+  "paper fill at the next open is optimistic on names this thin; his size moves the price",
+  "the universe changes between runs; names that dropped out stop being counted"
+ ],
+ "cannot_measure": "his entry rules: Level 2, time & sales, spread, 5-second pullbacks. No tick data in this pipeline.",
+ "summary": {
+  "names": 1,
+  "scored": 1,
+  "down_at_next_close": 0,
+  "unscored": 0,
+  "matches": {
+   "names": 1,
+   "scored": 1,
+   "down_at_next_close": 0,
+   "median_open_to_close_pct": 0.35,
+   "mean_open_to_close_pct": 0.35,
+   "largest_open_to_close_pct": 0.35,
+   "excursions": {
+    "scored_with_excursion": 1,
+    "reached_up_3": 0,
+    "reached_up_5": 0,
+    "reached_up_8": 0,
+    "fell_3": 1
+   }
+  },
+  "unverified": {
+   "names": 0,
+   "scored": 0,
+   "down_at_next_close": 0,
+   "median_open_to_close_pct": null,
+   "mean_open_to_close_pct": null,
+   "excursions": {
+    "scored_with_excursion": 0,
+    "reached_up_3": 0,
+    "reached_up_5": 0,
+    "reached_up_8": 0,
+    "fell_3": 0
+   }
+  }
+ },
+ "names": [
+  {
+   "ticker": "SPPL",
+   "label": "match",
+   "report_close": 2.86,
+   "report_chg_pct": 34.27,
+   "report_relvol": 4.99,
+   "report_float": 9786184,
+   "suitability": "suitable",
+   "next_day": "20261229",
+   "next_open": 2.88,
+   "next_close": 2.89,
+   "next_high": 2.92,
+   "next_low": 2.66,
+   "open_to_close_pct": 0.35,
+   "max_up_from_open_pct": 1.39,
+   "max_down_from_open_pct": -7.64,
+   "down_at_next_close": false
+  }
+ ],
+ "target_session": "20261229",
+ "target_session_label": "full session",
+ "session_note": null,
+ "generated_at_utc": "2026-12-30 08:59:12"
+}

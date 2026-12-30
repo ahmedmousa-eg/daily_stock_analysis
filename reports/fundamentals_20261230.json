@@ -1,0 +1,38 @@
+{
+ "date": "20261230",
+ "stocks": [
+  {
+   "ticker": "WTF",
+   "name": "Waton Financial Limited",
+   "sector": "Financial Services",
+   "industry": "Capital Markets",
+   "price_used": 1.59,
+   "shares_outstanding": 48237472,
+   "market_cap": 76697580.48,
+   "market_cap_source": "price 1.59 x shares outstanding 48,237,472 (yfinance, session close 20261230)",
+   "float_shares": 6348051
+  },
+  {
+   "ticker": "YDDL",
+   "name": "One and One Green Technologies.",
+   "sector": "Industrials",
+   "industry": "Waste Management",
+   "price_used": 1.33,
+   "shares_outstanding": 45829373,
+   "market_cap": 60953066.09,
+   "market_cap_source": "price 1.33 x shares outstanding 45,829,373 (yfinance, session close 20261230)",
+   "float_shares": 10263065
+  },
+  {
+   "ticker": "YRD",
+   "name": "Yiren Digital Ltd.",
+   "sector": "Financial Services",
+   "industry": "Credit Services",
+   "price_used": 0.411,
+   "shares_outstanding": null,
+   "market_cap": null,
+   "market_cap_source": null,
+   "float_shares": 14446095
+  }
+ ]
+}

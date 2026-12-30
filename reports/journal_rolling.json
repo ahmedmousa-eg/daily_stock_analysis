@@ -1,21 +1,21 @@
 {
  "label": "filter performance, not his performance",
- "days_recorded": 11,
+ "days_recorded": 13,
  "match": {
-  "names": 12,
-  "scored": 12,
+  "names": 13,
+  "scored": 13,
   "down_at_next_close": 8,
-  "down_rate_pct": 66.7,
-  "median_open_to_close_pct": -3.3,
-  "mean_open_to_close_pct": 6.34,
+  "down_rate_pct": 61.5,
+  "median_open_to_close_pct": -3.24,
+  "mean_open_to_close_pct": 5.88,
   "largest_open_to_close_pct": 125.43,
   "mean_note": "the mean is dominated by one name at +125.43%; read the median",
   "excursions": {
-   "scored_with_excursion": 12,
+   "scored_with_excursion": 13,
    "reached_up_3": 8,
    "reached_up_5": 6,
    "reached_up_8": 5,
-   "fell_3": 11
+   "fell_3": 12
   }
  },
  "unverified": {
@@ -38,6 +38,6 @@
   "paper fill at the next open is optimistic on names this thin; his size moves the price",
   "the universe changes between runs; names that dropped out stop being counted"
  ],
- "line_ar": "سجل الفلتر حتى الآن: 12 أسماء مُقاسة، هبطت عند الإغلاق 8/12، الوسيط من الافتتاح إلى الإغلاق -3.30%، المتوسط +6.34% (يقوده سهم واحد كبير)، وصل إلى +3% من الافتتاح 8/12، و+5% 6/12، و+8% 5/12، وهبط 3% تحت الافتتاح 11/12. هذه أعلى نقطة وصلها السهم فوق الافتتاح وليست ربحاً محققاً: لا أحد اشترى عند الافتتاح ولا باع عند القمة.",
- "generated_at_utc": "2026-12-29 12:10:54"
+ "line_ar": "سجل الفلتر حتى الآن: 13 أسماء مُقاسة، هبطت عند الإغلاق 8/13، الوسيط من الافتتاح إلى الإغلاق -3.24%، المتوسط +5.88% (يقوده سهم واحد كبير)، وصل إلى +3% من الافتتاح 8/13، و+5% 6/13، و+8% 5/13، وهبط 3% تحت الافتتاح 12/13. هذه أعلى نقطة وصلها السهم فوق الافتتاح وليست ربحاً محققاً: لا أحد اشترى عند الافتتاح ولا باع عند القمة.",
+ "generated_at_utc": "2026-12-30 08:59:12"
 }

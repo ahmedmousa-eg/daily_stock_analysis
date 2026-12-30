@@ -1,0 +1,127 @@
+{
+ "date": "20261230",
+ "generated_at_utc": "2026-12-30 08:56:17",
+ "generated_at_cairo": "2026-12-30 10:56",
+ "price_basis": "previous session close",
+ "second_vendor": "cnbc.com public quote service (CTA feed)",
+ "divergence_rule": "flagged when |yahoo - nasdaq| > max(1% of price, $0.02)",
+ "names": [
+  {
+   "ticker": "WTF",
+   "primary_close": 1.59,
+   "primary_source": "yahoo daily close (scanner)",
+   "second_close": 1.59,
+   "second_previous_close": 1.59,
+   "second_source": "cnbc.com public quote service (CTA feed)",
+   "venue_market_status": "PRE_MKT",
+   "venue_close_stamp": "12/29/26 EST",
+   "venue_exchange": "NASDAQ",
+   "extended_market": {
+    "session": "PRE_MKT",
+    "price": 1.66,
+    "stamp": "3:49 AM EST"
+   },
+   "second_day_high": 0.0,
+   "second_day_low": 0.0,
+   "second_volume": "19,913,107",
+   "divergence_abs": 0.0,
+   "divergence_pct": 0.0,
+   "divergent": false,
+   "price_basis": "previous session close (not a live price)",
+   "halt_check": {
+    "status": "not_implemented",
+    "reason": "halt state needs an intraday feed; not inferred from daily bars"
+   },
+   "dilution": {
+    "status": "ok",
+    "cik": 1987363,
+    "window_days": 240,
+    "filings": [
+     {
+      "form": "F-1",
+      "date": "2026-12-23",
+      "url": "https://www.sec.gov/Archives/edgar/data/1987363/000114036126049474/ny20087902x1_f1.htm"
+     }
+    ],
+    "dilution_flag": true,
+    "note": "registration forms in the window; a flag is a reason to look, not a verdict"
+   }
+  },
+  {
+   "ticker": "YDDL",
+   "primary_close": 1.33,
+   "primary_source": "yahoo daily close (scanner)",
+   "second_close": 1.33,
+   "second_previous_close": 1.33,
+   "second_source": "cnbc.com public quote service (CTA feed)",
+   "venue_market_status": "PRE_MKT",
+   "venue_close_stamp": "12/29/26 EST",
+   "venue_exchange": "NASDAQ",
+   "extended_market": {
+    "session": "PRE_MKT",
+    "price": 1.18,
+    "stamp": "3:37 AM EST"
+   },
+   "second_day_high": 0.0,
+   "second_day_low": 0.0,
+   "second_volume": "43,939,020",
+   "divergence_abs": 0.0,
+   "divergence_pct": 0.0,
+   "divergent": false,
+   "price_basis": "previous session close (not a live price)",
+   "halt_check": {
+    "status": "not_implemented",
+    "reason": "halt state needs an intraday feed; not inferred from daily bars"
+   },
+   "dilution": {
+    "status": "ok",
+    "cik": 2034723,
+    "window_days": 240,
+    "filings": [
+     {
+      "form": "F-1",
+      "date": "2026-05-19",
+      "url": "https://www.sec.gov/Archives/edgar/data/2034723/000121390026058682/ea0291065-f1_oneandone.htm"
+     }
+    ],
+    "dilution_flag": true,
+    "note": "registration forms in the window; a flag is a reason to look, not a verdict"
+   }
+  },
+  {
+   "ticker": "YRD",
+   "primary_close": 0.411,
+   "primary_source": "yahoo daily close (scanner)",
+   "second_close": 0.411,
+   "second_previous_close": 0.411,
+   "second_source": "cnbc.com public quote service (CTA feed)",
+   "venue_market_status": "PRE_MKT",
+   "venue_close_stamp": "12/29/26 EST",
+   "venue_exchange": "NYSE",
+   "extended_market": {
+    "session": "PRE_MKT",
+    "price": 0.43,
+    "stamp": "3:14 AM EST"
+   },
+   "second_day_high": 0.0,
+   "second_day_low": 0.0,
+   "second_volume": "13,443,629",
+   "divergence_abs": 0.0,
+   "divergence_pct": 0.0,
+   "divergent": false,
+   "price_basis": "previous session close (not a live price)",
+   "halt_check": {
+    "status": "not_implemented",
+    "reason": "halt state needs an intraday feed; not inferred from daily bars"
+   },
+   "dilution": {
+    "status": "ok",
+    "cik": 1631761,
+    "window_days": 240,
+    "filings": [],
+    "dilution_flag": false,
+    "note": "registration forms in the window; a flag is a reason to look, not a verdict"
+   }
+  }
+ ]
+}
