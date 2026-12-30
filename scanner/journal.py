@@ -515,9 +515,9 @@ def write_rolling():
     """Write reports/journal_rolling.json, the one source of the rolling figures.
 
     Everything that quotes them reads this file: the page fetches it, and the
-    report's blockquote is patched from it below. The gate's embedded copy stays
-    for compatibility only, because the gate runs before this step and its copy
-    would always lag by one session.
+    report's blockquote is patched from it below. The gate record only points at
+    this file; it never carries a copy, because the gate runs before this step
+    and any copy it made would lag by one session.
     """
     roll = rolling()
     roll["generated_at_utc"] = datetime.datetime.utcnow().strftime("%Y-%m-%d %H:%M:%S")

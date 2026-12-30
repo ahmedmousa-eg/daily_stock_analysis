@@ -58,15 +58,11 @@ ok &= check("normal: float verified", data["matches"][0]["float_status"] == "ver
 ok &= check("normal: nothing unverified", data["unverified"] == [])
 
 # 3b. the daily report carries the rolling filter record, verified only
-ok &= check("journal: rolling block is machine-readable",
-            isinstance(data.get("journal_rolling"), dict)
-            or data.get("journal_rolling") is None)
-line = data.get("journal_line_ar")
-ok &= check("journal: Arabic line present when records exist",
-            line is None or "سجل الفلتر حتى الآن" in line, str(line))
-ok &= check("journal: Arabic line never reads as realised profit",
-            line is None or "ليست ربحاً محققاً" in line, str(line))
-ok &= check("journal: the gate does not write the block (the journal step owns it)",
+ok &= check("journal: the record points at the rolling file instead of copying the numbers",
+            data.get("journal_rolling_file") == "reports/journal_rolling.json"
+            and "journal_rolling" not in data and "journal_line_ar" not in data,
+            [k for k in data if "journal" in k])
+ok &= check("journal: the gate writes no journal block (the journal step owns it)",
             "سجل الفلتر (قياس للفلتر" not in text)
 
 # 3c. half-day session: one Arabic sentence, driven by the label, thresholds untouched

@@ -46,6 +46,11 @@ CANNOT_EVALUATE = [
 ]
 
 
+# The rolling filter figures live in one place, written by journal.py after this
+# step runs. This record only points at it: a copy here would always be one
+# session behind, and a stale number is worse than none.
+JOURNAL_ROLLING_FILE = "reports/journal_rolling.json"
+
 SCREEN_LABEL = {"suitable": "مطابق للفلتر اليومي",
                 "not suitable": "غير مطابق للفلتر اليومي"}
 
@@ -325,15 +330,6 @@ def run(rows, day=None, enrich=None, write=True, meta=None):
     legacy = legacy_ranked(rows)
     meta = dict(meta or {})
     meta["early_close_note_ar"] = early_close_note(meta.get("session_label"))
-    # the rolling filter record, quoted in the report. Never allowed to break the
-    # gate: a missing journal is a missing line, not a failed screen.
-    try:
-        import journal as _journal
-        meta["journal_rolling"] = _journal.rolling()
-        meta["journal_line_ar"] = _journal.rolling_line_ar(meta["journal_rolling"])
-    except Exception as e:
-        meta["journal_rolling"], meta["journal_line_ar"] = None, None
-        meta["journal_error"] = str(e)[:120]
     text = render(day, matches, unverified, failed, legacy, len(rows),
                   (PRICE_MIN, PRICE_MAX), meta=meta)
     _now = datetime.datetime.utcnow()
@@ -351,8 +347,7 @@ def run(rows, day=None, enrich=None, write=True, meta=None):
         "feed_newest": (meta or {}).get("feed_newest"),
         "matches": matches, "unverified": unverified, "legacy": legacy,
         "early_close_note_ar": meta.get("early_close_note_ar"),
-        "journal_rolling": meta.get("journal_rolling"),
-        "journal_line_ar": meta.get("journal_line_ar"),
+        "journal_rolling_file": JOURNAL_ROLLING_FILE,
         "study_only": failed.get("study_only", []),
         "rejected": failed.get("rejected", []),
         "failed_counts": {k: v for k, v in failed.items()
