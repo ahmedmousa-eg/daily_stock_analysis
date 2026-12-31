@@ -210,6 +210,56 @@ with tempfile.TemporaryDirectory() as tmp6:
           md.find("سجل الفلتر") < md.find("## مطابقات الفلتر"), md)
     check("report block: written once, not duplicated", md.count("سجل الفلتر (قياس للفلتر") == 1, md)
 
+# --- the open-to-first-touch sequence, from one-minute bars ---------------
+MIN_BARS = {
+    "UPFIRST":  {"20261209": [{"t": "09:30", "high": 1.01, "low": 0.99},
+                              {"t": "09:31", "high": 1.04, "low": 1.00},
+                              {"t": "09:32", "high": 1.05, "low": 0.95}]},
+    "DOWNFIRST": {"20261209": [{"t": "09:30", "high": 1.01, "low": 0.99},
+                               {"t": "09:31", "high": 1.00, "low": 0.96}]},
+    "AMBIG":    {"20261209": [{"t": "09:30", "high": 1.04, "low": 0.96}]},
+    "NONE":     {"20261209": [{"t": "09:30", "high": 1.01, "low": 0.99},
+                              {"t": "09:31", "high": 1.02, "low": 0.98}]},
+    "FIRSTMIN": {"20261209": [{"t": "09:30", "high": 1.04, "low": 1.00}]},
+}
+with tempfile.TemporaryDirectory() as tmp7:
+    mb = os.path.join(tmp7, "minute.json")
+    with open(mb, "w") as f:
+        json.dump(MIN_BARS, f)
+    os.environ["JOURNAL_MINUTE_BARS"] = mb
+    try:
+        seq = journal_mod.sequence
+        check("sequence: +3% before -3% counts as up first",
+              seq("UPFIRST", "20261209", 1.00)["first_touch"] == "up",
+              seq("UPFIRST", "20261209", 1.00))
+        check("sequence: -3% before +3% counts as down first",
+              seq("DOWNFIRST", "20261209", 1.00)["first_touch"] == "down",
+              seq("DOWNFIRST", "20261209", 1.00))
+        check("sequence: one bar touching both is ambiguous, never guessed",
+              seq("AMBIG", "20261209", 1.00)["first_touch"] == "ambiguous",
+              seq("AMBIG", "20261209", 1.00))
+        check("sequence: touching neither level is neither, still measured",
+              seq("NONE", "20261209", 1.00)["first_touch"] == "none",
+              seq("NONE", "20261209", 1.00))
+        check("sequence: the first minute counts, with no special case",
+              seq("FIRSTMIN", "20261209", 1.00)["first_touch"] == "up"
+              and seq("FIRSTMIN", "20261209", 1.00)["up_time"] == "09:30",
+              seq("FIRSTMIN", "20261209", 1.00))
+        check("sequence: no bars is unmeasured, not a guess",
+              seq("MISSING", "20261209", 1.00)["first_touch"] == "unmeasured",
+              seq("MISSING", "20261209", 1.00))
+        check("sequence: no open is unmeasured",
+              seq("UPFIRST", "20261209", None)["first_touch"] == "unmeasured")
+        agg = journal_mod._sequence_stats([
+            {"sequence": {"first_touch": "up"}}, {"sequence": {"first_touch": "down"}},
+            {"sequence": {"first_touch": "none"}}, {"sequence": {"first_touch": "ambiguous"}},
+            {"sequence": {"first_touch": "unmeasured"}}, {}])
+        check("sequence: the denominator is the measured names only",
+              agg["measured"] == 3 and agg["up_first"] == 1 and agg["down_first"] == 1
+              and agg["ambiguous"] == 1 and agg["unmeasured"] == 2, agg)
+    finally:
+        os.environ.pop("JOURNAL_MINUTE_BARS", None)
+
 print()
 print("%d passed, %d failed" % (passed, failed))
 sys.exit(1 if failed else 0)

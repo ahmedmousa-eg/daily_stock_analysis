@@ -39,6 +39,11 @@ BIASES = [
 EXCURSION_STEPS = (3.0, 5.0, 8.0)
 EXCURSION_DOWN = 3.0
 
+SEQUENCE_NOTE = ("which came first from the open, +3% or -3%, on the scored session, from "
+                 "one-minute bars. The first minute is included for every name, with no "
+                 "special case; a single bar that touches both levels is counted ambiguous "
+                 "and never guessed. A bracket test, not his method.")
+
 
 def _finite(v):
     """A real number, or None. NaN and inf are not results."""
@@ -74,6 +79,80 @@ def _bars(ticker, days=30):
             })
         except Exception:
             continue
+    return out
+
+
+def _minute_bars(ticker, day):
+    """One-minute bars for exactly that session, or [].
+
+    JOURNAL_MINUTE_BARS points at a fixture: {"TICKER": {"YYYYMMDD": [bars]}}.
+    The daily open is the reference price, the same one the excursion counts use,
+    so the two figures are comparable.
+    """
+    fixture = os.environ.get("JOURNAL_MINUTE_BARS")
+    if fixture:
+        try:
+            with open(fixture) as f:
+                data = json.load(f)
+            return data.get(ticker.upper(), {}).get(str(day), [])
+        except Exception:
+            return []
+    import yfinance as yf
+    d = exch._as_date(day)
+    start = d.isoformat()
+    end = (d + datetime.timedelta(days=1)).isoformat()
+    try:
+        h = yf.Ticker(ticker).history(start=start, end=end, interval="1m",
+                                      auto_adjust=False, prepost=False)
+    except Exception:
+        return []
+    out = []
+    for idx, r in h.iterrows():
+        try:
+            out.append({"t": idx.strftime("%H:%M"),
+                        "high": float(r["High"]), "low": float(r["Low"])})
+        except Exception:
+            continue
+    return out
+
+
+def sequence(ticker, day, open_ref):
+    """Which came first from the open: a +3% touch or a -3% touch.
+
+    A bracket test, not his method: buy the open, +3% target, -3% stop. The first
+    minute is included for every name, with no special case. When one bar touches
+    both levels the order cannot be known, so the name is ambiguous and is counted
+    in neither direction and not in the denominator. No sequence is ever guessed.
+    """
+    if _finite(open_ref) is None or not open_ref:
+        return {"first_touch": "unmeasured", "reason": "no open to measure from"}
+    bars = _minute_bars(ticker, day)
+    if not bars:
+        return {"first_touch": "unmeasured", "reason": "no one-minute bars for %s" % day}
+    up_at, down_at = None, None
+    up_lvl = float(open_ref) * 1.03
+    down_lvl = float(open_ref) * 0.97
+    for i, b in enumerate(bars):
+        hi, lo = _finite(b.get("high")), _finite(b.get("low"))
+        if up_at is None and hi is not None and hi >= up_lvl:
+            up_at = i
+        if down_at is None and lo is not None and lo <= down_lvl:
+            down_at = i
+        if up_at is not None and down_at is not None:
+            break
+    out = {"bars": len(bars), "open_ref": round(float(open_ref), 4),
+           "up_level": round(up_lvl, 4), "down_level": round(down_lvl, 4),
+           "up_time": bars[up_at]["t"] if up_at is not None else None,
+           "down_time": bars[down_at]["t"] if down_at is not None else None}
+    if up_at is not None and down_at is not None and up_at == down_at:
+        out["first_touch"] = "ambiguous"
+        out["reason"] = "one bar touched both levels; order not knowable"
+    elif up_at is None and down_at is None:
+        out["first_touch"] = "none"
+    elif down_at is None or (up_at is not None and up_at < down_at):
+        out["first_touch"] = "up"
+    else:
+        out["first_touch"] = "down"
     return out
 
 
@@ -302,6 +381,25 @@ def _excursions(rows):
     return out
 
 
+def _sequence_stats(rows):
+    """Up-first / down-first over the names whose sequence could be measured."""
+    c = {"up_first": 0, "down_first": 0, "neither": 0, "ambiguous": 0, "unmeasured": 0}
+    for r in rows:
+        seq = (r.get("sequence") or {}).get("first_touch")
+        if seq == "up":
+            c["up_first"] += 1
+        elif seq == "down":
+            c["down_first"] += 1
+        elif seq == "none":
+            c["neither"] += 1
+        elif seq == "ambiguous":
+            c["ambiguous"] += 1
+        else:
+            c["unmeasured"] += 1
+    c["measured"] = c["up_first"] + c["down_first"] + c["neither"]
+    return c
+
+
 def _stats(rows, label):
     """One sample. Verified screen matches and unverified names are never pooled."""
     group = [r for r in rows if r.get("label") == label]
@@ -310,6 +408,7 @@ def _stats(rows, label):
            "down_at_next_close": sum(1 for r in scored if r.get("down_at_next_close"))}
     out.update(_reading([_finite(r["open_to_close_pct"]) for r in scored]))
     out["excursions"] = _excursions(scored)
+    out["sequence"] = _sequence_stats(scored)
     return out
 
 
@@ -370,6 +469,10 @@ def build(day, write=True, strict=True, rescore=False, target=None):
             if _finite(nx["low"]) is not None:
                 row["max_down_from_open_pct"] = round((_finite(nx["low"]) / open_ - 1) * 100, 2)
             row["down_at_next_close"] = close < open_
+            try:
+                row["sequence"] = sequence(t, nx["day"], open_)
+            except Exception as e:
+                row["sequence"] = {"first_touch": "unmeasured", "reason": str(e)[:80]}
         else:
             row["next_day"] = None
             row["unscored_reason"] = ("session %s has no bar in the data feed yet"
@@ -395,6 +498,7 @@ def build(day, write=True, strict=True, rescore=False, target=None):
                            "5-second pullbacks. No tick data in this pipeline."),
         "summary": summary,
         "names": rows,
+        "sequence_note": SEQUENCE_NOTE,
         "target_session": target,
         "target_session_label": target_label,
         "session_note": session_note,
@@ -458,6 +562,7 @@ def rolling():
                                    if a["scored"] else None)}
         block.update(_reading(a["ret"]))
         block["excursions"] = _excursions(a["rows"])
+        block["sequence"] = _sequence_stats(a["rows"])
         out[label] = block
     out["biases"] = BIASES
     out["line_ar"] = rolling_line_ar(out)
@@ -500,7 +605,13 @@ def rolling_line_ar(roll):
         parts.append("و+5%% %d/%d" % (e.get("reached_up_5", 0), n))
         parts.append("و+8%% %d/%d" % (e.get("reached_up_8", 0), n))
         parts.append("وهبط 3%% تحت الافتتاح %d/%d" % (e.get("fell_3", 0), n))
-    line = "، ".join(parts) + ". "
+    sq = m.get("sequence") or {}
+    note = ""
+    if sq.get("measured"):
+        parts.append("ووصل +3%% قبل ما ينزل 3%%: %d/%d"
+                     % (sq.get("up_first", 0), sq["measured"]))
+        note = (" (اختبار افتراضي: شراء عند الافتتاح، هدف +3%، وقف -3%، وليس طريقته)")
+    line = "، ".join(parts) + note + ". "
     line += ("هذه أعلى نقطة وصلها السهم فوق الافتتاح وليست ربحاً محققاً: "
              "لا أحد اشترى عند الافتتاح ولا باع عند القمة.")
     return line
@@ -593,6 +704,39 @@ def _report(out, verb, day, reason):
         print("journal: " + m["mean_note"])
 
 
+def backfill_sequences():
+    """Add the per-name sequence to records written before it existed.
+
+    Only ever adds a field: no score, no excursion and no label is touched.
+    Returns how many names were measured.
+    """
+    done = 0
+    for path in sorted(glob.glob(os.path.join(REPORTS, "journal_*.json"))):
+        try:
+            with open(path) as f:
+                rec = json.load(f)
+        except Exception:
+            continue
+        changed = False
+        for r in rec.get("names") or []:
+            if _finite(r.get("open_to_close_pct")) is None:
+                continue
+            if isinstance(r.get("sequence"), dict) and r["sequence"].get("first_touch"):
+                continue
+            day = r.get("next_day") or rec.get("target_session")
+            try:
+                r["sequence"] = sequence(r.get("ticker"), day, r.get("next_open"))
+            except Exception as e:
+                r["sequence"] = {"first_touch": "unmeasured", "reason": str(e)[:80]}
+            changed = True
+            done += 1
+        if changed:
+            rec.setdefault("sequence_note", SEQUENCE_NOTE)
+            with open(path, "w") as f:
+                json.dump(rec, f, indent=1, ensure_ascii=False)
+    return done
+
+
 def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
     cmd = argv[0] if argv else "summary"
@@ -615,6 +759,12 @@ def main(argv=None):
             _publish(today)
             return 0
         _report(out, "rescored" if out.get("rescored") else "recorded", day, reason)
+        _publish(today)
+        return 0
+
+    if cmd == "sequence-backfill":
+        n = backfill_sequences()
+        print("journal: measured the open-to-first-touch sequence for %d names" % n)
         _publish(today)
         return 0
 
