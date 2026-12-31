@@ -32,7 +32,16 @@
    "open_to_close_pct": 5.93,
    "max_up_from_open_pct": 9.32,
    "max_down_from_open_pct": -8.9,
-   "down_at_next_close": false
+   "down_at_next_close": false,
+   "sequence": {
+    "bars": 119,
+    "open_ref": 2.36,
+    "up_level": 2.4308,
+    "down_level": 2.2892,
+    "up_time": "10:24",
+    "down_time": "09:33",
+    "first_touch": "down"
+   }
   }
  ],
  "target_session": "20261214",
@@ -49,5 +58,6 @@
   "median_open_to_close_pct": null,
   "unscored": 1
  },
- "rescore_note": "first written 2026-12-16 11:30:18 with no usable close for 20261214; scored on the 20261216 run against that same session"
+ "rescore_note": "first written 2026-12-16 11:30:18 with no usable close for 20261214; scored on the 20261216 run against that same session",
+ "sequence_note": "which came first from the open, +3% or -3%, on the scored session, from one-minute bars. The first minute is included for every name, with no special case; a single bar that touches both levels is counted ambiguous and never guessed. A bracket test, not his method."
 }

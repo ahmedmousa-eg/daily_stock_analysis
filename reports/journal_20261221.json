@@ -45,7 +45,16 @@
    "open_to_close_pct": -3.35,
    "max_up_from_open_pct": 8.13,
    "max_down_from_open_pct": -7.66,
-   "down_at_next_close": true
+   "down_at_next_close": true,
+   "sequence": {
+    "bars": 169,
+    "open_ref": 2.09,
+    "up_level": 2.1527,
+    "down_level": 2.0273,
+    "up_time": "09:30",
+    "down_time": "10:28",
+    "first_touch": "up"
+   }
   },
   {
    "ticker": "SER",
@@ -63,7 +72,16 @@
    "open_to_close_pct": 9.41,
    "max_up_from_open_pct": 11.76,
    "max_down_from_open_pct": -2.35,
-   "down_at_next_close": false
+   "down_at_next_close": false,
+   "sequence": {
+    "bars": 211,
+    "open_ref": 1.7,
+    "up_level": 1.751,
+    "down_level": 1.649,
+    "up_time": "09:32",
+    "down_time": null,
+    "first_touch": "up"
+   }
   },
   {
    "ticker": "HOST",
@@ -81,11 +99,21 @@
    "open_to_close_pct": -9.27,
    "max_up_from_open_pct": 0.0,
    "max_down_from_open_pct": -15.23,
-   "down_at_next_close": true
+   "down_at_next_close": true,
+   "sequence": {
+    "bars": 55,
+    "open_ref": 3.02,
+    "up_level": 3.1106,
+    "down_level": 2.9294,
+    "up_time": null,
+    "down_time": "09:43",
+    "first_touch": "down"
+   }
   }
  ],
  "target_session": "20261221",
  "target_session_label": "full session",
  "session_note": "the next session after 2026-12-18 is 2026-12-21: 2026-12-19 weekend; 2026-12-20 weekend",
- "generated_at_utc": "2026-12-22 08:58:08"
+ "generated_at_utc": "2026-12-22 08:58:08",
+ "sequence_note": "which came first from the open, +3% or -3%, on the scored session, from one-minute bars. The first minute is included for every name, with no special case; a single bar that touches both levels is counted ambiguous and never guessed. A bracket test, not his method."
 }

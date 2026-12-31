@@ -45,7 +45,16 @@
    "open_to_close_pct": -6.04,
    "max_up_from_open_pct": 3.36,
    "max_down_from_open_pct": -12.08,
-   "down_at_next_close": true
+   "down_at_next_close": true,
+   "sequence": {
+    "bars": 254,
+    "open_ref": 1.49,
+    "up_level": 1.5347,
+    "down_level": 1.4453,
+    "up_time": "10:13",
+    "down_time": "09:30",
+    "first_touch": "down"
+   }
   },
   {
    "ticker": "TGEN",
@@ -63,9 +72,19 @@
    "open_to_close_pct": 6.21,
    "max_up_from_open_pct": 10.17,
    "max_down_from_open_pct": -6.21,
-   "down_at_next_close": false
+   "down_at_next_close": false,
+   "sequence": {
+    "bars": 265,
+    "open_ref": 1.77,
+    "up_level": 1.8231,
+    "down_level": 1.7169,
+    "up_time": "09:33",
+    "down_time": "10:21",
+    "first_touch": "up"
+   }
   }
  ],
  "target_session": "20261217",
- "generated_at_utc": "2026-12-21 09:02:50"
+ "generated_at_utc": "2026-12-21 09:02:50",
+ "sequence_note": "which came first from the open, +3% or -3%, on the scored session, from one-minute bars. The first minute is included for every name, with no special case; a single bar that touches both levels is counted ambiguous and never guessed. A bracket test, not his method."
 }

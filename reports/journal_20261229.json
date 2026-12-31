@@ -59,11 +59,21 @@
    "open_to_close_pct": 0.35,
    "max_up_from_open_pct": 1.39,
    "max_down_from_open_pct": -7.64,
-   "down_at_next_close": false
+   "down_at_next_close": false,
+   "sequence": {
+    "bars": 144,
+    "open_ref": 2.88,
+    "up_level": 2.9664,
+    "down_level": 2.7936,
+    "up_time": null,
+    "down_time": "09:32",
+    "first_touch": "down"
+   }
   }
  ],
  "target_session": "20261229",
  "target_session_label": "full session",
  "session_note": null,
- "generated_at_utc": "2026-12-30 08:59:12"
+ "generated_at_utc": "2026-12-30 08:59:12",
+ "sequence_note": "which came first from the open, +3% or -3%, on the scored session, from one-minute bars. The first minute is included for every name, with no special case; a single bar that touches both levels is counted ambiguous and never guessed. A bracket test, not his method."
 }

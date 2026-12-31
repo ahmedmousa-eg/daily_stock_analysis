@@ -1,6 +1,6 @@
 {
  "label": "filter performance, not his performance",
- "days_recorded": 13,
+ "days_recorded": 12,
  "match": {
   "names": 13,
   "scored": 13,
@@ -16,6 +16,14 @@
    "reached_up_5": 6,
    "reached_up_8": 5,
    "fell_3": 12
+  },
+  "sequence": {
+   "up_first": 4,
+   "down_first": 9,
+   "neither": 0,
+   "ambiguous": 0,
+   "unmeasured": 0,
+   "measured": 13
   }
  },
  "unverified": {
@@ -32,12 +40,20 @@
    "reached_up_5": 1,
    "reached_up_8": 1,
    "fell_3": 1
+  },
+  "sequence": {
+   "up_first": 1,
+   "down_first": 0,
+   "neither": 0,
+   "ambiguous": 0,
+   "unmeasured": 0,
+   "measured": 1
   }
  },
  "biases": [
   "paper fill at the next open is optimistic on names this thin; his size moves the price",
   "the universe changes between runs; names that dropped out stop being counted"
  ],
- "line_ar": "سجل الفلتر حتى الآن: 13 أسماء مُقاسة، هبطت عند الإغلاق 8/13، الوسيط من الافتتاح إلى الإغلاق -3.24%، المتوسط +5.88% (يقوده سهم واحد كبير)، وصل إلى +3% من الافتتاح 8/13، و+5% 6/13، و+8% 5/13، وهبط 3% تحت الافتتاح 12/13. هذه أعلى نقطة وصلها السهم فوق الافتتاح وليست ربحاً محققاً: لا أحد اشترى عند الافتتاح ولا باع عند القمة.",
- "generated_at_utc": "2026-12-30 08:59:12"
+ "line_ar": "سجل الفلتر حتى الآن: 13 أسماء مُقاسة، هبطت عند الإغلاق 8/13، الوسيط من الافتتاح إلى الإغلاق -3.24%، المتوسط +5.88% (يقوده سهم واحد كبير)، وصل إلى +3% من الافتتاح 8/13، و+5% 6/13، و+8% 5/13، وهبط 3% تحت الافتتاح 12/13، ووصل +3% قبل ما ينزل 3%: 4/13 (اختبار افتراضي: شراء عند الافتتاح، هدف +3%، وقف -3%، وليس طريقته). هذه أعلى نقطة وصلها السهم فوق الافتتاح وليست ربحاً محققاً: لا أحد اشترى عند الافتتاح ولا باع عند القمة.",
+ "generated_at_utc": "2026-12-31 05:10:34"
 }
