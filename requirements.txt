@@ -35,7 +35,11 @@ pandas>=2.0.0               # Data analysis
 pypinyin>=0.50.0            # Name-to-code resolver (pinyin matching)
 openpyxl>=3.1.0             # Excel (.xlsx) parsing for import
 numpy>=1.24.0               # Numeric computing
-fin-primitives>=3.2.0       # Technical indicators (Wilder RSI, TA-Lib compatible) for screening
+# Pinned 2026-12-31: 4.0.8 and later changed Wilder RSI rounding enough to fail
+# tests/test_stock_analyzer_rsi.py (70.0 vs 69.99999999999983), which turned CI red on
+# every push from 29 December. 4.0.7 is the last version that passed the suite; unpin
+# once that test tolerates the new rounding.
+fin-primitives==4.0.7       # Technical indicators (Wilder RSI, TA-Lib compatible) for screening
 json-repair>=0.55.1         # JSON repair
 
 # AI analysis
