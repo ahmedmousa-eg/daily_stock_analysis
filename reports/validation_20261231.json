@@ -1,0 +1,132 @@
+{
+ "date": "20261231",
+ "generated_at_utc": "2026-12-31 08:54:28",
+ "generated_at_cairo": "2026-12-31 10:54",
+ "price_basis": "previous session close",
+ "second_vendor": "cnbc.com public quote service (CTA feed)",
+ "divergence_rule": "flagged when |yahoo - nasdaq| > max(1% of price, $0.02)",
+ "names": [
+  {
+   "ticker": "DWTX",
+   "primary_close": 0.759,
+   "primary_source": "yahoo daily close (scanner)",
+   "second_close": 0.759,
+   "second_previous_close": 0.759,
+   "second_source": "cnbc.com public quote service (CTA feed)",
+   "venue_market_status": "PRE_MKT",
+   "venue_close_stamp": "12/30/26 EST",
+   "venue_exchange": "NASDAQ",
+   "extended_market": {
+    "session": "PRE_MKT",
+    "price": 0.71,
+    "stamp": "3:05 AM EST"
+   },
+   "second_day_high": 0.0,
+   "second_day_low": 0.0,
+   "second_volume": "1,720,397",
+   "divergence_abs": 0.0,
+   "divergence_pct": 0.0,
+   "divergent": false,
+   "price_basis": "previous session close (not a live price)",
+   "halt_check": {
+    "status": "not_implemented",
+    "reason": "halt state needs an intraday feed; not inferred from daily bars"
+   },
+   "dilution": {
+    "status": "ok",
+    "cik": 1818844,
+    "window_days": 240,
+    "filings": [
+     {
+      "form": "S-3",
+      "date": "2026-10-30",
+      "url": "https://www.sec.gov/Archives/edgar/data/1818844/000110465926120650/tm2628568d1_ex-filingfees.htm"
+     }
+    ],
+    "dilution_flag": true,
+    "note": "registration forms in the window; a flag is a reason to look, not a verdict"
+   }
+  },
+  {
+   "ticker": "APWC",
+   "primary_close": 1.16,
+   "primary_source": "yahoo daily close (scanner)",
+   "second_close": 1.16,
+   "second_previous_close": 1.16,
+   "second_source": "cnbc.com public quote service (CTA feed)",
+   "venue_market_status": "PRE_MKT",
+   "venue_close_stamp": "12/30/26 EST",
+   "venue_exchange": "NASDAQ",
+   "extended_market": {
+    "session": "PRE_MKT",
+    "price": 1.14,
+    "stamp": "3:37 AM EST"
+   },
+   "second_day_high": 0.0,
+   "second_day_low": 0.0,
+   "second_volume": "3,864,676",
+   "divergence_abs": 0.0,
+   "divergence_pct": 0.0,
+   "divergent": false,
+   "price_basis": "previous session close (not a live price)",
+   "halt_check": {
+    "status": "not_implemented",
+    "reason": "halt state needs an intraday feed; not inferred from daily bars"
+   },
+   "dilution": {
+    "status": "ok",
+    "cik": 1026980,
+    "window_days": 240,
+    "filings": [],
+    "dilution_flag": false,
+    "note": "registration forms in the window; a flag is a reason to look, not a verdict"
+   }
+  },
+  {
+   "ticker": "RDZN",
+   "primary_close": 0.921,
+   "primary_source": "yahoo daily close (scanner)",
+   "second_close": 0.9211,
+   "second_previous_close": 0.9211,
+   "second_source": "cnbc.com public quote service (CTA feed)",
+   "venue_market_status": "PRE_MKT",
+   "venue_close_stamp": "12/30/26 EST",
+   "venue_exchange": "NASDAQ",
+   "extended_market": {
+    "session": "POST_MKT",
+    "price": 0.98,
+    "stamp": "12/30/26 EST"
+   },
+   "second_day_high": 0.0,
+   "second_day_low": 0.0,
+   "second_volume": "1,246,826",
+   "divergence_abs": 0.0001,
+   "divergence_pct": 0.01,
+   "divergent": false,
+   "price_basis": "previous session close (not a live price)",
+   "halt_check": {
+    "status": "not_implemented",
+    "reason": "halt state needs an intraday feed; not inferred from daily bars"
+   },
+   "dilution": {
+    "status": "ok",
+    "cik": 1868640,
+    "window_days": 240,
+    "filings": [
+     {
+      "form": "S-3",
+      "date": "2026-11-27",
+      "url": "https://www.sec.gov/Archives/edgar/data/1868640/000149315226054504/ex107.htm"
+     },
+     {
+      "form": "424B5",
+      "date": "2026-05-05",
+      "url": "https://www.sec.gov/Archives/edgar/data/1868640/000149315226021241/form424b5.htm"
+     }
+    ],
+    "dilution_flag": true,
+    "note": "registration forms in the window; a flag is a reason to look, not a verdict"
+   }
+  }
+ ]
+}

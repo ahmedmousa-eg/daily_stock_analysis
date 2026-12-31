@@ -1,31 +1,31 @@
 {
  "picks": [
   {
-   "ticker": "WTF",
-   "close": 1.59,
-   "chg1_pct": 118.71,
-   "chg5_pct": 147.28,
-   "relvol": 2.91,
-   "volume": 24608200,
-   "score": 389.33
+   "ticker": "DWTX",
+   "close": 0.759,
+   "chg1_pct": 31.31,
+   "chg5_pct": 89.28,
+   "relvol": 3.36,
+   "volume": 1799600,
+   "score": 131.86
   },
   {
-   "ticker": "YDDL",
-   "close": 1.33,
-   "chg1_pct": 66.25,
-   "chg5_pct": 61.41,
-   "relvol": 4.99,
-   "volume": 44578300,
-   "score": 349.33
+   "ticker": "APWC",
+   "close": 1.16,
+   "chg1_pct": 22.11,
+   "chg5_pct": 31.82,
+   "relvol": 3.12,
+   "volume": 8455900,
+   "score": 78.56
   },
   {
-   "ticker": "YRD",
-   "close": 0.411,
-   "chg1_pct": 36.54,
-   "chg5_pct": 35.2,
-   "relvol": 4.9,
-   "volume": 13970400,
-   "score": 189.7
+   "ticker": "RDZN",
+   "close": 0.921,
+   "chg1_pct": 25.31,
+   "chg5_pct": 10.17,
+   "relvol": 2.29,
+   "volume": 1278400,
+   "score": 61.02
   }
  ]
 }

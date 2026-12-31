@@ -1,0 +1,38 @@
+{
+ "date": "20261231",
+ "stocks": [
+  {
+   "ticker": "DWTX",
+   "name": "Dogwood Therapeutics, Inc.",
+   "sector": "Healthcare",
+   "industry": "Biotechnology",
+   "price_used": 0.759,
+   "shares_outstanding": 38227913,
+   "market_cap": 29014985.967,
+   "market_cap_source": "price 0.759 x shares outstanding 38,227,913 (yfinance, session close 20261231)",
+   "float_shares": 3236375
+  },
+  {
+   "ticker": "APWC",
+   "name": "Asia Pacific Wire & Cable Corpo",
+   "sector": "Industrials",
+   "industry": "Electrical Equipment & Parts",
+   "price_used": 1.16,
+   "shares_outstanding": 41232454,
+   "market_cap": 47829646.63999999,
+   "market_cap_source": "price 1.16 x shares outstanding 41,232,454 (yfinance, session close 20261231)",
+   "float_shares": 6262385
+  },
+  {
+   "ticker": "RDZN",
+   "name": "Roadzen, Inc.",
+   "sector": "Technology",
+   "industry": "Software - Application",
+   "price_used": 0.921,
+   "shares_outstanding": 86118576,
+   "market_cap": 79315208.496,
+   "market_cap_source": "price 0.921 x shares outstanding 86,118,576 (yfinance, session close 20261231)",
+   "float_shares": 27877444
+  }
+ ]
+}
