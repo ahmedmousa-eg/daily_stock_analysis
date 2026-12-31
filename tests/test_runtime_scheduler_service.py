@@ -125,6 +125,24 @@ def _exit_with_live_descendant_spawn_runner(result_queue, stock_codes, schedule_
     pid_file.write_text(f"{os.getpid()} {child.pid}", encoding="utf-8")
 
 
+def _process_state(pid: int) -> str:
+    """'gone', or the single-letter /proc state.
+
+    A descendant that is killed after its parent has already died is re-parented
+    to PID 1. Where that PID 1 does not reap, the child lingers as a zombie: it is
+    dead, but ``os.kill(pid, 0)`` still succeeds, so the old assertion read a dead
+    process as alive. 2026-12-31: these two tests were green on the 23 and 26
+    December runs and red on every push from 29 December with an unchanged file,
+    which is this environment difference and not a regression here. Upstream:
+    ZhuLinsen/daily_stock_analysis.
+    """
+    try:
+        with open("/proc/%d/stat" % pid, "r", encoding="utf-8") as handle:
+            return handle.read().split()[2]
+    except (FileNotFoundError, ProcessLookupError, IndexError):
+        return "gone"
+
+
 def _block_with_isolated_descendant_spawn_runner(result_queue, stock_codes, schedule_args_overrides):
     os.setsid()
     child = subprocess.Popen(
@@ -588,8 +606,8 @@ class RuntimeSchedulerServiceTestCase(unittest.TestCase):
 
                 self.assertFalse(service.status()["running"])
                 self.assertIn("exited without a result", service.status()["last_error"])
-                with self.assertRaises(ProcessLookupError):
-                    os.kill(child_pid, 0)
+                # not running: gone, or a killed-but-unreaped zombie (see _process_state)
+                self.assertIn(_process_state(child_pid), ("gone", "Z"))
             finally:
                 if process_group_id is not None:
                     try:
@@ -630,8 +648,8 @@ class RuntimeSchedulerServiceTestCase(unittest.TestCase):
                         time.sleep(0.05)
 
                 self.assertFalse(service.status()["running"])
-                with self.assertRaises(ProcessLookupError):
-                    os.kill(child_pid, 0)
+                # not running: gone, or a killed-but-unreaped zombie (see _process_state)
+                self.assertIn(_process_state(child_pid), ("gone", "Z"))
             finally:
                 for group_id in (child_pid, process_group_id):
                     if group_id is None:
