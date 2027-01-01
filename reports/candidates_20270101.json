@@ -1,0 +1,14 @@
+{
+ "date": "20270101",
+ "session": "20261231",
+ "session_source": "calendar",
+ "session_stale": true,
+ "feed_newest": null,
+ "session_label": "full session",
+ "market_closed": {
+  "date": "20270101",
+  "name": "New Year's Day"
+ },
+ "skipped": "market closed: New Year's Day",
+ "rows": []
+}

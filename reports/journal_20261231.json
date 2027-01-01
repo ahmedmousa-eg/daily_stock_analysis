@@ -1,0 +1,95 @@
+{
+ "date": "20261231",
+ "label": "filter performance, not his performance",
+ "measured_from": "next session open to next session close",
+ "biases": [
+  "paper fill at the next open is optimistic on names this thin; his size moves the price",
+  "the universe changes between runs; names that dropped out stop being counted"
+ ],
+ "cannot_measure": "his entry rules: Level 2, time & sales, spread, 5-second pullbacks. No tick data in this pipeline.",
+ "summary": {
+  "names": 1,
+  "scored": 1,
+  "down_at_next_close": 0,
+  "unscored": 0,
+  "matches": {
+   "names": 1,
+   "scored": 1,
+   "down_at_next_close": 0,
+   "median_open_to_close_pct": 12.61,
+   "mean_open_to_close_pct": 12.61,
+   "largest_open_to_close_pct": 12.61,
+   "excursions": {
+    "scored_with_excursion": 1,
+    "reached_up_3": 1,
+    "reached_up_5": 1,
+    "reached_up_8": 1,
+    "fell_3": 0
+   },
+   "sequence": {
+    "up_first": 1,
+    "down_first": 0,
+    "neither": 0,
+    "ambiguous": 0,
+    "unmeasured": 0,
+    "measured": 1
+   }
+  },
+  "unverified": {
+   "names": 0,
+   "scored": 0,
+   "down_at_next_close": 0,
+   "median_open_to_close_pct": null,
+   "mean_open_to_close_pct": null,
+   "excursions": {
+    "scored_with_excursion": 0,
+    "reached_up_3": 0,
+    "reached_up_5": 0,
+    "reached_up_8": 0,
+    "fell_3": 0
+   },
+   "sequence": {
+    "up_first": 0,
+    "down_first": 0,
+    "neither": 0,
+    "ambiguous": 0,
+    "unmeasured": 0,
+    "measured": 0
+   }
+  }
+ },
+ "names": [
+  {
+   "ticker": "APWC",
+   "label": "match",
+   "report_close": 1.16,
+   "report_chg_pct": 22.11,
+   "report_relvol": 3.12,
+   "report_float": 6262385,
+   "suitability": "suitable",
+   "next_day": "20261231",
+   "next_open": 1.11,
+   "next_close": 1.25,
+   "next_high": 1.29,
+   "next_low": 1.11,
+   "open_to_close_pct": 12.61,
+   "max_up_from_open_pct": 16.22,
+   "max_down_from_open_pct": 0.0,
+   "down_at_next_close": false,
+   "sequence": {
+    "bars": 89,
+    "open_ref": 1.11,
+    "up_level": 1.1433,
+    "down_level": 1.0767,
+    "up_time": "09:30",
+    "down_time": null,
+    "first_touch": "up"
+   }
+  }
+ ],
+ "sequence_note": "which came first from the open, +3% or -3%, on the scored session, from one-minute bars. The first minute is included for every name, with no special case; a single bar that touches both levels is counted ambiguous and never guessed. A bracket test, not his method.",
+ "target_session": "20261231",
+ "target_session_label": "full session",
+ "session_note": null,
+ "generated_at_utc": "2027-01-01 08:52:54"
+}
