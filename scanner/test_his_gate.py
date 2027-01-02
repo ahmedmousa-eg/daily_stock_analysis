@@ -97,6 +97,30 @@ ok &= check("boundaries: $1 and $5 inclusive", "F1M" in names and "P1C" in names
 ok &= check("boundaries: RVOL 3 and 20 inclusive", "F1M" in names and "F20M" not in names)
 ok &= check("boundaries: float 20M excluded (gate is under 20M)", "F20M" not in names)
 
+# 5. rejected rows carry the numbers the filter decision will be tested on later:
+#    volume and dollar volume always, float only when the float step actually ran
+rows = [
+    row("LOWP", 0.80, 9.0, 5.0, 3_000_000),                            # dropped at price
+    row("HIRV", 2.00, 9.0, 2.0, 3_000_000),                            # dropped at RVOL
+    row("THIN", 2.00, 9.0, 5.0, 400_000),                              # dropped at liquidity
+    row("WIDE", 2.00, 9.0, 5.0, 3_000_000, float_shares=80_000_000),   # dropped at float
+]
+text, data = his_gate.run(rows, day="20260107", write=False)
+rej = {r["ticker"]: r for r in data["rejected"]}
+ok &= check("rejected: every row carries volume and dollar volume",
+            all(isinstance(r.get("volume"), (int, float))
+                and isinstance(r.get("dollar_vol"), (int, float)) for r in rej.values()))
+ok &= check("rejected: a price drop leaves the float null and marked missing",
+            rej["LOWP"]["float_shares"] is None and rej["LOWP"]["float_status"] == "missing")
+ok &= check("rejected: an RVOL drop leaves the float null and marked missing",
+            rej["HIRV"]["float_shares"] is None and rej["HIRV"]["float_status"] == "missing")
+ok &= check("rejected: a liquidity drop keeps the dollars it failed on",
+            rej["THIN"]["dollar_vol"] == 400_000.0, str(rej["THIN"]["dollar_vol"]))
+ok &= check("rejected: a float drop keeps the float it was dropped for",
+            rej["WIDE"]["float_shares"] == 80_000_000
+            and rej["WIDE"]["float_status"] == "verified")
+ok &= check("rejected: no rejected name leaked into matches", data["matches"] == [])
+
 print()
 print("ALL TESTS PASSED" if ok else "SOME TESTS FAILED")
 sys.exit(0 if ok else 1)
