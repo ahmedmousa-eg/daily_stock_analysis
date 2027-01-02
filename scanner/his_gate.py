@@ -136,8 +136,20 @@ def gate(rows, enrich=None):
               "move": 0, "error": 0, "rejected": rejected, "study_only": study_only}
 
     def drop(r, reason, code):
+        # A rejected row carries the numbers the decision will be tested on later:
+        # the session's volume and dollar volume, and the float with its state.
+        # A field is null only when the row was dropped before that number
+        # existed - the float step runs after price, RVOL, liquidity and
+        # direction, so an earlier drop leaves the float null and marked
+        # "missing". Nothing is fetched or evaluated to fill these; a null says
+        # "never tested here", not "tested and unknown".
         rejected.append({"ticker": r.get("ticker"), "close": r.get("close"),
                          "chg1_pct": r.get("chg1_pct"), "relvol": r.get("relvol"),
+                         "volume": r.get("volume"),
+                         "dollar_vol": r.get("dollar_vol"),
+                         "float_shares": r.get("float_shares"),
+                         "float_status": ("verified" if _num(r.get("float_shares"))
+                                          else "missing"),
                          "reason": reason, "reason_code": code})
 
     for r in rows:
